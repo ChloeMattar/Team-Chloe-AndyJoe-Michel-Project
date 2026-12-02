@@ -62,7 +62,6 @@ def get_filtered_movies(year=None, page=1, min_rating=None, language=None, genre
     if genre_id is not None and str(genre_id).strip() !="":
         params["with_genres"] = int(str(genre_id).strip())
     
-    
     # Retrieve matching movies from TMDb
     data = tmdb_get("/discover/movie", params)
     
@@ -96,7 +95,6 @@ def get_filtered_movies(year=None, page=1, min_rating=None, language=None, genre
         if (not isinstance(movie.get("id"), int) or isinstance(movie.get("id"), bool) or movie.get("id") <= 0):
             continue # Skip entries with invalid movie IDs
         
-        
         # Get the movie title
         title = movie.get("title")
         # Check whether title is invalid or empty
@@ -109,17 +107,14 @@ def get_filtered_movies(year=None, page=1, min_rating=None, language=None, genre
         if  not isinstance(release_date, str):
             movie["release_date"] = ""
 
-
         # Get the movie's rating
         vote_average = movie.get("vote_average")
         # Check whether the rating is valid
         if ( not isinstance(vote_average, (int, float)) or isinstance(vote_average, bool) or not (0 <= vote_average <= 10)):
             movie["vote_average"] = None
-
         
         if not isinstance(movie.get("genre_ids"),list):
             movie["genre_ids"] = []
-            
             
         valid_genre_ids = []
 
