@@ -2,11 +2,12 @@
 {% block title %}Select a Movie - MatchIt{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='discovery.css') }}">
-<section class="discovery-page">
+<section class="discovery-page select-movie-page">
     <h1>Select a Movie</h1>
     <p>Search for a movie you love to discover similar movies.</p>
-    <form method="get">
+    <form method="get" class="movie-search-form">
         <label for="movie-query">Movie Title</label>
+        <div class="movie-search-row">
         <input type="search"
                id="movie-query"
                name="q"
@@ -14,6 +15,7 @@
                value="{{ query }}"
                required>
         <button type="submit">Search</button>
+        </div>
     </form>
         {# Display search validation errors, API errors or empty results#}
         {% if error %}

@@ -17,7 +17,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 from models import db, User, Favorite, Marathon, MarathonMovie
 import api_client
-
+from discovery import get_suggested_movies, get_trending_movies
 from validators import validate_signup, validate_login, validate_search
 
 from dotenv import load_dotenv
@@ -74,7 +74,11 @@ def login_required(view):
 # ---------- content (from your API) --------------------------------
 @app.route("/")
 def home():
-    return render_template("home.html")
+    items = get_suggested_movies()
+    trending = get_trending_movies()
+    suggestions_error = items is None
+    trending_error = trending is None
+    return render_template("home.html",items=items if items is not None else[], trending=trending if trending is not None else[], suggestions_error=suggestions_error, trending_error=trending_error)
 
 
 @app.route("/search")

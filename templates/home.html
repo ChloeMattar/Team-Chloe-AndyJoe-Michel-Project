@@ -1,10 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-
-
+<section class="home-hero">
+  <div class="home-hero-content">
+    <p class="home-welcome">WELCOME TO MATCHIT</p>
+    <h1> Find Your Next <span>Movie Match</span></h1>
+    <p class="home-description">Not sure what to watch? Explore and find the perfect movie for your next movie night</p>
+  </div>
+  <div class="home-hero-image">
+    <img src="{{ url_for('static', filename='images/hero-popcorn.png') }}" alt="Popcorn and a movie clapperboard">
+  </div>
+</section>
 
 <h2>Suggested Movies</h2>
-  <div class="cards">
+  <div class="cards suggested-scroll" role="region" aria-label="Suggested movies" tabindex="0">
     {% for movie in items %}
       <article class="card">
 
@@ -25,12 +33,15 @@
   </div>
 
 <h2>This Week's Trending Movies</h2>
-  <div class="cards">
-    {% for movie in movies %}
+{% if trending_error %}
+  <p>Unable to load trending movies. Please try again later.</p>
+{% elif trending %}
+  <div class="cards suggested-scroll" role="region" aria-label="Trending movies" tabindex="0">
+    {% for movie in trending %}
       <article class="card">
 
-        <a href="#">
-          <img src="{{ url_for('static', filename='images/' + movie.poster) }}" alt="{{  movie.title }} poster">
+        <a href="{{ url_for('item', item_id=movie.id) }}">
+          <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
 
           <header class="movie-info">
             <h2>{{ movie.title }}</h2>
@@ -41,26 +52,14 @@
         </a>
 
       </article>
-    {% else %}
-      <p>No movies available.</p>
     {% endfor %}
   </div>
+{% else %}
+  <p>No trending movies available.</p>
+{% endif %}
 
 <h2>Marathon</h2>
   <p class="hint"><em>Create a marathon and binge watch movies with friends !</em></p>
-  <button type="marathon">Create new Marathon</button>
+  <a href="{{ url_for('marathons') }}" class="marathon-button">My Marathons</a>
 
-<h2>title</h2>
-/*hffjdjd*/
-
-<h2>title</h2>
-/*hffjdjd*/
-
-<h2>title</h2>
-/*hffjdjd*/
-
-<h2>title</h2>
-/*hffjdjd*/
-
-<p class="hint">This starter shows sample items. Edit <code>api_client.py</code> to use your own API.</p>
 {% endblock %}

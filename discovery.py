@@ -214,5 +214,52 @@ def search_director(name, page=1, include_pagination=False):
     # Preserve the original return format
     return movies
 
+def get_suggested_movies():
+    # Retrieve popular movies from TMDb
+    data = tmdb_get("/movie/popular", {"page": 1})
+
+    # Handle API failures
+    if data is None:
+        return None
+
+    # Get genre names, converts genre IDs into readable names.
+    genre_map = get_genre_map()
+
+    suggested_movies = []
+
+    # Select up to 20 movies with posters
+    for movie in data.get("results", []):
+        if movie.get("id") and movie.get("poster_path"):
+            suggested_movies.append(
+                format_movie(movie, genre_map)
+            )
+        if len(suggested_movies) == 20:
+            break
+
+    return suggested_movies
 
 
+def get_trending_movies():
+    # Retrieve this week's trending movies from TMDb
+    data = tmdb_get("/trending/movie/week", {"page": 1})
+
+    # Handle API failures
+    if data is None:
+        return None
+
+    # Get genre names
+    genre_map = get_genre_map()
+
+    trending_movies = []
+
+    # Select up to 20 movies with posters
+    for movie in data.get("results", []):
+        if movie.get("id") and movie.get("poster_path"):
+            trending_movies.append(
+                format_movie(movie, genre_map)
+            )
+
+        if len(trending_movies) == 20:
+            break
+
+    return trending_movies

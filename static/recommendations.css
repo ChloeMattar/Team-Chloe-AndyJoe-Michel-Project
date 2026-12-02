@@ -86,10 +86,10 @@
 
 .rec-cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-    max-width: 700px;
-    margin: 1.6rem auto 1.4rem;
+    max-width: 820px;
+    margin: 2rem auto 1.8rem;
 }
 
 .rec-card {
@@ -97,7 +97,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 1rem 1rem 1.3rem;
+    padding: 1.3rem 1.2rem 1.5rem;
     text-align: center;
 
     /* the card color is clipped to the padding, the gradient shows as the border */
@@ -122,7 +122,7 @@
 .rec-card > img {
     width: 100%;
     max-width: 270px;
-    height: 120px;
+    height: 115px;
     object-fit: contain;
     background: radial-gradient(ellipse at center, rgba(146, 43, 238, 0.35), transparent 65%);
 }
@@ -152,11 +152,11 @@
 
 .rec-card p {
     flex: 1;
-    max-width: 260px;
-    margin: 0 0 1rem;
+    max-width: 300px;
+    margin: 0 0 1.2rem;
     color: var(--text-secondary);
-    font-size: 1.05rem;
-    line-height: 1.45;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
 
 .rec-soon {

@@ -85,10 +85,6 @@ a {
    4. NAVIGATION
 ============================== */
 
-/* ==============================
-   4. NAVIGATION
-============================== */
-
 .nav {
     width: 95%;
     max-width: 1800px;
@@ -1189,5 +1185,271 @@ footer {
 @media (max-width: 1100px) {
     .nav {
         flex-wrap: wrap;
+    }
+}
+
+
+/* Mobile navbar - prevent content overlap */
+
+@media (max-width: 600px) {
+    .nav {
+        position: relative;
+        top: auto;
+    }
+}
+
+/* =====================================
+   MATCHIT HOMEPAGE - HERO SECTION
+===================================== */
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 1.5rem;
+
+    width: 100%;
+    min-height: 260px;
+    margin: 0.5rem auto 1.5rem;
+    padding: 0.75rem 2%;
+}
+
+/* Left-side content */
+
+.home-hero-content {
+    max-width: 650px;
+}
+
+/* Small welcome heading */
+
+.home-welcome {
+    color: var(--purple);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 0.7rem;
+}
+
+/* Main heading */
+
+.home-hero h1 {
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.5vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 0.9rem;
+}
+
+/* Gradient Movie Match text */
+
+.home-hero h1 span {
+    display: block;
+
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Description */
+
+.home-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 470px;
+    margin: 0;
+}
+
+/* Right-side image */
+
+.home-hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    position: relative;
+}
+
+/* Subtle glow behind the artwork */
+
+.home-hero-image::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 70%;
+
+    background: radial-gradient(
+        circle,
+        rgba(146, 43, 238, 0.25),
+        transparent 70%
+    );
+
+    filter: blur(30px);
+    z-index: 0;
+}
+
+/* Popcorn artwork */
+
+.home-hero-image img {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 15px 30px rgba(146, 43, 238, 0.15)
+    );
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+    .home-hero {
+        gap: 1.5rem;
+        min-height: 350px;
+        padding: 2rem 1%;
+    }
+
+    .home-hero-image img {
+        max-width: 340px;
+    }
+
+    .home-hero h1 {
+        font-size: clamp(2.2rem, 5vw, 3.2rem);
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.5rem;
+        min-height: auto;
+        margin: 1rem auto 2rem;
+        padding: 1.5rem 0;
+    }
+
+    .home-hero-content {
+        max-width: 100%;
+    }
+
+    .home-welcome {
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+    }
+
+    .home-hero h1 {
+        font-size: 2.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .home-description {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .home-hero-image img {
+        max-width: 280px;
+    }
+}
+
+/* Homepage - Scrollable Suggested Movies */
+
+.cards.suggested-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.2rem;
+
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 0.5rem 0 1rem;
+
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8b5cf6 transparent;
+}
+
+/* Individual movie cards */
+.cards.suggested-scroll .card {
+    flex: 0 0 200px;
+    width: 200px;
+    max-width: 200px;
+    scroll-snap-align: start;
+}
+
+/* Keyboard accessibility */
+.cards.suggested-scroll:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 3px;
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    .cards.suggested-scroll {
+        gap: 0.8rem;
+    }
+
+    .cards.suggested-scroll .card {
+        flex: 0 0 155px;
+        width: 155px;
+        max-width: 155px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .cards.suggested-scroll {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* Homepage Marathon Button */
+
+.marathon-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    margin-top: 0.5rem;
+
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.marathon-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3);
+}
+
+.marathon-button:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marathon-button {
+        transition: none;
     }
 }
