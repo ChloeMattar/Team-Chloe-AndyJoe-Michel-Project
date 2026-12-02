@@ -1273,6 +1273,99 @@ footer {
     position: relative;
 }
 
+/* Purple-blue glow behind popcorn image */
+
+.home-hero-image {
+    position: relative;
+    isolation: isolate;
+}
+
+.home-hero .home-hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -15% -20%;
+    width: auto;
+    height: auto;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(172, 50, 235, 0.38) 0%,
+        rgba(109, 55, 221, 0.25) 35%,
+        rgba(38, 93, 211, 0.14) 55%,
+        transparent 78%
+    );
+
+    filter: blur(24px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.home-hero-image img {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Homepage movie section headings */
+
+.movie-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 2rem 0 1.5rem;
+}
+
+.movie-section-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    background: none;
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+    color: var(--text);
+}
+
+/* Film and flame icons */
+
+.movie-section-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Gradient line extending after the heading */
+
+.movie-section-heading::after {
+    content: "";
+    flex: 1;
+    min-width: 20px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(151, 71, 255, 0.8),
+        rgba(105, 66, 220, 0.3) 70%,
+        transparent
+    );
+}
+
+/* Smaller icons on mobile */
+
+@media (max-width: 600px) {
+    .movie-section-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .movie-section-heading {
+        gap: 0.7rem;
+    }
+}
+
+
 /* Subtle glow behind the artwork */
 
 .home-hero-image::before {

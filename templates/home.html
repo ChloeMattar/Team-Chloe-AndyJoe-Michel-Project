@@ -11,7 +11,11 @@
   </div>
 </section>
 
-<h2>Suggested Movies</h2>
+<div class ="movie-section-heading">
+  <h2>
+    <img src="{{ url_for('static', filename='images/icon-film.png') }}" class="movie-section-icon" alt="" aria-hidden="true"> Suggested Movies
+  </h2>
+</div>
   <div class="cards suggested-scroll" role="region" aria-label="Suggested movies" tabindex="0">
     {% for movie in items %}
       <article class="card">
@@ -32,7 +36,11 @@
     {% endfor %}
   </div>
 
-<h2>This Week's Trending Movies</h2>
+<div class ="movie-section-heading">
+  <h2>
+    <img src="{{ url_for('static', filename='images/icon-flame.png') }}" class="movie-section-icon" alt="" aria-hidden="true"> This Week's Trending Movies
+  </h2>
+</div>
 {% if trending_error %}
   <p>Unable to load trending movies. Please try again later.</p>
 {% elif trending %}
@@ -57,9 +65,5 @@
 {% else %}
   <p>No trending movies available.</p>
 {% endif %}
-
-<h2>Marathon</h2>
-  <p class="hint"><em>Create a marathon and binge watch movies with friends !</em></p>
-  <a href="{{ url_for('marathons') }}" class="marathon-button">My Marathons</a>
 
 {% endblock %}
