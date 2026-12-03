@@ -801,6 +801,25 @@ button[type=submit]:hover {
     border-left: 2px solid var(--text-secondary);
 }
 
+
+/* Movie age certification */
+.detail-meta .detail-certification {
+    display: inline-flex;
+    align-items: center;
+
+    margin-left: 1.3rem;
+    padding: 0.3rem 0.7rem;
+
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--purple);
+    border-radius: 8px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 /* Genre badges */
 .genre-badges {
     display: flex;
@@ -821,6 +840,19 @@ button[type=submit]:hover {
     font-family: var(--font-heading);
     font-size: 0.95rem;
     font-weight: 600;
+}
+
+/* Movie director information */
+.detail-directors {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.detail-directors strong {
+    color: var(--text);
+    font-weight: 700;
 }
 
 /* Description */
@@ -900,6 +932,131 @@ button[type=submit]:hover {
 .detail-more {
     margin-top: 3rem;
 }
+
+
+/* ==============================
+   WHERE TO WATCH
+============================== */
+
+.watch-providers {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.watch-providers h2 {
+    font-family: var(--font-heading);
+    color: var(--text);
+    margin: 0 0 1.2rem;
+}
+
+.watch-providers h3 {
+    font-family: var(--font-heading);
+    color: var(--text);
+    font-size: 1rem;
+    margin: 1.2rem 0 0.8rem;
+}
+
+.watch-provider-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.watch-provider-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+
+    background: var(--surface-hover);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    padding: 0.6rem 0.9rem;
+    flex: 0 1 230px;
+    min-width: 0;
+}
+
+.watch-provider-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.watch-provider-item span {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.watch-providers p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Responsive streaming-provider cards */
+@media (max-width: 600px) {
+    .watch-providers {
+        padding: 1rem;
+    }
+
+    .watch-provider-item {
+        flex: 1 1 100%;
+    }
+}
+
+/* TMDb watch link */
+.watch-providers-link {
+    margin-top: 1.5rem;
+    margin-bottom: 0.7rem;
+}
+
+.watch-providers-link a {
+    color: #c4b5fd;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.watch-providers-link a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.watch-providers-link a:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* JustWatch attribution */
+.watch-providers-attribution {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.watch-providers-attribution a {
+    color: #c4b5fd;
+    text-decoration: underline;
+}
+
+.watch-providers-attribution a:hover {
+    color: #ffffff;
+}
+
+.watch-providers-attribution a:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 3px;
+}
+
 
 .similar-movies {
     display: grid;
@@ -1077,6 +1234,7 @@ button[type=submit]:hover {
 
 @media (max-width: 768px) {
     .site-footer {
+        position: static;
         font-size: 0.75rem;
     }
 
@@ -1095,7 +1253,7 @@ button[type=submit]:hover {
     }
 
     body {
-        padding-bottom: 170px;
+        padding-bottom: 0;
     }
 }
 

@@ -24,7 +24,7 @@
 
 <h1>{{ item.title }}</h1>
 
-{% if item.vote_average or item.release_date or item.runtime %}
+{% if item.vote_average or item.release_date or item.runtime or item.certification %}
 <p class="detail-meta">
 {% if item.vote_average %}
     <span>⭐ {{ item.vote_average | round(1) }}/10</span>
@@ -35,6 +35,13 @@
 {% if item.runtime %}
     <span>{% if item.runtime >= 60 %}{{ item.runtime // 60 }}h{% endif %}{% if item.runtime % 60 %} {{ item.runtime % 60 }}m{% endif %}</span>
 {% endif %}
+
+{% if item.certification %}
+    <span class="detail-certification" title="Age certification in Lebanon">
+        Age: {{ item.certification }}
+    </span>
+{% endif %}
+
 </p>
 {% endif %}
 
@@ -44,6 +51,12 @@
     <span class="genre-badge">{{ genre.name }}</span>
 {% endfor %}
 </div>
+{% endif %}
+
+{% if item.directors %}
+<p class="detail-directors">
+    <strong>Directed by:</strong> {{ item.directors | join(", ") }}
+</p>
 {% endif %}
 
 {% if item.description %}
@@ -81,6 +94,84 @@
 </section>
 
 <section class="detail-more">
+
+<section class="watch-providers" aria-labelledby="watch-heading">
+    <h2 id="watch-heading">Where to Watch — Lebanon</h2>
+
+    {% if item.watch_providers is none %}
+        <p>Unable to load streaming availability.</p>
+
+    {% elif not item.watch_providers %}
+        <p>No viewing options listed for Lebanon.</p>
+
+    {% else %}
+
+        {% if item.watch_providers.get("flatrate") %}
+            <h3>Subscription</h3>
+            <ul class="watch-provider-list">
+                {% for provider in item.watch_providers["flatrate"] %}
+                    <li class="watch-provider-item">
+                        {% if provider.logo_path %}
+                        <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo" width="44" height="44" loading="lazy">
+                        {% endif %}
+                        <span>{{ provider.provider_name }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if item.watch_providers.get("rent") %}
+            <h3>Rent</h3>
+            <ul class="watch-provider-list">
+                {% for provider in item.watch_providers["rent"] %}
+                    <li class="watch-provider-item">
+                        {% if provider.logo_path %}
+                        <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo" width="44" height="44" loading="lazy">
+                        {% endif %}
+                        <span>{{ provider.provider_name }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if item.watch_providers.get("buy") %}
+            <h3>Purchase</h3>
+            <ul class="watch-provider-list">
+                {% for provider in item.watch_providers["buy"] %}
+                    <li class="watch-provider-item">
+                        {% if provider.logo_path %}
+                        <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo" width="44" height="44" loading="lazy">
+                        {% endif %}
+                        <span>{{ provider.provider_name }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if not item.watch_providers.get("flatrate")
+              and not item.watch_providers.get("rent")
+              and not item.watch_providers.get("buy") %}
+            <p>No viewing options listed for Lebanon.</p>
+        {% endif %}
+        {% if item.watch_providers.get("link") %}
+            <p class="watch-providers-link">
+                <a href="{{ item.watch_providers['link'] }}"
+                target="_blank"
+                rel="noopener noreferrer">
+                    View Watching Options on TMDb
+                </a>
+            </p>
+        {% endif %}
+
+        <p class="watch-providers-attribution">
+            Streaming availability data provided by
+            <a href="https://www.justwatch.com/"
+            target="_blank"
+            rel="noopener noreferrer">JustWatch</a>
+            via TMDb.
+        </p>       
+    {% endif %}
+</section>
 
 <h2>Cast</h2>
 {% if item.cast %}
