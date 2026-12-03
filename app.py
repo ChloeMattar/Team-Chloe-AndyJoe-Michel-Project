@@ -14,11 +14,11 @@ from discovery_validators import validate_movie_id
 from flask import (Flask, render_template, request, redirect, url_for,
                    session, flash, abort)
 from werkzeug.security import generate_password_hash, check_password_hash
-
 from models import db, User, Favorite, Marathon, MarathonMovie
 import api_client
-from discovery import get_suggested_movies, get_trending_movies
+from discovery import get_suggested_movies, get_trending_movies, get_multiple_recommendations
 from validators import validate_signup, validate_login, validate_search
+
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -474,6 +474,33 @@ def marathon_delete(marathon_id):
     db.session.commit()
     flash("Marathon deleted successfully.")
     return redirect(url_for("marathons"))
+
+
+@app.route("/favorites/recommend")
+@login_required
+def favorites_recommend():
+    items = Favorite.query.filter_by(user_id=session["user_id"]).all()
+
+    movie_ids = [int(item.movie_id) for item in items]
+    if not movie_ids:
+        return render_template(
+            "discovery_results.html",
+            movies=[],
+            error="Add some movies to your favorites to receive personalized recommendations.",
+            search_type="favorites_recommendations"
+        )
+    seed_ids = movie_ids[:5]
+    movies = get_multiple_recommendations(seed_ids)
+    error = None
+    if movies is None:
+        error = "Unable to retrieve recommendations. Please try again later."
+        movies = []
+    else:
+        movies = [movie for movie in movies if movie["id"] not in movie_ids]
+    
+    return render_template("discovery_results.html", movies=movies, error=error, search_type="favorites_recommendations")
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)

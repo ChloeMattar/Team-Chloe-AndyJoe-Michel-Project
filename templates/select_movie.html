@@ -8,37 +8,34 @@
     <form method="get" class="movie-search-form">
         <label for="movie-query">Movie Title</label>
         <div class="movie-search-row">
-        <input type="search"
-               id="movie-query"
-               name="q"
-               placeholder="Enter a movie title..."
-               value="{{ query }}"
-               required>
-        <button type="submit">Search</button>
+            <input type="search" id="movie-query" name="q" placeholder="Enter a movie title..." value="{{ query }}"
+                required>
+            <button type="submit">Search</button>
         </div>
     </form>
-        {# Display search validation errors, API errors or empty results#}
-        {% if error %}
-            <p class="discovery-error" role="alert">{{ error }}</p>
-        {% elif query and not movies %}
-        <p class="discovery-empty" role="status">No movies found. Try another search.</p>
+    {# Display search validation errors, API errors or empty results#}
+    {% if error %}
+    <p class="discovery-error" role="alert">{{ error }}</p>
+    {% elif query and not movies %}
+    <p class="discovery-empty" role="status">No movies found. Try another search.</p>
     {% endif %}
     <div class="cards">
         {% for movie in movies %}
-            <article class="card">
-                <a href="{{ url_for('discovery.get_movie_recommendations', movie_id=movie.id) }}">
-                    {% if movie.image %}
-                        <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
-                    {% else %}
-                        <p>No poster available.</p>
-                    {% endif %}
-                    <div class="movie-info">
-                        <h3>{{ movie.title }}</h3>
-                        <p>{{ movie.release_date }}</p>
-                    </div>
-                </a>
-            </article>
+        <article class="card">
+            <a href="{{ url_for('discovery.get_movie_recommendations', movie_id=movie.id) }}">
+                {% if movie.image %}
+                <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
+                {% else %}
+                <p>No poster available.</p>
+                {% endif %}
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.release_date }}</p>
+                </div>
+            </a>
+        </article>
         {% endfor %}
     </div>
 </section>
 {% endblock %}
+

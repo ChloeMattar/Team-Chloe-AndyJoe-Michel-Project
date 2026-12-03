@@ -60,5 +60,12 @@ def validate_page(page):
         return 1 <= int(page) <= 500
     except ValueError:
         return False
-
-
+    
+def validate_movie_selection(movie_ids):
+    movie_ids = list(dict.fromkeys(movie_ids))
+    if len(movie_ids) < 2 or len(movie_ids) > 5: 
+        return False
+    for movie_id in movie_ids:
+        if not validate_movie_id(str(movie_id)): 
+            return False
+    return True

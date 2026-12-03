@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Select Your Movies - MatchIt{% endblock %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='discovery.css') }}">
+
+<section class="discovery-page select-movie-page multiple-movie-page">
+
+    <h1>Select Your Movies</h1>
+    <p>Select 2 to 5 movies you love and discover personalized recommendations based on your combined tastes.</p>
+
+    <div class="movie-selection-layout">
+
+        {# LEFT COLUMN - Movie search and results #}
+        <section class="movie-search-section">
+
+            <form method="get" class="movie-search-form">
+                <label for="movie-query">Movie Title</label>
+
+                <div class="movie-search-row">
+                    <input type="search" id="movie-query" name="q" placeholder="Enter a movie title..."
+                        value="{{ query }}" required>
+
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+
+            {# Search errors and empty results #}
+            {% if error %}
+            <p class="discovery-error" role="alert">
+                {{ error }}
+            </p>
+            {% elif query and not movies %}
+            <p class="discovery-empty" role="status">
+                No movies found. Try another search.
+            </p>
+            {% endif %}
+
+            {% if movies %}
+            <h2>Search Results</h2>
+            {% endif %}
+
+            {# Search result cards #}
+            <div class="cards">
+                {% for movie in movies %}
+                <article class="card">
+
+                    {% if movie.image %}
+                    <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
+                    {% else %}
+                    <p>No poster available.</p>
+                    {% endif %}
+
+                    <div class="movie-info">
+                        <h3>{{ movie.title }}</h3>
+                        <p>{{ movie.release_date }}</p>
+                    </div>
+
+                    <form method="post" action="{{ url_for('discovery.add_selected_movie') }}">
+
+                        <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                        <input type="hidden" name="query" value="{{ query }}">
+
+                        <button type="submit" class="select-movie-button" aria-label="Select {{ movie.title }}"
+                            title="{% if movie.id in selected_movies %}Already selected{% elif selected_movies|length >= 5 %}Selection limit reached{% else %}Select movie{% endif %}"
+                            {% if movie.id in selected_movies or selected_movies|length>= 5 %}
+                            disabled
+                            {% endif %}>
+
+                            {% if movie.id in selected_movies %}
+                            ✓
+                            {% else %}
+                            +
+                            {% endif %}
+
+                        </button>
+                    </form>
+
+                </article>
+                {% endfor %}
+            </div>
+
+        </section>
+
+        {# RIGHT COLUMN - Selected movies #}
+        <aside class="selected-movies-section">
+
+            <h2>Your Selection</h2>
+
+            <p id="selection-counter">
+                {{ selected_movies|length }}/5 movies selected
+            </p>
+
+            {% if not selected_movies %}
+            <p class="selection-empty">
+                Search and select movies to start building your recommendations.
+            </p>
+            {% endif %}
+
+            <div id="selected-movies">
+
+                {% for movie in selected_movie_details %}
+                <article class="selected-movie-card">
+
+                    {% if movie.image %}
+                    <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
+                    {% else %}
+                    <p>No poster available.</p>
+                    {% endif %}
+
+                    <h3>{{ movie.title }}</h3>
+
+                    <form method="post" action="{{ url_for('discovery.remove_selected_movie') }}">
+
+                        <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                        <input type="hidden" name="query" value="{{ query }}">
+
+                        <button type="submit" class="remove-movie-button">
+                            Remove
+                        </button>
+
+                    </form>
+
+                </article>
+                {% endfor %}
+
+            </div>
+
+            {# Generate combined recommendations #}
+            <form method="post" action="{{ url_for('discovery.get_multiple_movie_recommendations') }}">
+
+                <button type="submit" id="generate-recommendations" {% if selected_movies|length < 2 %}disabled{% endif
+                    %}>
+                    Generate Recommendations
+                </button>
+
+            </form>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

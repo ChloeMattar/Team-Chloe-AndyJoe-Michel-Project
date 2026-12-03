@@ -118,6 +118,43 @@ def get_recommendations(movie_id, include_error=False):
         recommended_movie.append(format_movie(movie_recommend, genre_map)) # access reusable function
     return recommended_movie
 
+
+def get_multiple_recommendations(movie_ids):
+    movie_ids = list(dict.fromkeys(movie_ids))
+
+    if not movie_ids:
+        return []
+    
+    combined_movies={}
+    recommendation_counts={}
+    failed_requests=0
+    for movie_id in movie_ids: 
+        recommendations= get_recommendations(movie_id, include_error=True) 
+        seen_ids = set()
+        if recommendations is None: 
+            failed_requests +=1
+            continue
+        for recommendation in recommendations: 
+            recommended_id = recommendation["id"]
+            if recommended_id in seen_ids:
+                continue
+            seen_ids.add(recommended_id)
+            if recommended_id in movie_ids: 
+                continue 
+            combined_movies[recommended_id] = recommendation
+            if recommended_id in recommendation_counts:
+                recommendation_counts[recommended_id] += 1
+            else:
+                recommendation_counts[recommended_id] = 1
+    if failed_requests == len(movie_ids):
+        return None
+    ranked_movies = sorted(
+    combined_movies.values(),
+    key=lambda movie: ( recommendation_counts[movie["id"]],movie.get("vote_average") or 0),
+    reverse=True
+     )
+    return ranked_movies
+
 # Search by actor - director
 def search_person(name, include_error=False): # made for reusability in actor and director
     params = {"query": name}

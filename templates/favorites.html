@@ -3,6 +3,10 @@
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='favorites.css') }}">
 <h1>My Favorites</h1>
+<a href="{{ url_for('favorites_recommend') }}"
+   class="favorites-recommend-button">
+    Discover Recommendations →
+</a>
 <section class="favorites-filters">
   <h2>Filter Your Favorites</h2>
 

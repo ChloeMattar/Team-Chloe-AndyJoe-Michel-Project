@@ -196,6 +196,39 @@
     transition: transform 0.25s, box-shadow 0.25s;
 }
 
+/* Movie recommendation buttons */
+.rec-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.rec-buttons .rec-button {
+    flex: 0 1 auto;
+    margin: 0;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    border-radius: 24px;
+    color: var(--text);
+    box-shadow: none;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.rec-buttons .rec-button:hover {
+    background: rgba(139, 92, 246, 0.25);
+    box-shadow: none;
+}
+
 .rec-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(146, 43, 238, 0.55);

@@ -4,6 +4,9 @@ from api_client import get_genre_map
 from discovery import discover_by_genre, discover_by_mood, search_actor as api_search_actor, search_director as api_search_director, get_random_movie, get_recommendations
 from validators import validate_search
 from advanced_filters import get_filtered_movies
+from flask import session
+from discovery_validators import validate_movie_selection 
+from discovery import get_multiple_recommendations
 import api_client
 discovery_bp = Blueprint("discovery", __name__)
 
@@ -174,3 +177,88 @@ def select_recommendation_movie():
                 error = "Unable to search for movies. Please try again later."
                 movies = []
     return render_template("select_movie.html", movies=movies, query=query, error=error)
+
+
+@discovery_bp.route("/recommendations/multiple")
+def select_multiple_movies():
+    query = request.args.get("q", "").strip()
+    movies = []
+    error = None
+    selected_movies = session.get("selected_movies", [])
+
+    if "q" in request.args:
+        error = validate_search(query)
+
+        if error is None:
+            movies = api_client.search(query, include_error=True)
+
+            if movies is None:
+                error = "Unable to search for movies. Please try again later."
+                movies = []
+    selected_movie_details = []
+
+    for movie_id in selected_movies:
+        movie = api_client.get_item(movie_id)
+        if movie:
+            selected_movie_details.append(movie)
+    return render_template(
+        "select_multiple_movies.html",
+        movies=movies,
+        query=query,
+        error=error,
+        selected_movies=selected_movies,
+        selected_movie_details=selected_movie_details
+    )
+
+@discovery_bp.route("/recommendations/multiple/add", methods=["POST"])
+def add_selected_movie():
+    movie_id = request.form.get("movie_id")
+    query = request.form.get("query")
+
+    if not validate_movie_id(movie_id):
+        return "Invalid Movie ID", 400
+
+    movie_id = int(movie_id)
+
+    selected_movies = session.get("selected_movies", [])
+
+    if movie_id not in selected_movies and len(selected_movies) < 5:
+        selected_movies.append(movie_id)
+        session["selected_movies"] = selected_movies
+
+    if query:
+        return redirect(url_for("discovery.select_multiple_movies", q=query))
+    else: 
+        return redirect(url_for("discovery.select_multiple_movies"))
+
+
+@discovery_bp.route("/recommendations/multiple/remove", methods=["POST"])
+def remove_selected_movie():
+    movie_id = request.form.get("movie_id")
+    query = request.form.get("query")
+    if not validate_movie_id(movie_id):
+        return "Invalid Movie ID", 400
+    movie_id = int(movie_id)
+
+    selected_movies = session.get("selected_movies", [])
+
+    if movie_id in selected_movies: 
+        selected_movies.remove(movie_id)        
+        session["selected_movies"] = selected_movies
+    if query:
+        return redirect(url_for("discovery.select_multiple_movies", q=query))
+    else: 
+        return redirect(url_for("discovery.select_multiple_movies"))
+
+@discovery_bp.route("/recommendations/multiple/results", methods=["POST"])
+def get_multiple_movie_recommendations():
+    movie_ids = session.get("selected_movies", [])
+
+    if not validate_movie_selection(movie_ids):
+        return redirect(url_for("discovery.select_multiple_movies"))
+    movies = get_multiple_recommendations(movie_ids)
+    error = None
+    if movies is None: 
+        error = "Unable to retrieve recommendations. Please try again later."
+        movies = []
+    return render_template("discovery_results.html", movies=movies, error=error, search_type="multiple_recommendations")

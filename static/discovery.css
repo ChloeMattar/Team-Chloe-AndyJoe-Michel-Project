@@ -29,16 +29,12 @@
     max-width: 75%;
     height: 200px;
     background:
-        radial-gradient(
-            ellipse closest-side at 38% 60%,
+        radial-gradient(ellipse closest-side at 38% 60%,
             rgba(18, 111, 229, 0.4),
-            transparent
-        ),
-        radial-gradient(
-            ellipse closest-side at 62% 50%,
+            transparent),
+        radial-gradient(ellipse closest-side at 62% 50%,
             rgba(146, 43, 238, 0.55),
-            transparent
-        );
+            transparent);
 }
 
 .discovery-hero h1 {
@@ -68,9 +64,7 @@
     max-width: 36%;
     height: auto;
     margin-bottom: -32px;
-    filter: drop-shadow(
-        0 0 18px rgba(146, 43, 238, 0.45)
-    );
+    filter: drop-shadow(0 0 18px rgba(146, 43, 238, 0.45));
 }
 
 
@@ -121,7 +115,7 @@
     font-size: 1.6rem;
 }
 
-.section-heading > div {
+.section-heading>div {
     border-left: 3px solid var(--purple);
     padding-left: 0.8rem;
 }
@@ -152,11 +146,9 @@
 }
 
 .genre-options button {
-    --overlay: linear-gradient(
-        to top,
-        rgba(5, 10, 25, 0.85),
-        rgba(5, 10, 25, 0.1) 60%
-    );
+    --overlay: linear-gradient(to top,
+            rgba(5, 10, 25, 0.85),
+            rgba(5, 10, 25, 0.1) 60%);
 
     --card-image: none;
     --card-color: var(--line);
@@ -307,11 +299,9 @@
     padding: 8px 6px;
 
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             rgba(var(--mood), 0.3),
-            rgba(var(--mood), 0.04) 70%
-        ),
+            rgba(var(--mood), 0.04) 70%),
         var(--glass);
 
     border: 1px solid rgba(var(--mood), 0.6);
@@ -373,11 +363,9 @@
 
 .mood-options button:hover {
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             rgba(var(--mood), 0.5),
-            rgba(var(--mood), 0.12) 70%
-        ),
+            rgba(var(--mood), 0.12) 70%),
         var(--glass);
 
     border-color: rgb(var(--mood));
@@ -547,21 +535,17 @@
     height: 4px;
     margin-top: 0.5rem;
 
-    background: linear-gradient(
-        90deg,
-        var(--purple),
-        var(--blue)
-    );
+    background: linear-gradient(90deg,
+            var(--purple),
+            var(--blue));
 
     border-radius: 4px;
 }
 
 .discovery-results .cards {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(190px, 1fr)
-    );
+    grid-template-columns: repeat(auto-fill,
+            minmax(190px, 1fr));
     gap: 1.5rem;
 }
 
@@ -599,7 +583,7 @@
 
 /* Missing poster */
 
-.discovery-results .card a > p {
+.discovery-results .card a>p {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -673,10 +657,8 @@
     padding: 0.7rem 1.3rem;
 
     background:
-        linear-gradient(
-            var(--surface),
-            var(--surface)
-        ) padding-box,
+        linear-gradient(var(--surface),
+            var(--surface)) padding-box,
         var(--gradient) border-box;
 
     border: 1px solid transparent;
@@ -734,7 +716,7 @@
 
 /* Page heading */
 
-.select-movie-page > h1 {
+.select-movie-page>h1 {
     margin-bottom: 0.5rem;
 
     font-family: var(--font-heading);
@@ -743,7 +725,7 @@
     color: var(--text);
 }
 
-.select-movie-page > h1::after {
+.select-movie-page>h1::after {
     content: "";
     display: block;
 
@@ -755,7 +737,7 @@
     background: var(--gradient);
 }
 
-.select-movie-page > p {
+.select-movie-page>p {
     margin-bottom: 0.4rem;
 
     color: var(--text-secondary);
@@ -775,11 +757,9 @@
     padding: 1rem;
     margin: 0 0 1.5rem;
 
-    background: linear-gradient(
-        135deg,
-        #111e37,
-        #201839
-    );
+    background: linear-gradient(135deg,
+            #111e37,
+            #201839);
 
     border: 1px solid rgba(155, 114, 255, 0.35);
     border-radius: 15px;
@@ -890,10 +870,8 @@
 
 .discovery-page.select-movie-page .cards {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(200px, 1fr)
-    );
+    grid-template-columns: repeat(auto-fit,
+            minmax(200px, 1fr));
 
     gap: 1.2rem;
     width: 100%;
@@ -1155,7 +1133,7 @@
         height: 270px;
     }
 
-    .discovery-results .card a > p {
+    .discovery-results .card a>p {
         height: 55%;
         font-size: 0.85rem;
     }
@@ -1256,4 +1234,313 @@
     .select-movie-page .movie-search-row button:hover {
         transform: none;
     }
+}
+
+
+/* ========================================
+   MULTIPLE-MOVIE RECOMMENDATIONS
+   ======================================== */
+
+.multiple-movie-page {
+    max-width: 1400px;
+    width: 100%;
+    margin-inline: auto;
+}
+
+/* Two-column layout */
+
+.movie-selection-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 28px;
+    margin-top: 28px;
+    overflow: visible;
+}
+
+.movie-search-section {
+    min-width: 0;
+}
+
+.movie-search-section h2 {
+    font-size: 1.25rem;
+    margin: 24px 0 16px;
+}
+
+.multiple-movie-page .movie-search-form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+
+/* Search result cards */
+
+.multiple-movie-page.select-movie-page .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.multiple-movie-page.select-movie-page .card {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* Movie selection overlay */
+
+.multiple-movie-page .card > form {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+/* Circular movie selection button */
+
+.multiple-movie-page .select-movie-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    background:
+        linear-gradient(#101528, #101528) padding-box,
+        var(--gradient) border-box;
+
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s ease;
+}
+
+.multiple-movie-page .select-movie-button:hover:not(:disabled) {
+    background: var(--gradient);
+}
+
+.multiple-movie-page .select-movie-button:disabled {
+    background: #292d38;
+    border: 2px solid #626775;
+    color: #8b909c;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+/* Selected movies panel */
+.selected-movies-section {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+
+    height: calc(100dvh - 200px);
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+.selected-movies-section h2 {
+    font-size: 1.3rem;
+    margin: 0 0 8px;
+}
+
+#selection-counter {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0 0 18px;
+}
+
+.selection-empty {
+    padding: 18px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Selected movie cards */
+
+#selected-movies {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    margin-bottom: 16px;
+}
+
+#selected-movies::-webkit-scrollbar {
+    display: none;
+}
+
+.selected-movie-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+}
+
+.selected-movie-card img {
+    width: 48px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.selected-movie-card h3 {
+    font-size: 0.85rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.selected-movie-card>p {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+
+/* Remove button */
+
+.remove-movie-button {
+    padding: 6px 8px;
+    background: transparent;
+    border: 1px solid rgba(239, 100, 130, 0.3);
+    border-radius: 8px;
+    color: #f19aae;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.remove-movie-button:hover {
+    background: rgba(239, 100, 130, 0.12);
+}
+
+/* Generate recommendations */
+
+#generate-recommendations {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--gradient);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#generate-recommendations:disabled {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Keyboard accessibility */
+
+.multiple-movie-page button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1000px) {
+    .movie-selection-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+        gap: 18px;
+    }
+
+    .multiple-movie-page .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .selected-movies-section {
+        padding: 16px;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+    .movie-selection-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .selected-movies-section {
+        position: static;
+        grid-row: 1;
+        height: auto;
+    }
+
+    #selected-movies {
+        overflow: visible;
+    }
+}
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .multiple-movie-page button {
+        transition: none;
+    }
+}
+
+/* Back to movie selection */
+
+.back-to-selection {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    margin-bottom: 12px;
+    background: var(--gradient);
+    border: none;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-to-selection:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(146, 43, 238, 0.3);
+}
+
+.back-to-selection:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
 }
