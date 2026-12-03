@@ -1,6 +1,6 @@
-/* ==============================
-   1. PAGE AND HERO
-============================== */
+/* =====================================
+   1. DISCOVERY PAGE AND HERO
+===================================== */
 
 .discovery-page {
     max-width: 1100px;
@@ -18,7 +18,7 @@
     padding: 0 1rem;
 }
 
-/* Soft blue and purple glow centered behind the artwork */
+/* Blue and purple glow behind hero artwork */
 .discovery-hero::before {
     content: "";
     position: absolute;
@@ -29,8 +29,16 @@
     max-width: 75%;
     height: 200px;
     background:
-        radial-gradient(ellipse closest-side at 38% 60%, rgba(18, 111, 229, 0.4), transparent),
-        radial-gradient(ellipse closest-side at 62% 50%, rgba(146, 43, 238, 0.55), transparent);
+        radial-gradient(
+            ellipse closest-side at 38% 60%,
+            rgba(18, 111, 229, 0.4),
+            transparent
+        ),
+        radial-gradient(
+            ellipse closest-side at 62% 50%,
+            rgba(146, 43, 238, 0.55),
+            transparent
+        );
 }
 
 .discovery-hero h1 {
@@ -54,31 +62,37 @@
     font-size: 1rem;
 }
 
-/* Hero artwork: its bottom edge hides behind the Genre box */
 .discovery-hero img {
     align-self: flex-end;
     width: 280px;
     max-width: 36%;
     height: auto;
     margin-bottom: -32px;
-    filter: drop-shadow(0 0 18px rgba(146, 43, 238, 0.45));
+    filter: drop-shadow(
+        0 0 18px rgba(146, 43, 238, 0.45)
+    );
 }
 
-/* ==============================
-   2. GENRE AND MOOD SECTIONS
-============================== */
+
+/* =====================================
+   2. SHARED DISCOVERY SECTIONS
+===================================== */
 
 .genre-section,
-.mood-section {
+.mood-section,
+.advanced-section {
     position: relative;
     z-index: 1;
     margin-bottom: 1rem;
     padding: 1rem 1.25rem;
+
     background: var(--surface);
     border: 1px solid rgba(18, 111, 229, 0.4);
     border-radius: 18px;
     box-shadow: var(--shadow);
 }
+
+/* Shared section heading */
 
 .section-heading {
     display: flex;
@@ -91,14 +105,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 50px;
     height: 50px;
     flex-shrink: 0;
+
     border: 2px solid transparent;
     border-radius: 14px;
+
     background:
         linear-gradient(var(--bg), var(--bg)) padding-box,
         var(--gradient) border-box;
+
     box-shadow: 0 0 14px rgba(146, 43, 238, 0.5);
     font-size: 1.6rem;
 }
@@ -121,25 +139,32 @@
     font-size: 0.9rem;
 }
 
-/* ==============================
+
+/* =====================================
    3. GENRE CARDS
-============================== */
+===================================== */
 
 .genre-options,
 .mood-options {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 12px;
 }
 
 .genre-options button {
-    --overlay: linear-gradient(to top, rgba(5, 10, 25, 0.85), rgba(5, 10, 25, 0.1) 60%);
+    --overlay: linear-gradient(
+        to top,
+        rgba(5, 10, 25, 0.85),
+        rgba(5, 10, 25, 0.1) 60%
+    );
+
     --card-image: none;
     --card-color: var(--line);
 
     display: flex;
     align-items: flex-end;
     justify-content: center;
+
     width: 100%;
     min-height: 90px;
     padding: 0 6px 10px;
@@ -148,6 +173,7 @@
     background-image: var(--overlay), var(--card-image);
     background-size: cover;
     background-position: center;
+
     border: 1px solid var(--card-color);
     border-radius: 14px;
 
@@ -161,7 +187,7 @@
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* Images are matched to the TMDb genre ID, not the order */
+/* Genre artwork matched by TMDb genre ID */
 
 .genre-options button[value="28"] {
     --card-image: url("images/action_icon_only_4x.png");
@@ -198,9 +224,10 @@
     box-shadow: 0 0 22px var(--card-color);
 }
 
-/* ==============================
+
+/* =====================================
    4. MOOD BUTTONS
-============================== */
+===================================== */
 
 .mood-options button {
     --mood: 146, 43, 238;
@@ -209,13 +236,19 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
+
     width: 100%;
     min-height: 56px;
     padding: 8px 6px;
 
     background:
-        linear-gradient(135deg, rgba(var(--mood), 0.3), rgba(var(--mood), 0.04) 70%),
+        linear-gradient(
+            135deg,
+            rgba(var(--mood), 0.3),
+            rgba(var(--mood), 0.04) 70%
+        ),
         var(--glass);
+
     border: 1px solid rgba(var(--mood), 0.6);
     border-radius: 12px;
 
@@ -229,40 +262,207 @@
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* Each mood has its own color */
-.mood-options button[value="happy"] { --mood: 245, 184, 46; }
-.mood-options button[value="sad"] { --mood: 74, 163, 255; }
-.mood-options button[value="romantic"] { --mood: 255, 92, 138; }
-.mood-options button[value="scary"] { --mood: 157, 107, 255; }
-.mood-options button[value="exciting"] { --mood: 255, 138, 61; }
-.mood-options button[value=""] { --mood: 46, 230, 208; }
+/* Individual mood colors */
 
-/* Emoji inside a small glowing circle */
+.mood-options button[value="happy"] {
+    --mood: 245, 184, 46;
+}
+
+.mood-options button[value="emotional"] {
+    --mood: 74, 163, 255;
+}
+
+.mood-options button[value="romantic"] {
+    --mood: 255, 92, 138;
+}
+
+.mood-options button[value="scary"] {
+    --mood: 157, 107, 255;
+}
+
+.mood-options button[value="adventurous"] {
+    --mood: 255, 138, 61;
+}
+
+.mood-options button[value="mind_bending"] {
+    --mood: 46, 230, 208;
+}
+
+/* Glowing emoji circle */
+
 .mood-emoji {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 30px;
     height: 30px;
     flex-shrink: 0;
+
     background: rgba(var(--mood), 0.25);
     border: 1px solid rgba(var(--mood), 0.6);
     border-radius: 50%;
+
     font-size: 1rem;
 }
 
 .mood-options button:hover {
     background:
-        linear-gradient(135deg, rgba(var(--mood), 0.5), rgba(var(--mood), 0.12) 70%),
+        linear-gradient(
+            135deg,
+            rgba(var(--mood), 0.5),
+            rgba(var(--mood), 0.12) 70%
+        ),
         var(--glass);
+
     border-color: rgb(var(--mood));
     transform: translateY(-4px);
     box-shadow: 0 0 18px rgba(var(--mood), 0.5);
 }
 
-/* ==============================
-   5. DISCOVERY RESULTS
-============================== */
+
+/* =====================================
+   5. ADVANCED FILTERS
+===================================== */
+
+.advanced-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+/* Individual filter fields */
+
+.advanced-form .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.advanced-form .filter-field label {
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Shared input and dropdown styling */
+
+.advanced-form input,
+.advanced-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color-scheme: dark;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.advanced-form input::placeholder {
+    color: var(--text-secondary);
+}
+
+.advanced-form select {
+    cursor: pointer;
+}
+
+.advanced-form select option {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.advanced-form input:hover,
+.advanced-form select:hover {
+    border-color: var(--purple);
+}
+
+.advanced-form input:focus,
+.advanced-form select:focus {
+    outline: none;
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(146, 43, 238, 0.2);
+}
+
+/* Filter action buttons */
+
+.advanced-form .filter-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+
+    margin-top: 0.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.advanced-form .apply-filters,
+.advanced-form .reset-filters {
+    min-height: 42px;
+    padding: 0.7rem 1.5rem;
+
+    border-radius: 10px;
+
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s,
+        border-color 0.2s;
+}
+
+/* Primary action */
+
+.advanced-form .apply-filters {
+    background: var(--gradient);
+    border: 1px solid transparent;
+    color: #ffffff;
+}
+
+.advanced-form .apply-filters:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(146, 43, 238, 0.35);
+}
+
+/* Secondary action */
+
+.advanced-form .reset-filters {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+}
+
+.advanced-form .reset-filters:hover {
+    background: var(--surface-hover);
+    border-color: var(--purple);
+    color: var(--text);
+}
+
+
+/* =====================================
+   6. DISCOVERY RESULTS
+===================================== */
 
 .discovery-results {
     margin-top: 1.5rem;
@@ -281,13 +481,22 @@
     width: 50px;
     height: 4px;
     margin-top: 0.5rem;
-    background: linear-gradient(90deg, var(--purple), var(--blue));
+
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--blue)
+    );
+
     border-radius: 4px;
 }
 
 .discovery-results .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(190px, 1fr)
+    );
     gap: 1.5rem;
 }
 
@@ -329,23 +538,30 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 100%;
     height: 60%;
     margin: 0;
     padding: 1rem;
+
     background: var(--surface-hover);
     color: var(--text-secondary);
     text-align: center;
 }
 
-/* Error and empty messages */
+
+/* =====================================
+   7. ERROR AND EMPTY MESSAGES
+===================================== */
 
 .discovery-error {
     margin: 1.5rem 0;
     padding: 1rem 1.2rem;
+
     background: rgba(255, 80, 100, 0.08);
     border: 1px solid rgba(255, 80, 100, 0.4);
     border-radius: 12px;
+
     color: #ffb3bd;
     font-size: 0.95rem;
     line-height: 1.5;
@@ -354,47 +570,394 @@
 .discovery-empty {
     margin: 1.5rem 0;
     padding: 1rem 1.2rem;
+
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
+
     color: var(--text-secondary);
     font-size: 0.95rem;
     text-align: center;
 }
 
-/* ==============================
-   6. KEYBOARD ACCESSIBILITY
-============================== */
+
+/* =====================================
+   8. RESULTS PAGINATION
+===================================== */
+
+.discovery-page .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin: 2.5rem 0 1.5rem;
+    padding: 1rem 0;
+}
+
+/* Previous and Next buttons */
+
+.discovery-page .pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    min-height: 44px;
+    padding: 0.7rem 1.3rem;
+
+    background:
+        linear-gradient(
+            var(--surface),
+            var(--surface)
+        ) padding-box,
+        var(--gradient) border-box;
+
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.discovery-page .pagination a:hover {
+    background: var(--gradient);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(146, 43, 238, 0.3);
+}
+
+/* Current page number */
+
+.discovery-page .pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   9. SELECT MOVIE PAGE
+===================================== */
+
+.discovery-page.select-movie-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0.5rem 0 3rem;
+}
+
+/* Page heading */
+
+.select-movie-page > h1 {
+    margin-bottom: 0.5rem;
+
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.select-movie-page > h1::after {
+    content: "";
+    display: block;
+
+    width: 65px;
+    height: 4px;
+    margin-top: 10px;
+
+    border-radius: 10px;
+    background: var(--gradient);
+}
+
+.select-movie-page > p {
+    margin-bottom: 0.4rem;
+
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Compact movie search container */
+
+.select-movie-page .movie-search-form {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+
+    padding: 1rem;
+    margin: 0 0 1.5rem;
+
+    background: linear-gradient(
+        135deg,
+        #111e37,
+        #201839
+    );
+
+    border: 1px solid rgba(155, 114, 255, 0.35);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Decorative gradient accent */
+
+.select-movie-page .movie-search-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+
+    width: 75px;
+    height: 3px;
+
+    border-radius: 10px;
+    background: var(--gradient);
+}
+
+.select-movie-page .movie-search-form:focus-within {
+    border-color: var(--purple);
+    box-shadow: 0 0 20px rgba(132, 75, 220, 0.12);
+}
+
+.select-movie-page .movie-search-form label {
+    display: block;
+    margin-bottom: 0.55rem;
+
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Search row */
+
+.select-movie-page .movie-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.6rem;
+}
+
+.select-movie-page .movie-search-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0.6rem 0.85rem;
+
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.select-movie-page .movie-search-row input::placeholder {
+    color: var(--text-secondary);
+}
+
+.select-movie-page .movie-search-row input:focus {
+    outline: none;
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(146, 43, 238, 0.2);
+}
+
+/* Search button */
+
+.select-movie-page .movie-search-row button {
+    min-height: 40px;
+    padding: 0.6rem 1.2rem;
+
+    background: var(--gradient);
+    border: none;
+    border-radius: 10px;
+
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.select-movie-page .movie-search-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(146, 43, 238, 0.3);
+}
+
+/* Select Movie result cards */
+
+.discovery-page.select-movie-page .cards {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+
+    gap: 1.2rem;
+    width: 100%;
+    margin-top: 1.25rem;
+}
+
+.discovery-page.select-movie-page .card {
+    width: 100%;
+    min-width: 0;
+    max-width: 300px;
+    aspect-ratio: 2 / 3;
+    border-radius: 12px;
+}
+
+.select-movie-page .movie-info {
+    padding: 0.8rem;
+}
+
+.select-movie-page .movie-info h3 {
+    font-size: 0.95rem;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+}
+
+.select-movie-page .movie-info p {
+    font-size: 0.75rem;
+}
+
+
+/* =====================================
+   10. SELECT MOVIE MESSAGES
+===================================== */
+
+.select-movie-page .discovery-empty,
+.select-movie-page .discovery-error {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    width: 100%;
+    max-width: 520px;
+    box-sizing: border-box;
+
+    margin: 1rem 0 1.5rem;
+    padding: 1rem 1.2rem;
+
+    border-radius: 16px;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* Message icon */
+
+.select-movie-page .discovery-empty::before,
+.select-movie-page .discovery-error::before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+
+    border-radius: 50%;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Empty results */
+
+.select-movie-page .discovery-empty {
+    background: #0f2344;
+    border: 1px solid #2d5da8;
+    color: #d8e6ff;
+}
+
+.select-movie-page .discovery-empty::before {
+    content: "×";
+    color: #55c8ff;
+    border: 1.5px solid #55c8ff;
+}
+
+/* API error */
+
+.select-movie-page .discovery-error {
+    background: #321526;
+    border: 1px solid #c7466f;
+    color: #ffb6c9;
+}
+
+.select-movie-page .discovery-error::before {
+    content: "!";
+    color: #ff7a9b;
+    border: 1.5px solid #ff7a9b;
+}
+
+
+/* =====================================
+   11. KEYBOARD ACCESSIBILITY
+===================================== */
 
 .genre-options button:focus-visible,
 .mood-options button:focus-visible,
-.discovery-results .card a:focus-visible {
+.advanced-form button:focus-visible,
+.discovery-results .card a:focus-visible,
+.discovery-page .pagination a:focus-visible,
+.select-movie-page .movie-search-row button:focus-visible {
     outline: 3px solid var(--cyan);
     outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .genre-options button,
-    .mood-options button,
-    .discovery-results .card {
-        transition: none;
-    }
 
-    .genre-options button:hover,
-    .mood-options button:hover,
-    .discovery-results .card:hover {
-        transform: none;
-    }
-}
-
-/* ==============================
-   7. TABLET
-============================== */
+/* =====================================
+   12. TABLET RESPONSIVENESS
+===================================== */
 
 @media (max-width: 900px) {
+
     .genre-options,
     .mood-options {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .advanced-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .discovery-hero h1 {
@@ -406,14 +969,20 @@
     }
 }
 
-/* ==============================
-   8. MOBILE
-============================== */
+
+/* =====================================
+   13. MOBILE RESPONSIVENESS
+===================================== */
 
 @media (max-width: 600px) {
+
+    /* Navigation */
+
     .nav {
         position: static;
     }
+
+    /* Discovery hero */
 
     .discovery-hero {
         padding: 0;
@@ -433,8 +1002,11 @@
         margin-bottom: -20px;
     }
 
+    /* Shared sections */
+
     .genre-section,
-    .mood-section {
+    .mood-section,
+    .advanced-section {
         padding: 0.8rem;
     }
 
@@ -452,9 +1024,11 @@
         font-size: 0.8rem;
     }
 
+    /* Genres and moods */
+
     .genre-options,
     .mood-options {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
@@ -474,6 +1048,34 @@
         height: 28px;
         font-size: 0.95rem;
     }
+
+    /* Advanced filters */
+
+    .advanced-form {
+        gap: 0.8rem;
+        margin-top: 1rem;
+    }
+
+    .advanced-form .filter-field label {
+        font-size: 0.8rem;
+    }
+
+    .advanced-form input,
+    .advanced-form select {
+        font-size: 0.85rem;
+        padding: 0.6rem;
+    }
+
+    .advanced-form .filter-actions {
+        gap: 0.6rem;
+    }
+
+    .advanced-form .filter-actions button {
+        flex: 1;
+        padding: 0.7rem 0.8rem;
+    }
+
+    /* Discovery results */
 
     .discovery-results h2 {
         font-size: 1.4rem;
@@ -505,85 +1107,45 @@
     .discovery-results .movie-info p {
         font-size: 0.75rem;
     }
+
+    /* Select Movie page */
+
+    .select-movie-page .movie-search-form {
+        max-width: 100%;
+        padding: 0.9rem;
+    }
+
+    .select-movie-page .movie-search-row {
+        flex-direction: column;
+    }
+
+    .select-movie-page .movie-search-row input,
+    .select-movie-page .movie-search-row button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .discovery-page.select-movie-page .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+    }
+
+    .discovery-page.select-movie-page .card {
+        max-width: none;
+    }
 }
 
-/* ==============================
-   9. RESULTS PAGINATION
-============================== */
 
-.discovery-page .pagination {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 1rem;
+/* =====================================
+   14. SMALL MOBILE DEVICES
+===================================== */
 
-    margin: 2.5rem 0 1.5rem;
-    padding: 1rem 0;
-}
-
-/* Previous and Next buttons */
-.discovery-page .pagination a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 110px;
-    min-height: 44px;
-    padding: 0.7rem 1.3rem;
-
-    background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        var(--gradient) border-box;
-
-    border: 1px solid transparent;
-    border-radius: 30px;
-
-    color: var(--text);
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-
-    transition: transform 0.2s ease,
-                box-shadow 0.2s ease;
-}
-
-/* Hover effect */
-.discovery-page .pagination a:hover {
-    background: var(--gradient);
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(146, 43, 238, 0.3);
-}
-
-/* Current page number */
-.discovery-page .pagination span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 44px;
-    padding: 0.6rem 1.2rem;
-
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-
-    color: var(--text);
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-/* Keyboard accessibility */
-.discovery-page .pagination a:focus-visible {
-    outline: 3px solid var(--cyan);
-    outline-offset: 3px;
-}
-
-/* Mobile devices */
 @media (max-width: 480px) {
+
+    .advanced-form {
+        grid-template-columns: 1fr;
+    }
+
     .discovery-page .pagination {
         gap: 0.5rem;
         margin-top: 1.5rem;
@@ -601,475 +1163,32 @@
     }
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    .discovery-page .pagination a {
-        transition: none;
-    }
-
-    .discovery-page .pagination a:hover {
-        transform: none;
-    }
-}
-
-
-/* ==================================
-   SELECT MOVIE PAGE
-================================== */
-
-.select-movie-page {
-    padding-top: 2rem;
-}
-
-.select-movie-page > h1 {
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 4vw, 2.6rem);
-    font-weight: 800;
-    margin-bottom: 0.6rem;
-    color: var(--text);
-}
-
-.select-movie-page > p {
-    color: var(--text-secondary);
-    font-size: 1rem;
-    margin-bottom: 2rem;
-    line-height: 1.6;
-}
-
-/* Search form container */
-
-.movie-search-form {
-    max-width: 800px;
-    padding: 1.5rem;
-    margin-bottom: 2rem;
-
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-}
-
-.movie-search-form label {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.8rem;
-}
-
-/* Search input and button */
-
-.movie-search-row {
-    display: flex;
-    align-items: stretch;
-    gap: 0.8rem;
-}
-
-.movie-search-row input {
-    flex: 1;
-    min-width: 0;
-    min-height: 48px;
-    padding: 0.8rem 1rem;
-
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 1rem;
-
-    transition: border-color 0.2s,
-                box-shadow 0.2s;
-}
-
-.movie-search-row input::placeholder {
-    color: var(--text-secondary);
-}
-
-.movie-search-row input:focus {
-    outline: none;
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(146, 43, 238, 0.2);
-}
-
-/* Search button */
-
-.movie-search-row button {
-    min-height: 48px;
-    padding: 0.8rem 2rem;
-
-    background: var(--gradient);
-    border: none;
-    border-radius: 12px;
-
-    color: #ffffff;
-    font-family: var(--font-heading);
-    font-size: 0.95rem;
-    font-weight: 700;
-
-    cursor: pointer;
-    transition: transform 0.2s,
-                box-shadow 0.2s;
-}
-
-.movie-search-row button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(146, 43, 238, 0.3);
-}
-
-.movie-search-row button:focus-visible {
-    outline: 3px solid var(--cyan);
-    outline-offset: 3px;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-    .select-movie-page {
-        padding-top: 1rem;
-    }
-
-    .movie-search-form {
-        padding: 1rem;
-    }
-
-    .movie-search-row {
-        flex-direction: column;
-    }
-
-    .movie-search-row input,
-    .movie-search-row button {
-        width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .movie-search-row input,
-    .movie-search-row button {
-        transition: none;
-    }
-
-    .movie-search-row button:hover {
-        transform: none;
-    }
-}
-
-/* Smaller Select Movie page */
-
-.discovery-page.select-movie-page {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0.5rem 0 3rem;
-}
-
-.select-movie-page > h1 {
-    font-size: 2rem;
-    margin-bottom: 0.4rem;
-}
-
-.select-movie-page > p {
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-}
-
-/* Smaller search container */
-
-.select-movie-page .movie-search-form {
-    width: 100%;
-    max-width: 620px;
-    box-sizing: border-box;
-    padding: 1rem 1.2rem;
-    margin-bottom: 1.5rem;
-    border-radius: 14px;
-}
-
-.select-movie-page .movie-search-form label {
-    font-size: 0.9rem;
-    margin-bottom: 0.6rem;
-}
-
-/* Smaller search input */
-
-.select-movie-page .movie-search-row input {
-    min-height: 42px;
-    padding: 0.65rem 0.9rem;
-    font-size: 0.9rem;
-}
-
-/* Smaller search button */
-
-.select-movie-page .movie-search-row button {
-    min-height: 42px;
-    padding: 0.65rem 1.4rem;
-    font-size: 0.9rem;
-}
-
-/* Select Movie results layout */
-
-.select-movie-page .cards {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(210px, 1fr)
-    );
-    gap: 1.3rem;
-    width: 100%;
-    margin-top: 1.5rem;
-}
-
-.select-movie-page .card {
-    width: 100%;
-    max-width: 300px;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .select-movie-page .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.8rem;
-    }
-
-    .select-movie-page .card {
-        max-width: none;
-    }
-}
 
 /* =====================================
-   SELECT MOVIE - COMPACT SEARCH DESIGN
+   15. REDUCED MOTION ACCESSIBILITY
 ===================================== */
 
-/* Smaller heading */
-.discovery-page.select-movie-page > h1 {
-    font-size: 1.9rem;
-    margin-bottom: 0.5rem;
-}
+@media (prefers-reduced-motion: reduce) {
 
-/* Colored accent underneath title */
-.select-movie-page > h1::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 4px;
-    margin-top: 10px;
-    border-radius: 10px;
-    background: var(--gradient);
-}
-
-.discovery-page.select-movie-page > p {
-    font-size: 0.9rem;
-    margin-bottom: 0.4rem;
-}
-
-/* Compact search box */
-.discovery-page.select-movie-page .movie-search-form {
-    width: 100%;
-    max-width: 500px;
-    box-sizing: border-box;
-    position: relative;
-
-    padding: 1rem;
-    margin: 0 0 1.5rem;
-
-    background: linear-gradient(
-        135deg,
-        #111e37,
-        #201839
-    );
-
-    border: 1px solid rgba(155, 114, 255, 0.35);
-    border-radius: 15px;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
-}
-
-/* Small gradient accent at the top */
-.select-movie-page .movie-search-form::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 18px;
-    width: 75px;
-    height: 3px;
-    border-radius: 10px;
-    background: var(--gradient);
-}
-
-/* Highlight form when typing */
-.select-movie-page .movie-search-form:focus-within {
-    border-color: var(--purple, #9b72ff);
-    box-shadow: 0 0 20px rgba(132, 75, 220, 0.12);
-}
-
-/* Smaller label */
-.select-movie-page .movie-search-form label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 0.55rem;
-    color: var(--text);
-}
-
-/* Search row */
-.select-movie-page .movie-search-row {
-    display: flex;
-    gap: 0.6rem;
-}
-
-/* Compact input */
-.select-movie-page .movie-search-row input {
-    flex: 1;
-    min-width: 0;
-    min-height: 40px;
-    padding: 0.6rem 0.85rem;
-    font-size: 0.85rem;
-    border-radius: 10px;
-}
-
-/* Compact gradient button */
-.select-movie-page .movie-search-row button {
-    min-height: 40px;
-    padding: 0.6rem 1.2rem;
-    font-size: 0.85rem;
-    border-radius: 10px;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .discovery-page.select-movie-page .movie-search-form {
-        max-width: 100%;
-        padding: 0.9rem;
-    }
-
-    .select-movie-page .movie-search-row {
-        flex-direction: column;
-    }
-
+    .genre-options button,
+    .mood-options button,
+    .advanced-form input,
+    .advanced-form select,
+    .advanced-form button,
+    .discovery-results .card,
+    .discovery-page .pagination a,
+    .select-movie-page .movie-search-form,
+    .select-movie-page .movie-search-row input,
     .select-movie-page .movie-search-row button {
-        width: 100%;
+        transition: none;
     }
-}
 
-
-/* SELECT MOVIE - COMPACT RESULT CARDS */
-
-.discovery-page.select-movie-page .cards {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(200px, 1fr)
-    );
-    gap: 1.2rem;
-    width: 100%;
-    margin-top: 1.25rem;
-}
-
-.discovery-page.select-movie-page .card {
-    width: 100%;
-    max-width: 300px;
-    min-width: 0;
-}
-
-
-.select-movie-page .card {
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 2 / 3;
-    border-radius: 12px;
-}
-
-.select-movie-page .movie-info {
-    padding: 0.8rem;
-}
-
-.select-movie-page .movie-info h3 {
-    font-size: 0.95rem;
-    line-height: 1.3;
-    margin-bottom: 0.3rem;
-}
-
-.select-movie-page .movie-info p {
-    font-size: 0.75rem;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .discovery-page.select-movie-page .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.8rem;
+    .genre-options button:hover,
+    .mood-options button:hover,
+    .advanced-form button:hover,
+    .discovery-results .card:hover,
+    .discovery-page .pagination a:hover,
+    .select-movie-page .movie-search-row button:hover {
+        transform: none;
     }
-    .discovery-page.select-movie-page .card {
-        max-width: none;
-    }
-}
-
-/* =====================================
-   SELECT MOVIE - EMPTY / ERROR MESSAGES
-===================================== */
-
-.select-movie-page .discovery-empty,
-.select-movie-page .discovery-error {
-    width: 100%;
-    max-width: 520px;
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-
-    margin: 1rem 0 1.5rem;
-    padding: 1rem 1.2rem;
-
-    border-radius: 16px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    text-align: left;
-}
-
-/* icon base */
-.select-movie-page .discovery-empty::before,
-.select-movie-page .discovery-error::before {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-    font-size: 0.85rem;
-    font-weight: 700;
-    box-sizing: border-box;
-}
-
-/* No movies found */
-.select-movie-page .discovery-empty {
-    background: #0f2344;
-    border: 1px solid #2d5da8;
-    color: #d8e6ff;
-}
-
-.select-movie-page .discovery-empty::before {
-    content: "×";
-    color: #55c8ff;
-    border: 1.5px solid #55c8ff;
-}
-
-/* Error message */
-.select-movie-page .discovery-error {
-    background: #321526;
-    border: 1px solid #c7466f;
-    color: #ffb6c9;
-}
-
-.select-movie-page .discovery-error::before {
-    content: "!";
-    color: #ff7a9b;
-    border: 1.5px solid #ff7a9b;
 }

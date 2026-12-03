@@ -3,6 +3,7 @@ from discovery_validators import validate_genre_id, validate_mood, validate_pers
 from api_client import get_genre_map
 from discovery import discover_by_genre, discover_by_mood, search_actor as api_search_actor, search_director as api_search_director, get_random_movie, get_recommendations
 from validators import validate_search
+from advanced_filters import get_filtered_movies
 import api_client
 discovery_bp = Blueprint("discovery", __name__)
 
@@ -58,7 +59,27 @@ def discover_mood():
         # Pass the results, pagination and error message to the template
         return render_template("discovery_results.html", movies=movies, page=int(page), mood=mood, total_pages=total_pages, error=error)
 
+@discovery_bp.route("/discover/advanced")
+def discover_advanced():
+    year = request.args.get("year")
+    min_rating = request.args.get("min_rating")
+    language = request.args.get("language")
+    genre_id = request.args.get("genre_id")
+    page = request.args.get("page", "1")
+    if not validate_page(page):
+        return "Invalid Page", 400
+    try:
+        movies, total_pages = get_filtered_movies(year=year, min_rating=min_rating, language=language, genre_id=genre_id, page=page, include_pagination=True)
+    except ValueError as e:
+        return str(e), 400
+    error = None
+
+    if total_pages is None:
+        error = "Unable to retrieve movies. Please try again later."
+        movies = []
+    return render_template("discovery_results.html", movies=movies, page=int(page), total_pages=total_pages, search_type="advanced", year=year, min_rating=min_rating, language=language, genre_id=genre_id, error=error)
 @discovery_bp.route("/search/actor")
+
 def search_actor():
     name = request.args.get("name")
     page = request.args.get("page", "1")
