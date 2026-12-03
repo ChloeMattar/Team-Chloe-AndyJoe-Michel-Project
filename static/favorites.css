@@ -1,0 +1,144 @@
+/* ==================== FILTER PANEL ==================== */
+
+.favorites-filters {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.favorites-filters h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.8rem;
+}
+
+.favorites-filters form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 1rem;
+}
+
+/* ==================== FILTER FIELDS ==================== */
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.filter-field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    box-sizing: border-box;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.6rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* ==================== FILTER ACTIONS ==================== */
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.8rem;
+}
+
+.filter-actions button {
+    white-space: nowrap;
+    padding: 0.6rem 1rem;
+    min-height: 40px;
+}
+
+.filter-actions a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.filter-actions a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+/* ==================== FAVORITE POSTERS ==================== */
+
+.favorite-card a::after {
+    display: none;
+}
+
+.favorite-card form {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    margin: 0;
+}
+
+.favorite-card .favorite-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(8, 15, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--err);
+    backdrop-filter: blur(6px);
+}
+
+.favorite-card .favorite-remove:hover {
+    background: var(--err);
+    color: white;
+}
+
+.favorite-remove:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 900px) {
+    .favorites-filters form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .favorites-filters form {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}

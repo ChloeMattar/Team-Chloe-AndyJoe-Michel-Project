@@ -4,66 +4,69 @@
   <div class="home-hero-content">
     <p class="home-welcome">WELCOME TO MATCHIT</p>
     <h1> Find Your Next <span>Movie Match</span></h1>
-    <p class="home-description">Not sure what to watch? Explore and find the perfect movie for your next movie night</p>
+    <p class="home-description">
+      Discover new favorites, get personalized movie recommendations
+      and create your own movie marathons.
+    </p>
   </div>
-  <div class="home-hero-image">
-    <img src="{{ url_for('static', filename='images/hero-popcorn.png') }}" alt="Popcorn and a movie clapperboard">
-  </div>
+  
 </section>
 
-<div class ="movie-section-heading">
+<div class="movie-section-heading">
   <h2>
-    <img src="{{ url_for('static', filename='images/icon-film.png') }}" class="movie-section-icon" alt="" aria-hidden="true"> Suggested Movies
+    <img src="{{ url_for('static', filename='images/icon-film.png') }}" class="movie-section-icon" alt=""
+      aria-hidden="true"> Suggested Movies
   </h2>
 </div>
-  <div class="cards suggested-scroll" role="region" aria-label="Suggested movies" tabindex="0">
-    {% for movie in items %}
-      <article class="card">
+<div class="cards suggested-scroll" role="region" aria-label="Suggested movies" tabindex="0">
+  {% for movie in items %}
+  <article class="card">
 
-        <a href="{{ url_for('item', item_id=movie.id) }}">
-          <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
+    <a href="{{ url_for('item', item_id=movie.id) }}">
+      <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
 
-          <header class="movie-info">
-            <h2>{{ movie.title }}</h2>
-            <p>{{ movie.release_date }} - {{ movie.genres }}</p>
-            <p class="rating"> {{ movie.vote_average }}/10</p>
-          </header>
-        </a>
+      <header class="movie-info">
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.release_date }} - {{ movie.genres }}</p>
+        <p class="rating"> {{ movie.vote_average }}/10</p>
+      </header>
+    </a>
 
-      </article>
-    {% else %}
-      <p>No movies available</p>
-    {% endfor %}
-  </div>
+  </article>
+  {% else %}
+  <p>No movies available</p>
+  {% endfor %}
+</div>
 
-<div class ="movie-section-heading">
+<div class="movie-section-heading">
   <h2>
-    <img src="{{ url_for('static', filename='images/icon-flame.png') }}" class="movie-section-icon" alt="" aria-hidden="true"> This Week's Trending Movies
+    <img src="{{ url_for('static', filename='images/icon-flame.png') }}" class="movie-section-icon" alt=""
+      aria-hidden="true"> This Week's Trending Movies
   </h2>
 </div>
 {% if trending_error %}
-  <p>Unable to load trending movies. Please try again later.</p>
+<p>Unable to load trending movies. Please try again later.</p>
 {% elif trending %}
-  <div class="cards suggested-scroll" role="region" aria-label="Trending movies" tabindex="0">
-    {% for movie in trending %}
-      <article class="card">
+<div class="cards suggested-scroll" role="region" aria-label="Trending movies" tabindex="0">
+  {% for movie in trending %}
+  <article class="card">
 
-        <a href="{{ url_for('item', item_id=movie.id) }}">
-          <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
+    <a href="{{ url_for('item', item_id=movie.id) }}">
+      <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
 
-          <header class="movie-info">
-            <h2>{{ movie.title }}</h2>
-            <p>{{ movie.release_date }} - {{ movie.genres }}</p>
-            <p class="rating"> {{ movie.vote_average }}/10</p>
-          </header>
+      <header class="movie-info">
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.release_date }} - {{ movie.genres }}</p>
+        <p class="rating"> {{ movie.vote_average }}/10</p>
+      </header>
 
-        </a>
+    </a>
 
-      </article>
-    {% endfor %}
-  </div>
+  </article>
+  {% endfor %}
+</div>
 {% else %}
-  <p>No trending movies available.</p>
+<p>No trending movies available.</p>
 {% endif %}
 
 {% endblock %}

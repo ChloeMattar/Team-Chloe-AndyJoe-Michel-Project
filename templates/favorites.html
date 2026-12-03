@@ -1,22 +1,67 @@
 {% extends "base.html" %}
 {% block title %}My Favorites{% endblock %}
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='favorites.css') }}">
 <h1>My Favorites</h1>
+<section class="favorites-filters">
+  <h2>Filter Your Favorites</h2>
+
+  <form method="get" action="{{ url_for('favorites') }}">
+    <div class="filter-field">
+      <label for="genre">Genre</label>
+      <select name="genre" id="genre">
+        <option value="">All Genres</option>
+        {% for genre_id, genre_name in genre_map.items() %}
+        <option value="{{ genre_id }}" {% if genre==genre_id %}selected{% endif %}> {{ genre_name }} </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="rating">Rating</label>
+      <input type="number" id="rating" name="min_rating" min="0" max="10" step="0.1"
+        value="{{ min_rating if min_rating is not none else '' }}">
+    </div>
+
+
+    <div class="filter-field">
+      <label for="sort">Sort By</label>
+      <select name="sort" id="sort">
+        <option value="">Default</option>
+        <option value="title" {% if sort=="title" %}selected{% endif %}>Title(A-Z)</option>
+        <option value="rating" {% if sort=="rating" %}selected{% endif %}>Highest Rated</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit">Apply Filters</button>
+      <a href="{{ url_for('favorites') }}">Reset Filters</a>
+    </div>
+  </form>
+</section>
 {% if favorites %}
-  <div class="cards">
-    {% for f in favorites %}
-      <div class="card">
-        <a href="{{ url_for('item', item_id=f.id) }}">
-          <img src="{{ f.image }}" alt="{{ f.title }}"><span>{{ f.title }}</span>
-        </a>
-        <form method="post" action="{{ url_for('favorites_remove') }}">
-          <input type="hidden" name="item_id" value="{{ f.id }}">
-          <button class="btn remove">Remove</button>
-        </form>
-      </div>
-    {% endfor %}
-  </div>
+<div class="cards favorites-scroll">
+  {% for f in favorites %}
+  <article class="card favorite-card">
+    <a href="{{ url_for('item', item_id=f.id) }}">
+      <img src="{{ f.image }}" alt="{{ f.title }}">
+    </a>
+    <button type="submit" class="favorite-remove" aria-label="Remove from favorites" title="Remove from favorites">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" />
+      </svg>
+    </button>
+  </article>
+  {% endfor %}
+</div>
 {% else %}
-  <p>No favorites yet. Find something and save it!</p>
+
+{%if genre is not none or min_rating is not none%}
+<p>No movies match your filters. Try adjusting them</p>
+
+{% else %}
+<p>No favorites yet. Find something and save it!</p>
+{% endif %}
+
 {% endif %}
 {% endblock %}

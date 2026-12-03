@@ -185,13 +185,49 @@ def logout():
 @app.route("/favorites")
 @login_required
 def favorites():
+    genre = request.args.get("genre")
+    min_rating = request.args.get("min_rating")
+    sort = request.args.get("sort")
+    if min_rating:
+        try:
+            min_rating = float(min_rating)
+        except ValueError:
+            min_rating = None
+    else: 
+        min_rating = None
+    if min_rating is not None:
+        if not (0 <= min_rating <= 10):
+            min_rating = None
+    if sort not in ("title","rating"):
+        sort = None
+    genre_map = api_client.get_genre_map()
+    if genre: 
+        try: 
+            genre = int(genre)
+        except ValueError: 
+            genre = None
+    else: 
+        genre = None
+    if genre not in genre_map:
+        genre = None
+
     items = Favorite.query.filter_by(user_id=session["user_id"]).all()
     favorites = []
     for item in items:
-        movie = api_client.get_item(item.movie_id) # get movie details from TMDb
-        if movie: # check the API returned movie data instead of none
+        movie = api_client.get_item(item.movie_id)
+        if movie:
+            movie_genres = [g["id"] for g in movie["genres"]]
+            if genre is not None and genre not in movie_genres:
+                continue
+            movie_rating = movie["vote_average"]
+            if min_rating is not None and  (movie_rating is None or movie_rating < min_rating): 
+                continue
             favorites.append(movie)
-    return render_template("favorites.html", favorites=favorites)
+    if sort == "title":
+        favorites.sort(key=lambda movie: movie["title"].lower())
+    elif sort == "rating": 
+        favorites.sort(key=lambda movie: movie.get("vote_average") or 0, reverse=True)
+    return render_template("favorites.html", favorites=favorites, genre_map = genre_map, genre=genre, min_rating=min_rating,sort=sort)
 
 
 @app.route("/favorites/add", methods=["POST"])
@@ -231,12 +267,43 @@ def favorites_remove():
 @login_required
 def marathons():
     movie_id = request.args.get("movie_id")
+
     # Validate the movie ID when provided
     if movie_id is not None:
         if not validate_movie_id(movie_id):
             return "Invalid Movie ID", 400
-    items = Marathon.query.filter_by(user_id=session["user_id"]).all()
-    return render_template("marathons.html", marathons=items, movie_id=movie_id)
+
+    items = Marathon.query.filter_by(
+        user_id=session["user_id"]
+    ).all()
+
+    marathon_progress = {}
+
+    for marathon in items:
+        total_movies = len(marathon.movies)
+        watched_movies = 0
+
+        for item in marathon.movies:
+            if item.is_completed:
+                watched_movies += 1
+
+        if total_movies == 0:
+            progress = 0
+        else:
+            progress = (watched_movies / total_movies) * 100
+
+        marathon_progress[marathon.marathon_id] = {
+            "total_movies": total_movies,
+            "watched_movies": watched_movies,
+            "progress_percentage": progress
+        }
+
+    return render_template(
+        "marathons.html",
+        marathons=items,
+        movie_id=movie_id,
+        marathon_progress=marathon_progress
+    )
 
 @app.route("/marathons/create",methods=["POST"])
 @login_required
@@ -268,8 +335,18 @@ def marathon_details(marathon_id):
         user_id=session["user_id"] #check which marathon and does it belong to the logged in user?
     ).first_or_404()
     
-    # items contian all the movies inside a specific marathon
+    # items contain all the movies inside a specific marathon
     items = MarathonMovie.query.filter_by(marathon_id=marathon_id).all()
+    total_movies = len(items)
+    watched_movies = 0
+    for item in items:
+        if item.is_completed:
+            watched_movies +=1
+    if (total_movies== 0): 
+        progress = 0
+    else: 
+        progress = (watched_movies/total_movies) * 100
+
     movies = []
     completed_ids = set()
     
@@ -280,7 +357,9 @@ def marathon_details(marathon_id):
             movies.append(movie)
             if item.is_completed:
                 completed_ids.add(movie["id"])
-    return render_template("marathon_details.html",marathon=marathon,movies=movies, completed_ids=completed_ids)
+    return render_template("marathon_details.html",marathon=marathon,movies=movies, completed_ids=completed_ids, total_movies=total_movies, watched_movies=watched_movies, progress_percentage=progress)
+
+
 
 @app.route("/marathons/<int:marathon_id>/add", methods=["POST"])
 @login_required
@@ -365,6 +444,20 @@ def marathon_toggle_movie(marathon_id):
     else:
         flash("Movie not found in this marathon.")
         
+    return redirect(url_for("marathon_details", marathon_id=marathon_id))
+
+@app.route ("/marathons/<int:marathon_id>/complete", methods=["POST"])
+@login_required
+def marathon_complete(marathon_id):
+    # find the marathon belonging to the logged in user
+    marathon = Marathon.query.filter_by(
+        marathon_id=marathon_id,
+        user_id=session["user_id"] #check which marathon and does it belong to the logged in user?
+    ).first_or_404()  
+    items = MarathonMovie.query.filter_by(marathon_id=marathon_id).all()
+    for item in items: 
+        item.is_completed = True
+    db.session.commit()
     return redirect(url_for("marathon_details", marathon_id=marathon_id))
 
 @app.route("/marathons/<int:marathon_id>/delete", methods=["POST"])

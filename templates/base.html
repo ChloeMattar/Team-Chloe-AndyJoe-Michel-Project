@@ -10,62 +10,134 @@
 
 <body>
 
-<header class="nav">
-    <a class="brand1" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='images/MatchIt-Cinema-Emblem.png') }}" alt="MatchIt" width="100" ></a>
-    <a class="brand2" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='images/TMDB-Logo-Long.png') }}" alt="MatchIt" width="200" ></a>
+  <header class="nav">
+    <a class="brand1" href="{{ url_for('home') }}"><img
+        src="{{ url_for('static', filename='images/MatchIt-Cinema-Emblem.png') }}" alt="MatchIt" width="100"></a>
 
-      <a href="{{ url_for('home') }}"><strong>Home</strong></a>
-      <a href="{{ url_for('discovery.discover_page')}}"><strong>Discover</strong></a>
-      <a href="{{ url_for('discovery.recommendations_page') }}" {% if request.path == "/recommendations" %} class="active"{% endif %}><strong>Recommendations</strong></a>      
-      <a href="{{ url_for('discovery.pick_movie') }}"{% if request.path == "/pick-movie" or request.args.get("from_random") == "1" %} class="active"{% endif %}><strong>Pick for Me</strong></a>     
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}" {% if request.path=="/" %} class="active" {% endif %}>Home</a>
+      <a href="{{ url_for('discovery.discover_page')}}" {% if request.path.startswith("/discover") %} class="active" {%
+        endif %}>Discover</a>
+      <a href="{{ url_for('discovery.recommendations_page') }}" {% if request.path=="/recommendations" %} class="active"
+        {% endif %}>Recommendations</a>
+      <a href="{{ url_for('discovery.pick_movie') }}" {% if request.path=="/pick-movie" or
+        request.args.get("from_random")=="1" %} class="active" {% endif %}>Pick for Me</a>
+    </nav>
 
-      {% if current_user %}
-        <a href="{{ url_for('favorites') }}"><strong>My Favorites</strong></a>
-        <a href="{{ url_for('marathons') }}"><strong>My Marathons</strong></a>
-        <span class="who">{{ current_user.email }}</span>
-        <a href="{{ url_for('logout') }}"><strong>Log out</strong></a>
-      {% else %}
-        <a href="{{ url_for('login') }}"><strong>Log in</strong></a>
-        <a href="{{ url_for('signup') }}"><strong>Sign up</strong></a>
-      {% endif %}
+    <div class="nav-actions">
+      <details class="nav-search" id="navbar-search">
+        <summary class="nav-search-toggle" aria-label="Search" title="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M16 16l5 5" />
+          </svg>
+        </summary>
 
-<details class="nav-search" id="navbar-search">
-    <summary class="nav-search-toggle">Search</summary>
+        <div class="nav-search-panel">
+          <h2>MATCH IT — Search</h2>
 
-    <div class="nav-search-panel">
-        <h2>MATCH IT — Search</h2>
-
-        <div class="search-tabs" role="group" aria-label="Search category">
+          <div class="search-tabs" role="group" aria-label="Search category">
             <button type="button" class="active" data-tab="movies" aria-pressed="true">Movies</button>
             <button type="button" data-tab="actors" aria-pressed="false">Actors</button>
             <button type="button" data-tab="directors" aria-pressed="false">Directors</button>
-        </div>
+          </div>
 
-        <form id="navbar-search-form" action="{{ url_for('search') }}" method="get">
+          <form id="navbar-search-form" action="{{ url_for('search') }}" method="get">
             <label for="navbar-search-query">Search movies, actors, or directors</label>
             <div class="search-input-container">
-                <input type="search" id="navbar-search-query" name="q"
-                       placeholder="Search for a movie..." required>
-                <button type="submit">Search</button>
+              <input type="search" id="navbar-search-query" name="q" placeholder="Search for a movie..." required>
+              <button type="submit">Search</button>
             </div>
-        </form>
+          </form>
 
-        <p class="search-description">Switch between Movies, Actors, and Directors.</p>
+          <p class="search-description">Switch between Movies, Actors, and Directors.</p>
+        </div>
+
+      </details>
+
+      {% if current_user %}
+      <details class="nav-account">
+        <summary class="nav-account-toggle" aria-label="My account">
+          <span class="account-avatar">
+            {{ current_user.username[0] | upper }}
+          </span>
+
+          <svg class="account-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </summary>
+
+        <div class="nav-account-panel">
+          <span class="account-username">{{ current_user.username }}</span>
+          <a href="{{ url_for('favorites') }}">My Favorites</a>
+          <a href="{{ url_for('marathons') }}">My Marathons</a>
+          <hr>
+          <a href="{{ url_for('logout') }}">Log out</a>
+        </div>
+      </details>
+
+      {% else %}
+      <div class="nav-auth">
+        <a class="nav-login" href="{{ url_for('login') }}">Log in</a>
+        <a class="nav-signup" href="{{ url_for('signup') }}">Sign up</a>
+      </div>
+      {% endif %}
+
+      <button type="button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobile-menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16 M4 12h16 M4 18h16" />
+        </svg>
+      </button>
+
     </div>
-</details>
+  </header>
 
-</header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+    <a href="{{ url_for('home') }}" {% if request.path=="/" %} class="active" {% endif %}>Home</a>
+    <a href="{{ url_for('discovery.discover_page')}}" {% if request.path.startswith("/discover") %} class="active" {%
+      endif %}>Discover</a>
+    <a href="{{ url_for('discovery.recommendations_page') }}" {% if request.path=="/recommendations" %} class="active"
+      {% endif %}>Recommendations</a>
+    <a href="{{ url_for('discovery.pick_movie') }}" {% if request.path=="/pick-movie" or
+      request.args.get("from_random")=="1" %} class="active" {% endif %}>Pick for Me</a>
+    <hr>
+    {% if current_user %}
+    <span class="account-username">{{ current_user.username }}</span>
+    <a href="{{ url_for('favorites') }}">My Favorites</a>
+    <a href="{{ url_for('marathons') }}">My Marathons</a>
+    <hr>
+    <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+    <a class="nav-login" href="{{ url_for('login') }}">Log in</a>
+    <a class="nav-signup" href="{{ url_for('signup') }}">Sign up</a>
+    {% endif %}
+  </nav>
 
   <main class="container">
     {% with messages = get_flashed_messages() %}
-      {% if messages %}<div class="flash">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}
+    {% if messages %}<div class="flash">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
 
-<script src="{{ url_for('static', filename='search.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='search.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='navbar.js') }}" defer></script>
 
+  <footer class="site-footer">
+    <p>&copy; 2026 MatchIt · GIN446 Web Programming · USEK</p>
+
+    <section class="tmdb-credit" aria-label="TMDB attribution">
+      <a href="https://www.themoviedb.org/">
+        <img src="{{ url_for('static', filename='images/TMDB-Logo-Long.png') }}" alt="The Movie Database" width="100">
+      </a>
+
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </section>
+  </footer>
 </body>
 
-<footer>This site is made for educational purposes.</footer>
 </html>

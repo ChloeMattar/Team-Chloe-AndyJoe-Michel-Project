@@ -1,0 +1,307 @@
+/* ==============================
+   1. MARATHON GRID AND CARDS
+============================== */
+
+.marathon-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.2rem;
+}
+
+.marathon-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 1rem;
+    transition: 0.25s;
+}
+
+.marathon-card:hover {
+    border-color: var(--purple);
+    box-shadow: var(--shadow);
+}
+
+
+/* ==============================
+   2. MARATHON HEADER
+============================== */
+
+.marathon-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.marathon-header h3 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   3. STATUS BADGES
+============================== */
+
+.marathon-status {
+    padding: 0.4rem 0.8rem;
+    border-radius: 25px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.marathon-status.not-started {
+    background: var(--surface-hover);
+    color: var(--text-secondary);
+}
+
+.marathon-status.in-progress {
+    background: rgba(146, 43, 238, 0.15);
+    color: var(--text);
+}
+
+.marathon-status.completed {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--text);
+}
+
+
+/* ==============================
+   4. PROGRESS INFORMATION
+============================== */
+
+.marathon-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+
+/* ==============================
+   5. PROGRESS BAR
+============================== */
+
+.marathon-progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--line);
+}
+
+.marathon-progress::-webkit-progress-bar {
+    background: var(--line);
+}
+
+.marathon-progress::-webkit-progress-value {
+    background: var(--gradient);
+    border-radius: 20px;
+}
+
+.marathon-progress::-moz-progress-bar {
+    background: var(--gradient);
+    border-radius: 20px;
+}
+
+
+/* ==============================
+   6. ACTION BUTTONS
+============================== */
+
+.marathon-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0;
+    border: none;
+}
+
+.marathon-actions form {
+    margin: 0;
+}
+
+
+/* ==============================
+   7. DELETE BUTTON
+============================== */
+
+button[type="submit"].marathon-delete {
+    background: transparent;
+    border: 1px solid var(--err);
+    color: var(--err);
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+button[type="submit"].marathon-delete:hover {
+    background: rgba(255, 85, 85, 0.1);
+    box-shadow: none;
+}
+
+/* ==============================
+   8. CREATE MARATHON PANEL
+============================== */
+
+.marathon-create {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.marathon-create h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.marathon-create p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.marathon-create label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.marathon-create-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.marathon-create-input input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+.marathon-create-input input:focus {
+    border-color: var(--purple);
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+/* ==============================
+   9. MARATHON DETAILS SUMMARY
+============================== */
+
+.marathon-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 1.2rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.marathon-summary-content {
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+.marathon-summary h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+}
+
+.marathon-summary form {
+    margin: 0;
+}
+
+
+/* ==============================
+   10. MARATHON MOVIE ACTIONS
+============================== */
+
+.marathon-movie {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+}
+
+.marathon-movie .marathon-status {
+    align-self: flex-start;
+}
+
+.marathon-movie-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+}
+
+.marathon-movie-actions form:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.marathon-movie-actions button:not(.marathon-delete) {
+    width: 100%;
+    font-size: 0.75rem;
+    padding: 0.7rem 0.5rem;
+}
+
+.marathon-movie-actions form:last-child {
+    flex-shrink: 0;
+}
+
+/* ==============================
+   11. MARATHON DETAILS HEADER
+============================== */
+
+.marathon-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.marathon-details-header h1 {
+    margin: 0;
+}
+
+.marathon-back {
+    padding: 0.7rem 1.3rem;
+    border: 1px solid var(--purple);
+    border-radius: 25px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.marathon-back:hover {
+    background: var(--surface-hover);
+}
+
+

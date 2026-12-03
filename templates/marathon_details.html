@@ -1,43 +1,84 @@
 {% extends "base.html" %}
 {% block title %}{{ marathon.title }} - MatchIt{% endblock %}
 {% block content %}
-<h1>{{ marathon.title }}</h1>
-<a href="{{ url_for('marathons') }}">Back to My Marathons</a>
+<link rel="stylesheet" href="{{ url_for('static', filename='marathon.css') }}">
+<header class="marathon-details-header">
+    <h1>{{ marathon.title }}</h1>
+    <a class="marathon-back" href="{{ url_for('marathons') }}">
+        ← Back to My Marathons
+    </a>
+</header>
 
-{% if movies %} {# Display movies inside the marathon.#}
-  {% for movie in movies %}
-    <article>
-      <a href="{{ url_for('item', item_id=movie.id) }}">
-        {% if movie.image %}
-          <img src="{{ movie.image }}" alt="{{ movie.title }}">
-        {% endif %}
-        <h3>{{ movie.title }}</h3>
-      </a>
+{#check progress bar#}
+<section class="marathon-summary">
+  <div class="marathon-summary-content">
+    <h2>Marathon Progress</h2>
+    <div class="marathon-progress-info">
+        <span>{{ watched_movies }}/{{ total_movies }} movies watched</span>
+        <strong>{{ progress_percentage | round | int }}%</strong>
+    </div>
+    <progress class="marathon-progress"
+              value="{{ progress_percentage }}" max="100">
+    </progress>
+  </div>
+    {% if total_movies > 0 and total_movies > watched_movies %}
+        <form method="post" action="{{ url_for('marathon_complete', marathon_id=marathon.marathon_id) }}">
+            <button type="submit">Complete Marathon</button>
+        </form>
+    {% endif %}
+</section>
+{# Display movies inside the marathon.#}
+{% if movies %} 
+<div class="cards marathon-scroll">
+{% for movie in movies %}
+<article class="marathon-movie">
+  <div class="card">
+  <a href="{{ url_for('item', item_id=movie.id) }}">
+    {% if movie.image %}
+    <img src="{{ movie.image }}" alt="{{ movie.title }}">
+    {% endif %}
+    <div class="movie-info">
+    <h2>{{ movie.title }}</h2>
+</div>
+  </a>
+</div>
 
-      {# Display movie completion status #}
-      {% if movie.id in completed_ids %}
-        <p>Watched</p>
-      {% else %}
-        <p>Not Watched</p>
-      {% endif %}
+  {# Display movie completion status #}
+  {% if movie.id in completed_ids %}
+    <span class="marathon-status completed">Watched</span>
+  {% else %}
+    <span class="marathon-status not-started">Not watched</span>
+  {% endif %}
 
-      {# Change movie completion status #}
-      <form method="post" action="{{ url_for('marathon_toggle_movie', marathon_id=marathon.marathon_id) }}">
-        <input type="hidden" name="movie_id" value="{{ movie.id }}">
-        {% if movie.id in completed_ids %}
-          <button type="submit">Mark as Unwatched</button>
-        {% else %}
-          <button type="submit">Mark as Watched</button>
-        {% endif %}
-      </form>
+  <footer class="marathon-movie-actions">
+  {# Change movie completion status #}
 
-      <form method="post" action="{{ url_for('marathon_remove_movie', marathon_id=marathon.marathon_id) }}">
-        <input type="hidden" name="movie_id" value="{{ movie.id }}">
-        <button type="submit">Remove Movie</button>
-      </form>
-    </article>
-  {% endfor %}
+  <form method="post" action="{{ url_for('marathon_toggle_movie', marathon_id=marathon.marathon_id) }}">
+    <input type="hidden" name="movie_id" value="{{ movie.id }}">
+    {% if movie.id in completed_ids %}
+    <button type="submit">Mark as Unwatched</button>
+    {% else %}
+    <button type="submit">Mark as Watched</button>
+    {% endif %}
+  </form>
+
+  <form method="post" action="{{ url_for('marathon_remove_movie', marathon_id=marathon.marathon_id) }}">
+    <input type="hidden" name="movie_id" value="{{ movie.id }}">
+    <button type="submit" class="marathon-delete"
+        aria-label="Remove movie" title="Remove movie">
+    <svg width="20" height="20" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true">
+        <path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/>
+    </svg>
+</button>
+  </form>
+  </footer>
+</article>
+{% endfor %}
+</div>
 {% else %}
-  <p>No movies in this marathon yet.</p>
+<p>No movies in this marathon yet.</p>
 {% endif %}
 {% endblock %}
