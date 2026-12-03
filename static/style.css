@@ -659,6 +659,10 @@ button[type=submit]:hover {
 /* ==============================
    11. MOVIE DETAILS
 ============================== */
+.detail {
+    position: relative;
+    isolation: isolate;
+}
 
 /* Backdrop: big movie image on the right, faded into the page */
 .detail-backdrop {
@@ -669,10 +673,6 @@ button[type=submit]:hover {
 
     width: 72%;
     height: 880px;
-
-    /* fallback when the movie has no backdrop */
-    position: relative;
-    isolation: isolate;
 
     /* the edges fade out, so there is no hard rectangle */
     -webkit-mask-image: radial-gradient(ellipse 80% 85% at 72% 38%,

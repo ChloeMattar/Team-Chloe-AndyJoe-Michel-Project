@@ -71,7 +71,7 @@ def discover_advanced():
     try:
         movies, total_pages = get_filtered_movies(year=year, min_rating=min_rating, language=language, genre_id=genre_id, page=page, include_pagination=True)
     except ValueError as e:
-        return str(e), 400
+        return render_template ("discovery_results.html", movies=[], search_type ="advanced", error=str(e)),400    
     error = None
 
     if total_pages is None:
