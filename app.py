@@ -18,7 +18,9 @@ from models import db, User, Favorite, Marathon, MarathonMovie
 import api_client
 from discovery import get_suggested_movies, get_trending_movies, get_multiple_recommendations
 from validators import validate_signup, validate_login, validate_search
-
+from advanced_filters import get_filtered_movies
+import random
+from sqlalchemy.exc import SQLAlchemyError
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -297,12 +299,14 @@ def marathons():
             "watched_movies": watched_movies,
             "progress_percentage": progress
         }
+    genres = api_client.get_genre_map()
 
     return render_template(
         "marathons.html",
         marathons=items,
         movie_id=movie_id,
-        marathon_progress=marathon_progress
+        marathon_progress=marathon_progress,
+        genres=genres
     )
 
 @app.route("/marathons/create",methods=["POST"])
@@ -502,5 +506,67 @@ def favorites_recommend():
 
 
 
+@app.route("/marathons/genre", methods=["POST"])
+@login_required
+def generate_genre_marathon():
+    title = request.form.get("title", "").strip()
+    genre_id = request.form.get("genre_id")
+    movie_count = request.form.get("movie_count")
+
+    if not title:
+        flash("Marathon title is required.")
+        return redirect(url_for("marathons"))
+
+    if len(title) > 255:
+        flash("Marathon title is too large.")
+        return redirect(url_for("marathons"))
+    genre_map = api_client.get_genre_map()
+
+    try:
+        genre_id = int(genre_id)
+        movie_count = int(movie_count)
+    except (ValueError, TypeError):
+        flash("Invalid genre or movie count.")
+        return redirect(url_for("marathons"))
+
+    if genre_id not in genre_map:
+        flash("Invalid genre selected.")
+        return redirect(url_for("marathons"))
+
+    if not 3 <= movie_count <= 10:
+        flash("Please select between 3 and 10 movies.")
+        return redirect(url_for("marathons"))
+    
+    movies = get_filtered_movies(genre_id=genre_id)
+
+    if movies is None or len(movies) < movie_count:
+        flash("Not enough movies available to generate this marathon.")
+        return redirect(url_for("marathons"))
+    
+    selected_movies = random.sample(movies, movie_count)
+    try:
+        marathon = Marathon(user_id=session["user_id"], title=title)
+        db.session.add(marathon)
+        db.session.flush()
+
+        for movie in selected_movies:
+            marathon_movie = MarathonMovie(
+                marathon_id=marathon.marathon_id,
+                movie_id=movie["id"],
+                is_completed=False
+            )
+            db.session.add(marathon_movie)
+
+        db.session.commit()
+
+    except SQLAlchemyError:
+        db.session.rollback()
+        flash("Unable to generate the marathon. Please try again.")
+        return redirect(url_for("marathons"))
+
+    flash("Marathon generated successfully.")
+
+    return redirect(url_for("marathon_details", marathon_id=marathon.marathon_id))
+    
 if __name__ == "__main__":
     app.run(debug=True)

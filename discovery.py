@@ -1,6 +1,7 @@
 from api_client import tmdb_get, get_genre_map, IMAGE_BASE_URL
 import random
 
+
 # Discover movies
 def format_movie(movie_details, genre_map): # made for reusing it
     genre_names = []
@@ -300,3 +301,51 @@ def get_trending_movies():
             break
 
     return trending_movies
+
+def get_group_recommendations(group_preferences):
+    from advanced_filters import get_filtered_movies
+    genre_frequency = {}
+    if not group_preferences:
+        return []
+    for preferences in group_preferences:
+        for genre_id in set(preferences):
+            genre_frequency[genre_id] = genre_frequency.get(genre_id, 0) + 1
+
+    combined_movies = {}
+    successful_requests = 0
+    for genre_id in genre_frequency:
+        movies = get_filtered_movies(genre_id=genre_id)
+        if movies is None:
+            continue
+        successful_requests += 1
+        for movie in movies:
+            movie_id = movie["id"]
+
+            if movie_id not in combined_movies:
+                combined_movies[movie_id] = {"movie": movie, "matched_genres": set() }
+
+            combined_movies[movie_id]["matched_genres"].add(genre_id)
+
+    if genre_frequency and successful_requests == 0:
+        return None
+    ranked_movies = []
+
+    for entry in combined_movies.values():
+        score = 0
+
+        for preferences in group_preferences:
+            if entry["matched_genres"].intersection(preferences):
+                score += 1
+
+        entry["movie"]["group_score"] = score
+        ranked_movies.append(entry["movie"])
+
+    ranked_movies.sort(
+        key=lambda movie: (
+            movie["group_score"],
+            movie.get("vote_average") or 0
+        ),
+        reverse=True
+    )
+
+    return ranked_movies

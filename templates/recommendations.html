@@ -14,13 +14,18 @@
     <section class="rec-cards" aria-label="Recommendation options">
 
         <article class="rec-card">
-            <span class="rec-soon">Coming soon</span>
             <img src="{{ url_for('static', filename='images/rec-group.png') }}" alt="">
-            <h2><img src="{{ url_for('static', filename='images/rec-icon-group.png') }}" alt="">Recommend for a Group
+
+            <h2>
+                <img src="{{ url_for('static', filename='images/rec-icon-group.png') }}" alt="">
+                Recommend for a Group
             </h2>
+
             <p>Combine everyone's preferences to find a movie together.</p>
-            {# Disabled until the backend for group recommendations exists #}
-            <button class="rec-button" type="button" disabled>Set Group Preferences →</button>
+
+            <a class="rec-button" href="{{ url_for('discovery.group_recommendations') }}">
+                Set Group Preferences →
+            </a>
         </article>
 
         <article class="rec-card">

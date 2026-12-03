@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Group Recommendations - MatchIt{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='group_recommendations.css') }}">
+
+<h1>Group Movie Recommendations</h1>
+<p>Find movies that match everyone's preferences.</p>
+
+<form method="POST" action="{{ url_for('discovery.group_recommendations') }}" class="group-recommendation-form">
+    {% for i in range(1, 6) %}
+
+    <fieldset class="participant-card">
+        <legend>Participant {{ i }}</legend>
+
+        {% if 2 >= i %} <p>Required — Select 1 to 3 genres.</p>
+            {% else %}
+            <p>Optional — Select 1 to 3 genres.</p>
+            {% endif %}
+
+            <div class="genre-options">
+                {% for id, name in genres.items() %}
+                <label class="genre-option">
+                    <input type="checkbox" name="person_{{ i }}" value="{{ id }}">
+                    <span>{{ name }}</span>
+                </label>
+                {% endfor %}
+            </div>
+    </fieldset>
+
+    {% endfor %}
+    <button type="submit" class="group-generate-button">
+        Generate Group Recommendations
+    </button>
+</form>
+<script src="{{ url_for('static', filename='group_recommendations.js') }}" defer></script>
+
+{% endblock %}

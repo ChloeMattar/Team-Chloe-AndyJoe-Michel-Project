@@ -304,4 +304,100 @@ button[type="submit"].marathon-delete:hover {
     background: var(--surface-hover);
 }
 
+/* ==============================
+   12. MARATHON CREATION GRID
+============================== */
+
+.marathon-creation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: stretch;
+}
+
+.marathon-creation-grid .marathon-create {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   13. AUTOMATIC MARATHON GENERATION
+============================== */
+
+.generate-marathon-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+.generate-marathon-section h2 {
+    margin: 0 0 1.2rem;
+    font-size: 1.4rem;
+}
+
+.generate-marathon-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.generate-marathon-section .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.generate-marathon-section label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.generate-marathon-section input,
+.generate-marathon-section select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: border-color 0.25s;
+}
+
+.generate-marathon-section select {
+    cursor: pointer;
+}
+
+.generate-marathon-section input:focus,
+.generate-marathon-section select:focus {
+    border-color: var(--purple);
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.generate-marathon-button {
+    width: 100%;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   14. RESPONSIVE CREATION PANELS
+============================== */
+
+@media (max-width: 768px) {
+    .marathon-creation-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
 

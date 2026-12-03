@@ -14,6 +14,10 @@
     <a href="{{ url_for('favorites') }}" class="back-to-selection">
         ← Back to Favorites
     </a>
+    {% elif search_type == "group_recommendations" %}
+    <a href="{{ url_for('discovery.group_recommendations') }}" class="back-to-selection">
+        ← Change Group Preferences
+    </a>
     {% endif %}
 
     {% if search_type == "actor" %}
@@ -28,6 +32,8 @@
     <h1>Advanced Filter Results</h1>
     {% elif search_type == "favorites_recommendations" %}
     <h1>Your Favorite Recommendations</h1>
+    {% elif search_type == "group_recommendations" %}
+    <h1>Your Group Recommendations</h1>
     {% elif genre_name is defined %}
     <h1>{{ genre_name }} Movies</h1>
     {% elif mood is defined %}
@@ -66,6 +72,23 @@
                     {% else %}
                     <p>Rating unavailable</p>
                     {% endif %}
+
+                    {% if search_type == "group_recommendations" %}
+                    <div class="group-compatibility">
+                        <strong>
+                            {{ (movie.group_score / participant_count * 100) | round | int }}% Match
+                        </strong>
+
+                        <progress value="{{ movie.group_score }}" max="{{ participant_count }}"
+                            aria-label="Group compatibility">
+                        </progress>
+
+                        <span>
+                            Matches {{ movie.group_score }} of {{ participant_count }} participants
+                        </span>
+                    </div>
+                    {% endif %}
+
                 </div>
 
             </a>

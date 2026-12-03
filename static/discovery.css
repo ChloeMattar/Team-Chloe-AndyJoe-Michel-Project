@@ -1544,3 +1544,51 @@
     outline: 2px solid var(--cyan);
     outline-offset: 3px;
 }
+/* ==============================
+   GROUP COMPATIBILITY
+============================== */
+
+.group-compatibility {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+}
+
+.group-compatibility strong {
+    color: var(--purple);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.group-compatibility span {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.group-compatibility progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 7px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--line);
+}
+
+.group-compatibility progress::-webkit-progress-bar {
+    background: var(--line);
+}
+
+.group-compatibility progress::-webkit-progress-value {
+    background: var(--gradient);
+    border-radius: 20px;
+}
+
+.group-compatibility progress::-moz-progress-bar {
+    background: var(--gradient);
+    border-radius: 20px;
+}

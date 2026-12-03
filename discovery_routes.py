@@ -1,4 +1,4 @@
-from flask import Blueprint, request,render_template, redirect, url_for
+from flask import Blueprint, request,render_template, redirect, url_for, flash
 from discovery_validators import validate_genre_id, validate_mood, validate_person_name, validate_movie_id,validate_page
 from api_client import get_genre_map
 from discovery import discover_by_genre, discover_by_mood, search_actor as api_search_actor, search_director as api_search_director, get_random_movie, get_recommendations
@@ -7,7 +7,10 @@ from advanced_filters import get_filtered_movies
 from flask import session
 from discovery_validators import validate_movie_selection 
 from discovery import get_multiple_recommendations
+from discovery import get_group_recommendations
+from discovery_validators import validate_group_preferences
 import api_client
+
 discovery_bp = Blueprint("discovery", __name__)
 
 @discovery_bp.route("/discover/genre")
@@ -262,3 +265,43 @@ def get_multiple_movie_recommendations():
         error = "Unable to retrieve recommendations. Please try again later."
         movies = []
     return render_template("discovery_results.html", movies=movies, error=error, search_type="multiple_recommendations")
+
+@discovery_bp.route("/recommendations/group", methods=["GET", "POST"])
+def group_recommendations():
+    genres = api_client.get_genre_map()
+
+    if request.method == "GET":
+        return render_template(
+            "group_recommendations.html",
+            genres=genres
+        )
+    group_preferences = []
+
+    try:
+        for i in range(1, 6):
+            preferences = request.form.getlist(f"person_{i}")
+
+            if preferences or i <= 2:
+                group_preferences.append(
+                    [int(genre_id) for genre_id in preferences]
+                )
+
+    except (ValueError, TypeError):
+        flash("Invalid genre preferences.")
+        return redirect(url_for("discovery.group_recommendations"))
+    if not validate_group_preferences(group_preferences):
+        flash("Please provide valid preferences for 2 to 5 participants, with 1 to 3 genres each.")
+        return redirect(url_for("discovery.group_recommendations"))
+
+    movies = get_group_recommendations(group_preferences)
+    error = None
+    if movies is None:
+        error = "Unable to generate group recommendations. Please try again."
+        movies = []
+    return render_template(
+        "discovery_results.html",
+        movies=movies,
+        error=error,
+        search_type="group_recommendations",
+        participant_count=len(group_preferences)
+    )

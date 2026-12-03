@@ -1,0 +1,154 @@
+/* ==============================
+   1. GROUP RECOMMENDATION FORM
+============================== */
+
+.group-recommendation-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+
+/* ==============================
+   2. PARTICIPANT CARDS
+============================== */
+
+.participant-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 1.5rem;
+    min-width: 0;
+    margin: 0;
+    transition: border-color 0.25s;
+}
+
+.participant-card:focus-within {
+    border-color: var(--purple);
+}
+
+.participant-card legend {
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 0 0.6rem;
+    color: var(--text);
+}
+
+.participant-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0 0 1.2rem;
+}
+
+
+/* ==============================
+   3. GENRE OPTIONS
+============================== */
+
+.genre-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.genre-option {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.genre-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.genre-option span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.genre-option:hover span {
+    border-color: var(--purple);
+    background: var(--surface-hover);
+}
+
+
+/* ==============================
+   4. SELECTED GENRES
+============================== */
+
+.genre-option input:checked + span {
+    background: var(--gradient);
+    border-color: transparent;
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.genre-option input:focus-visible + span {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   5. DISABLED GENRES
+============================== */
+
+.genre-option input:disabled + span {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.genre-option:hover input:disabled + span {
+    background: var(--bg);
+    border-color: var(--line);
+}
+
+
+/* ==============================
+   6. GENERATE BUTTON
+============================== */
+
+.group-generate-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   7. RESPONSIVE LAYOUT
+============================== */
+
+@media (max-width: 768px) {
+    .group-recommendation-form {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .participant-card {
+        padding: 1rem;
+    }
+
+    .genre-option span {
+        padding: 0.6rem 0.8rem;
+    }
+}

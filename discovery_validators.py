@@ -1,3 +1,4 @@
+import api_client
 def validate_genre_id(genre_id):
     if genre_id is None:
         return False
@@ -69,3 +70,22 @@ def validate_movie_selection(movie_ids):
         if not validate_movie_id(str(movie_id)): 
             return False
     return True
+
+def validate_group_preferences(group_preferences):
+    if not isinstance(group_preferences, list):
+        return False
+
+    if not 2 <= len(group_preferences) <= 5:
+        return False
+    genre_map = api_client.get_genre_map()
+    for preferences in group_preferences: 
+        if not isinstance(preferences, list):
+            return False
+        if len(preferences) < 1 or len(preferences) > 3:
+            return False
+        for genre_id in preferences:
+            if type(genre_id) is not int or genre_id not in genre_map:
+                return False
+        if len(preferences) != len(set(preferences)):
+            return False
+    return True 
