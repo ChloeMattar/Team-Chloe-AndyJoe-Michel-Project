@@ -219,6 +219,71 @@
     --card-color: #7a55b0;
 }
 
+.genre-options button[value="12"] {
+    --card-image: url("images/adventure_icon.png");
+    --card-color: #d98c36;
+}
+
+.genre-options button[value="16"] {
+    --card-image: url("images/animation_icon.png");
+    --card-color: #a855f7;
+}
+
+.genre-options button[value="80"] {
+    --card-image: url("images/crime_icon.png");
+    --card-color: #64748b;
+}
+
+.genre-options button[value="99"] {
+    --card-image: url("images/documentary_icon.png");
+    --card-color: #419c87;
+}
+
+.genre-options button[value="10751"] {
+    --card-image: url("images/family_icon.png");
+    --card-color: #e5b94e;
+}
+
+.genre-options button[value="14"] {
+    --card-image: url("images/fantasy_icon.png");
+    --card-color: #9254de;
+}
+
+.genre-options button[value="36"] {
+    --card-image: url("images/history_icon.png");
+    --card-color: #b58b58;
+}
+
+.genre-options button[value="10402"] {
+    --card-image: url("images/music_icon.png");
+    --card-color: #d450a6;
+}
+
+.genre-options button[value="9648"] {
+    --card-image: url("images/mystery_icon.png");
+    --card-color: #5965b8;
+}
+
+.genre-options button[value="53"] {
+    --card-image: url("images/thriller_icon.png");
+    --card-color: #bd4141;
+}
+
+.genre-options button[value="10770"] {
+    --card-image: url("images/tv_movie_icon.png");
+    --card-color: #478dcc;
+}
+
+.genre-options button[value="10752"] {
+    --card-image: url("images/war_icon.png");
+    --card-color: #788b46;
+}
+
+.genre-options button[value="37"] {
+    --card-image: url("images/western_icon.png");
+    --card-color: #bd793e;
+}
+
 .genre-options button:hover {
     transform: translateY(-4px);
     box-shadow: 0 0 22px var(--card-color);
