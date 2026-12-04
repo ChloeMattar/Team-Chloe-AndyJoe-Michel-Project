@@ -1,5 +1,4 @@
 import random
-from turtle import title
 import uuid
 import time
 from api_client import tmdb_get
