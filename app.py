@@ -21,12 +21,14 @@ from validators import validate_signup, validate_login, validate_search
 from advanced_filters import get_filtered_movies
 import random
 from sqlalchemy.exc import SQLAlchemyError
+from actor_routes import actor_bp
 
 from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
 app.register_blueprint(discovery_bp)
+app.register_blueprint(actor_bp)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 

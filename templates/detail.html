@@ -57,7 +57,28 @@
 
             {% if item.directors %}
             <p class="detail-directors">
-                <strong>Directed by:</strong> {{ item.directors | join(", ") }}
+                <strong>Directed by:</strong>
+
+                {% if item.director_profiles %}
+
+                {% for director in item.director_profiles %}
+
+                {% if director.id is defined and director.id is integer and director.id > 0 %}
+                <a href="{{ url_for('actor.person_profile', person_id=director.id) }}" class="person-link">
+                    {{ director.name }}
+                </a>
+                {% else %}
+                {{ director.name }}
+                {% endif %}
+
+                {% if not loop.last %}, {% endif %}
+
+                {% endfor %}
+
+                {% else %}
+                {{ item.directors | join(", ") }}
+                {% endif %}
+
             </p>
             {% endif %}
 
@@ -269,11 +290,20 @@
         </section>
 
         <h2>Cast</h2>
+
         {% if item.cast %}
         <ul class="cast-list">
             {% for actor in item.cast %}
             <li>
-                {{ actor.name }} as {{ actor.character }}
+                {% if actor.id is defined and actor.id is integer and actor.id > 0 %}
+                <a href="{{ url_for('actor.person_profile', person_id=actor.id) }}" class="person-link">
+                    {{ actor.name }}
+                </a>
+                {% else %}
+                {{ actor.name }}
+                {% endif %}
+
+                as {{ actor.character }}
             </li>
             {% endfor %}
         </ul>

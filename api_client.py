@@ -153,6 +153,7 @@ def get_item(item_id):
         "vote_average" : data.get("vote_average", None),
         "cast": data.get("credits", {}).get("cast", []),
         "directors": get_movie_directors(data.get("credits")),
+        "director_profiles": get_director_profiles(data.get("credits")),
         "release_date": data.get("release_date", ""), 
         "certification": get_movie_certification(data.get("release_dates")),
         "watch_providers": get_watch_providers(item_id),
@@ -244,3 +245,47 @@ def get_watch_providers(movie_id, region="LB"):
     
     # Return the cleaned providers and validated watch link
     return {"flatrate": streaming, "rent": rental, "buy": purchase, "link": watch_link}
+
+
+def get_director_profiles(credits_data):
+    if not isinstance(credits_data, dict):
+        return []
+
+    crew = credits_data.get("crew", [])
+
+    if not isinstance(crew, list):
+        return []
+
+    directors = []
+    seen_ids = set()
+
+    for person in crew:
+        if not isinstance(person, dict):
+            continue
+
+        if person.get("job") != "Director":
+            continue
+
+        name = person.get("name")
+        person_id = person.get("id")
+
+        if not isinstance(name, str) or not name.strip():
+            continue
+
+        if not isinstance(person_id, int) or isinstance(person_id, bool):
+            continue
+
+        if person_id <= 0:
+            continue
+
+        if person_id in seen_ids:
+            continue
+
+        seen_ids.add(person_id)
+
+        directors.append({
+            "id": person_id,
+            "name": name.strip()
+        })
+
+    return directors

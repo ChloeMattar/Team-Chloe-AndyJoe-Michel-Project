@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}{{ person.name }}{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='actor_profile.css') }}">
+
+{# Separate the biography from its Wikipedia attribution #}
+
+{% set credit_marker = "Description above from" %}
+{% set biography = person.biography or "" %}
+{% set has_credit = credit_marker in biography %}
+{% set biography_text = (biography.split(credit_marker, 1)[0] if has_credit else biography) | trim %}
+{% set biography_credit = (credit_marker ~ biography.split(credit_marker, 1)[1]) | trim if has_credit else "" %}
+
+<article class="person-profile">
+
+    <!-- ==============================
+         1. PERSON INFORMATION
+    =============================== -->
+
+    <section class="person-information" aria-labelledby="person-name">
+
+        {% if person.image %}
+        <img class="person-photo" src="{{ person.image }}" alt="{{ person.name }} profile picture">
+        {% else %}
+        <div class="person-photo poster-placeholder">
+            <p>No profile picture available.</p>
+        </div>
+        {% endif %}
+
+        <div class="person-details">
+
+            <header>
+                <p class="person-eyebrow">Person profile</p>
+                <h1 id="person-name">{{ person.name }}</h1>
+            </header>
+
+            <h2>Biography</h2>
+
+            <div class="biography" id="person-biography">
+                {% if biography_text %}
+                <p>{{ biography_text }}</p>
+                {% else %}
+                <p>Biography not available.</p>
+                {% endif %}
+            </div>
+
+            <button type="button" class="biography-toggle" aria-expanded="false" aria-controls="person-biography"
+                hidden>
+                Read more
+            </button>
+
+            {% if biography_credit %}
+            <p class="biography-attribution">
+                {{ biography_credit }}
+            </p>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- ==============================
+         2. FILMOGRAPHY
+    =============================== -->
+
+    <section class="person-filmography" aria-labelledby="filmography-heading">
+
+        <h2 id="filmography-heading">Filmography</h2>
+
+        {% if error %}
+
+        <p class="filmography-message">{{ error }}</p>
+
+        {% elif filmography %}
+
+        <div class="filmography-carousel" role="region" aria-roledescription="carousel"
+            aria-labelledby="filmography-heading">
+
+            {% if filmography | length > 1 %}
+
+            <button type="button" class="carousel-arrow prev" aria-label="Previous movie" hidden>
+
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M15 18l-6-6 6-6" />
+                </svg>
+
+            </button>
+
+            {% endif %}
+
+            <ul class="filmography-slides">
+
+                {% for movie in filmography %}
+
+                {% set year = movie.release_date[:4] if movie.release_date else "" %}
+                {% set has_rating = movie.vote_average is not none and movie.vote_average > 0 %}
+
+                <li class="filmography-slide{% if loop.first %} is-active{% endif %}">
+
+                    <a href="{{ url_for('item', item_id=movie.id) }}">
+
+                        {% if movie.image %}
+
+                        <img class="slide-poster" src="{{ movie.image }}" alt="{{ movie.title }} poster" {% if not
+                            loop.first %}loading="lazy" {% endif %}>
+
+                        {% else %}
+
+                        <div class="slide-poster poster-placeholder">
+                            <p>No poster available.</p>
+                        </div>
+
+                        {% endif %}
+
+                        <div class="slide-caption">
+
+                            <h3>{{ movie.title }}</h3>
+
+                            <p class="movie-meta">
+
+                                {% if year %}
+                                <span>{{ year }}</span>
+                                {% else %}
+                                <span>Release date unavailable</span>
+                                {% endif %}
+
+                                {% if has_rating %}
+
+                                <span class="meta-separator" aria-hidden="true">|</span>
+
+                                <span class="movie-rating">
+                                    <span class="rating-star" aria-hidden="true">★</span>
+                                    {{ movie.vote_average | round(1) }}
+                                    <span class="visually-hidden"> out of 10</span>
+                                </span>
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% if filmography | length > 1 %}
+
+            <button type="button" class="carousel-arrow next" aria-label="Next movie" hidden>
+
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M9 18l6-6-6-6" />
+                </svg>
+
+            </button>
+
+            {% endif %}
+
+            <p class="carousel-status visually-hidden" aria-live="polite"></p>
+
+        </div>
+
+        {% else %}
+
+        <p class="filmography-message">Filmography not available.</p>
+
+        {% endif %}
+
+    </section>
+
+</article>
+
+<script src="{{ url_for('static', filename='actor_profile.js') }}" defer></script>
+
+{% endblock %}
