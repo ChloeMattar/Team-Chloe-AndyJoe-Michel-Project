@@ -451,6 +451,26 @@
     box-shadow: 0 0 0 3px rgba(146, 43, 238, 0.2);
 }
 
+/* Disabled filter dropdowns */
+
+.advanced-form select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    border-color: var(--line);
+}
+
+/* Filter availability messages */
+
+.advanced-form .filter-field small {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.advanced-form .filter-field small[role="alert"] {
+    color: #ffb3bd;
+}
+
 /* Filter action buttons */
 
 .advanced-form .filter-actions {
@@ -1571,6 +1591,7 @@
 
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
 
     overflow: hidden;

@@ -102,8 +102,11 @@
       endif %}>Discover</a>
     <a href="{{ url_for('discovery.recommendations_page') }}" {% if request.path=="/recommendations" %} class="active"
       {% endif %}>Recommendations</a>
-    <a href="{{ url_for('discovery.pick_movie') }}" {% if request.path=="/pick-movie" or
-      request.args.get("from_random")=="1" %} class="active" {% endif %}>Pick for Me</a>
+    <a href="{{ url_for('discovery.pick_movie') }}" {% if request.path == "/pick-movie" or
+    request.path.startswith("/movie-battle") or
+    request.args.get("from_random") == "1" %}
+    
+    class="active" {% endif %}>Pick for Me</a>
     <hr>
     {% if current_user %}
     <span class="account-username">{{ current_user.username }}</span>
