@@ -109,12 +109,7 @@
         {% if page > 1 %}
 
         {% if search_type == "advanced" %}
-        <a href="{{ url_for('discovery.discover_advanced',
-                            year=year,
-                            min_rating=min_rating,
-                            language=language,
-                            genre_id=genre_id,
-                            page=page-1) }}">
+        <a href="{{ url_for('discovery.discover_advanced',year=year, min_rating=min_rating, language=language, genre_id=genre_id,keyword=keyword, provider_id=provider_id, certification=certification, page=page-1)}}">
             Previous
         </a>
 
@@ -145,12 +140,7 @@
 
         {# Next page navigation if more pages are available #}
         {% if total_pages is defined and total_pages is not none and page < total_pages %} {% if search_type=="advanced"
-            %} <a href="{{ url_for('discovery.discover_advanced',
-                            year=year,
-                            min_rating=min_rating,
-                            language=language,
-                            genre_id=genre_id,
-                            page=page+1) }}">
+            %} <a href="{{ url_for('discovery.discover_advanced',year=year, min_rating=min_rating, language=language, genre_id=genre_id,keyword=keyword, provider_id=provider_id, certification=certification, page=page+1)}}">
             Next
             </a>
 

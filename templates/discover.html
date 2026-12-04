@@ -109,6 +109,65 @@
                     {% endfor %}
                 </select>
             </div>
+            <!-- Keyword filter -->
+            <div class="filter-field">
+                <label for="keyword">Keyword</label>
+                <input type="text"
+                    id="keyword"
+                    name="keyword"
+                    placeholder="e.g. time travel"
+                    maxlength="100">
+            </div>
+
+            <!-- Streaming provider filter -->
+            <div class="filter-field">
+                <label for="provider_id">Streaming Provider (Lebanon)</label>
+
+                <select id="provider_id" name="provider_id"
+                        {% if not providers %}disabled{% endif %}>
+
+                    <option value="">Any provider</option>
+
+                    {% for provider in providers %}
+                        <option value="{{ provider.id }}">
+                            {{ provider.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                {% if providers_error %}
+                    <small role="alert">Streaming providers are unavailable.</small>
+                {% elif not providers %}
+                    <small>No providers available.</small>
+                {% endif %}
+            </div>
+
+            <!-- Age rating filter -->
+            <div class="filter-field">
+                <label for="certification">Age Rating (US)</label>
+
+                <select id="certification" name="certification"
+                        {% if not certifications %}disabled{% endif %}>
+
+                    <option value="">Any age rating</option>
+
+                    {% for certification in certifications %}
+                        <option value="{{ certification }}">
+                            {{ certification }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                {% if certifications_error %}
+                    <small role="alert">Age ratings are unavailable.</small>
+                {% elif not certifications %}
+                    <small>No age ratings available.</small>
+                {% endif %}
+            </div>
+
+
+
+
             <div class="filter-actions">
                 <button type="submit" class="apply-filters">
                     Apply Filters

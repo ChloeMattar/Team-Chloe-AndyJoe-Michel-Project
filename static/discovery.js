@@ -1,5 +1,5 @@
 const discoveryForms = document.querySelectorAll(
-    '.genre-section form, .mood-section form'
+    '.genre-section form, .mood-section form, .advanced-form'
 );
 
 const loadingMessage = document.getElementById("discovery-loading");
