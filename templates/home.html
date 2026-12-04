@@ -9,7 +9,7 @@
       and create your own movie marathons.
     </p>
   </div>
-  
+
 </section>
 
 <div class="movie-section-heading">
@@ -20,8 +20,8 @@
 </div>
 <div class="cards suggested-scroll" role="region" aria-label="Suggested movies" tabindex="0">
   {% for movie in items %}
-  <article class="card">
-
+  {% set card_id = "suggested-" ~ movie.id %}
+  <article class="card" id="{{ card_id }}">
     <a href="{{ url_for('item', item_id=movie.id) }}">
       <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
 
@@ -31,7 +31,7 @@
         <p class="rating"> {{ movie.vote_average }}/10</p>
       </header>
     </a>
-
+    {% include "_favorite_heart.html" %}
   </article>
   {% else %}
   <p>No movies available</p>
@@ -49,7 +49,8 @@
 {% elif trending %}
 <div class="cards suggested-scroll" role="region" aria-label="Trending movies" tabindex="0">
   {% for movie in trending %}
-  <article class="card">
+  {% set card_id = "trending-" ~ movie.id %}
+  <article class="card" id="{{ card_id }}">
 
     <a href="{{ url_for('item', item_id=movie.id) }}">
       <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
@@ -61,7 +62,7 @@
       </header>
 
     </a>
-
+    {% include "_favorite_heart.html" %}
   </article>
   {% endfor %}
 </div>

@@ -6,13 +6,18 @@
 
 <section class="discovery-page select-movie-page multiple-movie-page">
 
-    <h1>Select Your Movies</h1>
-    <p>Select 2 to 5 movies you love and discover personalized recommendations based on your combined tastes.</p>
+
+    {% set selected_count = selected_movies|length %}
 
     <div class="movie-selection-layout">
 
-        {# LEFT COLUMN - Movie search and results #}
-        <section class="movie-search-section">
+        <header class="selection-intro">
+            <h1>Select Your Movies</h1>
+            <p>Select 2 to 5 movies you love and discover personalized recommendations based on your combined
+                tastes.</p>
+        </header>
+
+        <div class="selection-search">
 
             <form method="get" class="movie-search-form">
                 <label for="movie-query">Movie Title</label>
@@ -36,6 +41,10 @@
             </p>
             {% endif %}
 
+        </div>
+
+        <section class="selection-results">
+
             {% if movies %}
             <h2>Search Results</h2>
             {% endif %}
@@ -43,8 +52,8 @@
             {# Search result cards #}
             <div class="cards">
                 {% for movie in movies %}
+                {% set is_selected = movie.id in selected_movies %}
                 <article class="card">
-
                     {% if movie.image %}
                     <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
                     {% else %}
@@ -61,13 +70,12 @@
                         <input type="hidden" name="movie_id" value="{{ movie.id }}">
                         <input type="hidden" name="query" value="{{ query }}">
 
-                        <button type="submit" class="select-movie-button" aria-label="Select {{ movie.title }}"
-                            title="{% if movie.id in selected_movies %}Already selected{% elif selected_movies|length >= 5 %}Selection limit reached{% else %}Select movie{% endif %}"
-                            {% if movie.id in selected_movies or selected_movies|length>= 5 %}
-                            disabled
-                            {% endif %}>
+                        <button type="submit" class="select-movie-button{% if is_selected %} is-selected{% endif %}"
+                            aria-label="{% if is_selected %}{{ movie.title }} is already selected{% else %}Select {{ movie.title }}{% endif %}"
+                            title="{% if is_selected %}Already selected{% elif selected_count >= 5 %}Selection limit reached{% else %}Select movie{% endif %}"
+                            {% if is_selected or selected_count>= 5 %}disabled{% endif %}>
 
-                            {% if movie.id in selected_movies %}
+                            {% if is_selected %}
                             ✓
                             {% else %}
                             +
@@ -85,18 +93,27 @@
         {# RIGHT COLUMN - Selected movies #}
         <aside class="selected-movies-section">
 
-            <h2>Your Selection</h2>
+            <div class="selection-header">
 
-            <p id="selection-counter">
-                {{ selected_movies|length }}/5 movies selected
-            </p>
+                <h2>Your Selection</h2>
 
-            {% if not selected_movies %}
-            <p class="selection-empty">
-                Search and select movies to start building your recommendations.
-            </p>
-            {% endif %}
+                <p id="selection-counter">
+                    {{ selected_count }}/5 movies selected
+                </p>
 
+                <div class="selection-progress" aria-hidden="true">
+                    {% for step in range(5) %}
+                    <span class="{% if step < selected_count %}is-filled{% endif %}"></span>
+                    {% endfor %}
+                </div>
+
+                {% if not selected_movies %}
+                <p class="selection-empty">
+                    Search and select movies to start building your recommendations.
+                </p>
+                {% endif %}
+
+            </div>
             <div id="selected-movies">
 
                 {% for movie in selected_movie_details %}
@@ -105,34 +122,52 @@
                     {% if movie.image %}
                     <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
                     {% else %}
-                    <p>No poster available.</p>
+                    <span class="selected-movie-no-poster" aria-hidden="true"></span>
                     {% endif %}
 
-                    <h3>{{ movie.title }}</h3>
+                    <div class="selected-movie-text">
+                        <h3>{{ movie.title }}</h3>
+
+                        {% if movie.release_date %}
+                        <p>{{ movie.release_date[:4] }}</p>
+                        {% endif %}
+                    </div>
 
                     <form method="post" action="{{ url_for('discovery.remove_selected_movie') }}">
 
                         <input type="hidden" name="movie_id" value="{{ movie.id }}">
                         <input type="hidden" name="query" value="{{ query }}">
 
-                        <button type="submit" class="remove-movie-button">
-                            Remove
+                        <button type="submit" class="remove-movie-button" aria-label="Remove {{ movie.title }}"
+                            title="Remove {{ movie.title }}">
+                            <span aria-hidden="true">✕</span>
                         </button>
 
                     </form>
 
                 </article>
                 {% endfor %}
+                {% for slot in range(5 - selected_movie_details|length) %}
+                <div class="selected-movie-slot" aria-hidden="true"></div>
+                {% endfor %}
 
             </div>
 
             {# Generate combined recommendations #}
-            <form method="post" action="{{ url_for('discovery.get_multiple_movie_recommendations') }}">
+            <form method="post" action="{{ url_for('discovery.get_multiple_movie_recommendations') }}"
+                class="generate-form">
 
-                <button type="submit" id="generate-recommendations" {% if selected_movies|length < 2 %}disabled{% endif
-                    %}>
-                    Generate Recommendations
-                </button>
+                {% if selected_count < 2 %} <p id="generate-hint" class="generate-hint">
+                    Select at least 2 movies.
+                    </p>
+                    {% endif %}
+
+                    <button type="submit" id="generate-recommendations" {% if selected_count < 2 %} disabled
+                        aria-describedby="generate-hint" {% endif %}>
+
+                        Generate Recommendations
+
+                    </button>
 
             </form>
 

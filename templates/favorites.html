@@ -50,11 +50,14 @@
     <a href="{{ url_for('item', item_id=f.id) }}">
       <img src="{{ f.image }}" alt="{{ f.title }}">
     </a>
+    <form method="post" action="{{ url_for('favorites_remove') }}">
+    <input type="hidden" name="item_id" value="{{ f.id }}">
     <button type="submit" class="favorite-remove" aria-label="Remove from favorites" title="Remove from favorites">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 21s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" />
       </svg>
     </button>
+    </form>
   </article>
   {% endfor %}
 </div>

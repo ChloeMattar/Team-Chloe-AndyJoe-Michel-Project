@@ -3,232 +3,327 @@
 {% block content %}
 <article class="detail">
 
-{# Large movie backdrop on the right (item.backdrop comes from api_client.get_item) #}
-<div class="detail-backdrop"{% if item.backdrop %} style="background-image: url('{{ item.backdrop }}');"{% endif %}></div>
+    {# Large movie backdrop on the right (item.backdrop comes from api_client.get_item) #}
+    <div class="detail-backdrop" {% if item.backdrop %} style="background-image: url('{{ item.backdrop }}');" {% endif
+        %}></div>
 
-<section class="detail-main">
+    <section class="detail-main">
 
-<div class="detail-poster">
-{% if item.image %}
-    <img src="{{ item.image }}" alt="{{ item.title }} poster">
-{% else %}
-    <p>No poster available.</p>
-{% endif %}
-</div>
+        <div class="detail-poster">
+            {% if item.image %}
+            <img src="{{ item.image }}" alt="{{ item.title }} poster">
+            {% else %}
+            <p>No poster available.</p>
+            {% endif %}
+        </div>
 
-<div class="detail-info">
+        <div class="detail-info">
 
-{% if request.args.get("from_random") == "1" %}
-<a href="{{ url_for('discovery.pick_movie') }}" class="back-pick-button">← Back</a>
-{% endif %}
+            {% if request.args.get("from_random") == "1" %}
+            <a href="{{ url_for('discovery.pick_movie') }}" class="back-pick-button">← Back</a>
+            {% endif %}
 
-<h1>{{ item.title }}</h1>
+            <h1>{{ item.title }}</h1>
 
-{% if item.vote_average or item.release_date or item.runtime or item.certification %}
-<p class="detail-meta">
-{% if item.vote_average %}
-    <span>⭐ {{ item.vote_average | round(1) }}/10</span>
-{% endif %}
-{% if item.release_date %}
-    <span title="{{ item.release_date }}">{{ item.release_date[:4] }}</span>
-{% endif %}
-{% if item.runtime %}
-    <span>{% if item.runtime >= 60 %}{{ item.runtime // 60 }}h{% endif %}{% if item.runtime % 60 %} {{ item.runtime % 60 }}m{% endif %}</span>
-{% endif %}
+            {% if item.vote_average or item.release_date or item.runtime or item.certification %}
+            <p class="detail-meta">
+                {% if item.vote_average %}
+                <span>⭐ {{ item.vote_average | round(1) }}/10</span>
+                {% endif %}
+                {% if item.release_date %}
+                <span title="{{ item.release_date }}">{{ item.release_date[:4] }}</span>
+                {% endif %}
+                {% if item.runtime %}
+                <span>{% if item.runtime >= 60 %}{{ item.runtime // 60 }}h{% endif %}{% if item.runtime % 60 %} {{
+                    item.runtime % 60 }}m{% endif %}</span>
+                {% endif %}
 
-{% if item.certification %}
-    <span class="detail-certification" title="Age certification in Lebanon">
-        Age: {{ item.certification }}
-    </span>
-{% endif %}
+                {% if item.certification %}
+                <span class="detail-certification" title="Age certification in Lebanon">
+                    Age: {{ item.certification }}
+                </span>
+                {% endif %}
 
-</p>
-{% endif %}
+            </p>
+            {% endif %}
 
-{% if item.genres %}
-<div class="genre-badges">
-{% for genre in item.genres %}
-    <span class="genre-badge">{{ genre.name }}</span>
-{% endfor %}
-</div>
-{% endif %}
+            {% if item.genres %}
+            <div class="genre-badges">
+                {% for genre in item.genres %}
+                <span class="genre-badge">{{ genre.name }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
 
-{% if item.directors %}
-<p class="detail-directors">
-    <strong>Directed by:</strong> {{ item.directors | join(", ") }}
-</p>
-{% endif %}
+            {% if item.directors %}
+            <p class="detail-directors">
+                <strong>Directed by:</strong> {{ item.directors | join(", ") }}
+            </p>
+            {% endif %}
 
-{% if item.description %}
-<p class="description">{{ item.description }}</p>
-{% else %}
-<p class="description">No description available.</p>
-{% endif %}
+            {% if item.description %}
+            <p class="description">{{ item.description }}</p>
+            {% else %}
+            <p class="description">No description available.</p>
+            {% endif %}
 
-<div class="detail-actions">
+            <div class="detail-actions">
 
-{% if current_user %}
-    {% if item.id in favorite_ids %}
-    <form method="post" action="{{ url_for('favorites_remove') }}">
-        <input type="hidden" name="item_id" value="{{ item.id }}">
-        <button class="action-btn remove-btn"><span class="btn-icon" aria-hidden="true">♥</span> Remove from Favorites</button>
-    </form>
-    {% else %}
-    <form method="post" action="{{ url_for('favorites_add') }}">
-        <input type="hidden" name="item_id" value="{{ item.id }}">
-        <button class="action-btn favorite-btn"><span class="btn-icon" aria-hidden="true">♡</span> Add to Favorites</button>
-    </form>
-    {% endif %}
-{% else %}
-    <a href="{{ url_for('login') }}" class="action-btn favorite-btn"><span class="btn-icon" aria-hidden="true">♡</span> Add to Favorites</a>
-{% endif %}
+                {% if current_user %}
+                {% if item.id in favorite_ids %}
+                <form method="post" action="{{ url_for('favorites_remove') }}">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <button class="action-btn remove-btn"><span class="btn-icon" aria-hidden="true">♥</span> Remove from
+                        Favorites</button>
+                </form>
+                {% else %}
+                <form method="post" action="{{ url_for('favorites_add') }}">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <button class="action-btn favorite-btn"><span class="btn-icon" aria-hidden="true">♡</span> Add to
+                        Favorites</button>
+                </form>
+                {% endif %}
+                {% else %}
+                <a href="{{ url_for('login') }}" class="action-btn favorite-btn"><span class="btn-icon"
+                        aria-hidden="true">♡</span> Add to Favorites</a>
+                {% endif %}
 
-<a href="{{ url_for('marathons', movie_id=item.id) }}" class="action-btn marathon-btn"><span class="btn-icon" aria-hidden="true">⊕</span> Add to Marathon</a>
-</div>
+                {% if current_user %}
 
-{% if not current_user %}
-<p class="hint"><a href="{{ url_for('login') }}">Log in</a> to save this.</p>
-{% endif %}
+                <details class="marathon-dropdown">
 
-</div>
-</section>
+                    <summary class="action-btn marathon-btn">
+                        Add to Marathon
+                        <span class="marathon-chevron" aria-hidden="true">⌄</span>
+                    </summary>
 
-<section class="detail-more">
+                    <div class="marathon-dropdown-panel">
 
-<section class="watch-providers" aria-labelledby="watch-heading">
-    <h2 id="watch-heading">Where to Watch — Lebanon</h2>
+                        <h3>Your Marathons</h3>
 
-    {% if item.watch_providers is none %}
-        <p>Unable to load streaming availability.</p>
+                        <div class="marathon-dropdown-list">
 
-    {% elif not item.watch_providers %}
-        <p>No viewing options listed for Lebanon.</p>
+                            {% for marathon in user_marathons %}
 
-    {% else %}
+                            <div class="marathon-dropdown-row">
 
-        {% if item.watch_providers.get("flatrate") %}
+                                <span class="marathon-dropdown-title">
+                                    {{ marathon.title }}
+                                </span>
+
+                                {% if marathon.marathon_id in marathons_with_movie %}
+
+                                <span class="marathon-already-added">
+                                    ✓ Added
+                                </span>
+
+                                {% else %}
+
+                                <form method="post"
+                                    action="{{ url_for('marathon_add_movie', marathon_id=marathon.marathon_id) }}">
+
+                                    <input type="hidden" name="movie_id" value="{{ item.id }}">
+                                    <input type="hidden" name="next" value="{{ request.path }}">
+
+                                    <button type="submit" class="marathon-dropdown-add"
+                                        aria-label="Add {{ item.title }} to {{ marathon.title }}">
+                                        + Add
+                                    </button>
+
+                                </form>
+
+                                {% endif %}
+
+                            </div>
+
+                            {% else %}
+
+                            <p class="marathon-dropdown-empty">
+                                You don't have any marathons yet.
+                            </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <form method="post" action="{{ url_for('marathons_create') }}" class="marathon-dropdown-create">
+
+                            <label for="new-marathon-title">New marathon</label>
+
+                            <input type="hidden" name="movie_id" value="{{ item.id }}">
+                            <input type="hidden" name="add_movie" value="1">
+                            <input type="hidden" name="next" value="{{ request.path }}">
+
+                            <div class="marathon-create-row">
+
+                                <input type="text" id="new-marathon-title" name="title" placeholder="Marathon name..."
+                                    maxlength="255" required>
+
+                                <button type="submit">Create</button>
+
+                            </div>
+
+                        </form>
+
+                        <a href="{{ url_for('marathons') }}" class="marathon-manage-link">
+                            Manage my marathons
+                        </a>
+
+                    </div>
+
+                </details>
+
+                {% else %}
+
+                <a href="{{ url_for('login') }}" class="action-btn marathon-btn">
+                    Add to Marathon
+                </a>
+
+                {% endif %}
+            </div>
+
+            {% if not current_user %}
+            <p class="hint"><a href="{{ url_for('login') }}">Log in</a> to save this.</p>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <section class="detail-more">
+
+        <section class="watch-providers" aria-labelledby="watch-heading">
+            <h2 id="watch-heading">Where to Watch — Lebanon</h2>
+
+            {% if item.watch_providers is none %}
+            <p>Unable to load streaming availability.</p>
+
+            {% elif not item.watch_providers %}
+            <p>No viewing options listed for Lebanon.</p>
+
+            {% else %}
+
+            {% if item.watch_providers.get("flatrate") %}
             <h3>Subscription</h3>
             <ul class="watch-provider-list">
                 {% for provider in item.watch_providers["flatrate"] %}
-                    <li class="watch-provider-item">
-                        {% if provider.logo_path %}
-                        <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo" width="44" height="44" loading="lazy">
-                        {% endif %}
-                        <span>{{ provider.provider_name }}</span>
-                    </li>
+                <li class="watch-provider-item">
+                    {% if provider.logo_path %}
+                    <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo"
+                        width="44" height="44" loading="lazy">
+                    {% endif %}
+                    <span>{{ provider.provider_name }}</span>
+                </li>
                 {% endfor %}
             </ul>
-        {% endif %}
+            {% endif %}
 
-        {% if item.watch_providers.get("rent") %}
+            {% if item.watch_providers.get("rent") %}
             <h3>Rent</h3>
             <ul class="watch-provider-list">
                 {% for provider in item.watch_providers["rent"] %}
-                    <li class="watch-provider-item">
-                        {% if provider.logo_path %}
-                        <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo" width="44" height="44" loading="lazy">
-                        {% endif %}
-                        <span>{{ provider.provider_name }}</span>
-                    </li>
+                <li class="watch-provider-item">
+                    {% if provider.logo_path %}
+                    <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo"
+                        width="44" height="44" loading="lazy">
+                    {% endif %}
+                    <span>{{ provider.provider_name }}</span>
+                </li>
                 {% endfor %}
             </ul>
-        {% endif %}
+            {% endif %}
 
-        {% if item.watch_providers.get("buy") %}
+            {% if item.watch_providers.get("buy") %}
             <h3>Purchase</h3>
             <ul class="watch-provider-list">
                 {% for provider in item.watch_providers["buy"] %}
-                    <li class="watch-provider-item">
-                        {% if provider.logo_path %}
-                        <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo" width="44" height="44" loading="lazy">
-                        {% endif %}
-                        <span>{{ provider.provider_name }}</span>
-                    </li>
+                <li class="watch-provider-item">
+                    {% if provider.logo_path %}
+                    <img src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}" alt="" class="watch-provider-logo"
+                        width="44" height="44" loading="lazy">
+                    {% endif %}
+                    <span>{{ provider.provider_name }}</span>
+                </li>
                 {% endfor %}
             </ul>
-        {% endif %}
+            {% endif %}
 
-        {% if not item.watch_providers.get("flatrate")
-              and not item.watch_providers.get("rent")
-              and not item.watch_providers.get("buy") %}
+            {% if not item.watch_providers.get("flatrate")
+            and not item.watch_providers.get("rent")
+            and not item.watch_providers.get("buy") %}
             <p>No viewing options listed for Lebanon.</p>
-        {% endif %}
-        {% if item.watch_providers.get("link") %}
+            {% endif %}
+            {% if item.watch_providers.get("link") %}
             <p class="watch-providers-link">
-                <a href="{{ item.watch_providers['link'] }}"
-                target="_blank"
-                rel="noopener noreferrer">
+                <a href="{{ item.watch_providers['link'] }}" target="_blank" rel="noopener noreferrer">
                     View Watching Options on TMDb
                 </a>
             </p>
-        {% endif %}
+            {% endif %}
 
-        <p class="watch-providers-attribution">
-            Streaming availability data provided by
-            <a href="https://www.justwatch.com/"
-            target="_blank"
-            rel="noopener noreferrer">JustWatch</a>
-            via TMDb.
-        </p>       
-    {% endif %}
-</section>
+            <p class="watch-providers-attribution">
+                Streaming availability data provided by
+                <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>
+                via TMDb.
+            </p>
+            {% endif %}
+        </section>
 
-<h2>Cast</h2>
-{% if item.cast %}
-    <ul class="cast-list">
-        {% for actor in item.cast %}
+        <h2>Cast</h2>
+        {% if item.cast %}
+        <ul class="cast-list">
+            {% for actor in item.cast %}
             <li>
                 {{ actor.name }} as {{ actor.character }}
             </li>
-        {% endfor %}
-    </ul>
-{% else %}
-    <p>No cast information available.</p>
-{% endif %}
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No cast information available.</p>
+        {% endif %}
 
-<h2>Trailers</h2>
-{% if item.trailers %}
-    <ul>
-        {% for trailer in item.trailers %}
+        <h2>Trailers</h2>
+        {% if item.trailers %}
+        <ul>
+            {% for trailer in item.trailers %}
             <li>
                 <a href="https://www.youtube.com/watch?v={{ trailer.key }}" target="_blank" rel="noopener noreferrer">
                     {{ trailer.name }}
                 </a>
             </li>
-        {% endfor %}
-    </ul>
-{% else %}
-    <p>No trailers available.</p>
-{% endif %}
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No trailers available.</p>
+        {% endif %}
 
-<h2>Similar Movies</h2>
-{% if item.similar %}
-    <div class="similar-movies">
-        {% for movie in item.similar %}
+        <h2>Similar Movies</h2>
+        {% if item.similar %}
+        <div class="similar-movies">
+            {% for movie in item.similar %}
             <div class="movie-card">
                 <a href="{{ url_for('item', item_id=movie.id) }}">
                     {% if movie.image %}
-                        <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
+                    <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
                     {% else %}
-                        <p>No poster available.</p>
+                    <p>No poster available.</p>
                     {% endif %}
 
                     <h3>{{ movie.title }}</h3>
                 </a>
 
                 {% if movie.vote_average is not none %}
-                    <p>Rating: {{ movie.vote_average | round(1) }}/10</p>
+                <p>Rating: {{ movie.vote_average | round(1) }}/10</p>
                 {% else %}
-                    <p>No rating available.</p>
+                <p>No rating available.</p>
                 {% endif %}
             </div>
-        {% endfor %}
-    </div>
-{% else %}
-    <p>No similar movies available.</p>
-{% endif %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No similar movies available.</p>
+        {% endif %}
 
-</section>
+    </section>
 
 </article>
 {% endblock %}

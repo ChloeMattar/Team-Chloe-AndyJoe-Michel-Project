@@ -7,6 +7,8 @@
 :root {
     --font-heading: 'Montserrat', Arial, sans-serif;
     --font-body: 'Raleway', Arial, sans-serif;
+    --nav-offset: 96px;
+    --footer-offset: 100px;
 
     --navy: #07152f;
     --blue: #126fe5;
@@ -655,6 +657,95 @@ button[type=submit]:hover {
     margin: 0.3rem 0;
     color: #e0e6f0;
 }
+/* Favorite heart on movie cards */
+
+.card[id] {
+    scroll-margin-top: var(--nav-offset);
+}
+
+.card-favorite-form {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    margin: 0;
+    padding: 0;
+}
+
+.card .card-favorite-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: rgba(8, 15, 32, 0.75);
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: none;
+
+    transition: background 0.2s,
+                border-color 0.2s,
+                transform 0.2s;
+}
+
+/* Logged-out users */
+
+.card a.card-favorite-button {
+    position: absolute;
+    inset: auto;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+}
+
+.card a.card-favorite-button::after {
+    content: none;
+}
+
+/* Hover state */
+
+.card .card-favorite-button:hover {
+    background: rgba(8, 15, 32, 0.95);
+    border-color: #ff608d;
+    transform: scale(1.08);
+    box-shadow: none;
+}
+
+/* Saved favorite */
+
+.card .card-favorite-button.is-favorite {
+    color: #ff608d;
+}
+
+.card .card-favorite-button.is-favorite svg {
+    fill: currentColor;
+}
+/* Keyboard accessibility */
+
+.card .card-favorite-button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .card .card-favorite-button {
+        transition: none;
+    }
+
+    .card .card-favorite-button:hover {
+        transform: none;
+    }
+}
 
 /* ==============================
    11. MOVIE DETAILS
@@ -926,6 +1017,262 @@ button[type=submit]:hover {
     background: transparent;
     border-color: rgba(190, 170, 255, 0.7);
     color: var(--text);
+}
+
+/* ==============================
+   MARATHON DROPDOWN
+============================== */
+
+.marathon-dropdown {
+    position: relative;
+    max-width: 100%;
+}
+
+/* Dropdown toggle */
+
+.marathon-dropdown summary {
+    list-style: none;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.marathon-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.marathon-chevron {
+    display: inline-block;
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.marathon-dropdown[open] .marathon-chevron {
+    transform: rotate(180deg);
+}
+
+.marathon-dropdown[open] summary {
+    border-color: var(--purple);
+    background: var(--surface-hover);
+}
+
+/* Dropdown panel */
+
+.marathon-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 50;
+
+    width: 320px;
+    max-width: calc(100vw - 40px);
+    padding: 1rem;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.marathon-dropdown-panel h3 {
+    margin: 0 0 0.8rem;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+/* Existing marathons */
+
+.marathon-dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    max-height: 240px;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.marathon-dropdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    min-height: 44px;
+    padding: 8px 10px;
+
+    background: var(--surface-hover);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.marathon-dropdown-title {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Add movie button */
+
+.marathon-dropdown-row .marathon-dropdown-add {
+    min-height: 36px;
+    padding: 6px 12px;
+
+    background: rgba(146, 43, 238, 0.12);
+    border: 1px solid rgba(146, 43, 238, 0.4);
+    border-radius: 8px;
+
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    box-shadow: none;
+}
+
+.marathon-dropdown-row .marathon-dropdown-add:hover {
+    background: var(--gradient);
+    color: white;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Already added indicator */
+
+.marathon-already-added {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.marathon-dropdown-empty {
+    margin: 0;
+    padding: 12px;
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+}
+
+/* Create a new marathon */
+
+.detail-actions .marathon-dropdown-create {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.marathon-dropdown-create label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.marathon-create-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.marathon-create-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+}
+
+.marathon-create-row button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.marathon-create-row button:hover {
+    transform: none;
+}
+
+/* Manage marathons link */
+
+.marathon-manage-link {
+    display: block;
+    margin-top: 1rem;
+    padding: 10px 0 0;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.marathon-manage-link:hover {
+    color: var(--purple);
+    text-decoration: underline;
+}
+
+/* Keyboard accessibility */
+
+.marathon-dropdown button:focus-visible,
+.marathon-dropdown input:focus-visible,
+.marathon-dropdown a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+    .marathon-dropdown {
+        width: 100%;
+    }
+
+    .marathon-dropdown-panel {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .marathon-dropdown summary,
+    .marathon-dropdown button,
+    .marathon-chevron {
+        transition: none;
+    }
+
+    .marathon-dropdown summary:hover,
+    .marathon-dropdown button:hover {
+        transform: none;
+    }
 }
 
 /* Cast, trailers and similar movies stay below */

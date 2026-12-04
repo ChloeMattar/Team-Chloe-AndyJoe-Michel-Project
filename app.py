@@ -72,6 +72,19 @@ def login_required(view):
         return view(*args, **kwargs)
     return wrapped
 
+def safe_redirect_target(fallback):
+    target = request.form.get("next", "")
+
+    if (
+        target.startswith("/")
+        and not target.startswith("//")
+        and "\\" not in target
+        and not any(ord(char) < 32 or ord(char) == 127 for char in target)
+    ):
+        return target
+
+    return fallback
+
 
 # ---------- content (from your API) --------------------------------
 @app.route("/")
@@ -105,8 +118,25 @@ def item(item_id):
     data = api_client.get_item(item_id)
     if not data:
         abort(404)
-    return render_template("detail.html", item=data)
+    user_marathons = []
+    marathons_with_movie = set()
 
+    if "user_id" in session:
+        user_marathons = Marathon.query.filter_by(
+            user_id=session["user_id"]
+        ).all()
+
+        for marathon in user_marathons:
+            if any(str(movie.movie_id) == str(item_id)
+                   for movie in marathon.movies):
+                marathons_with_movie.add(marathon.marathon_id)
+
+    return render_template(
+        "detail.html",
+        item=data,
+        user_marathons=user_marathons,
+        marathons_with_movie=marathons_with_movie
+    )
 
 # ===================================================================
 # AUTHENTICATION  --  YOU BUILD THIS (sign-up, log-in, log-out, sessions)
@@ -238,8 +268,7 @@ def favorites_add():
     item_id = request.form.get("item_id", "").strip()
     if not item_id.isascii() or not item_id.isdigit() or int(item_id) <= 0:
         flash("Invalid movie ID.")
-        return redirect(url_for("favorites"))
-    
+        return redirect(safe_redirect_target(url_for("favorites")))    
     exists = Favorite.query.filter_by(
         user_id=session["user_id"], movie_id=item_id).first()
     if exists:
@@ -250,8 +279,7 @@ def favorites_add():
         ))
         db.session.commit()
         flash("Saved to favorites.")
-    return redirect(url_for("favorites"))
-
+    return redirect(safe_redirect_target(url_for("favorites")))
 
 @app.route("/favorites/remove", methods=["POST"])
 @login_required
@@ -263,8 +291,7 @@ def favorites_remove():
         db.session.delete(fav)
         db.session.commit()
         flash("Removed from favorites.")
-    return redirect(url_for("favorites"))
-
+    return redirect(safe_redirect_target(url_for("favorites")))
 @app.route("/marathons")
 @login_required
 def marathons():
@@ -309,26 +336,61 @@ def marathons():
         genres=genres
     )
 
-@app.route("/marathons/create",methods=["POST"])
+@app.route("/marathons/create", methods=["POST"])
 @login_required
 def marathons_create():
     title = request.form.get("title", "").strip()
     movie_id = request.form.get("movie_id")
+    add_movie = request.form.get("add_movie") == "1"
+
+    fallback = url_for("marathons", movie_id=movie_id)
+
     if movie_id is not None and not validate_movie_id(movie_id):
         return "Invalid Movie ID", 400
-    if title == "":
+
+    if add_movie and not movie_id:
+        return "Movie ID is required", 400
+
+    if not title:
         flash("Marathon title is required.")
-        return redirect(url_for("marathons", movie_id=movie_id))
+        return redirect(safe_redirect_target(fallback))
+
     if len(title) > 255:
-        flash("Marathon title is too large")
-        return redirect(url_for("marathons", movie_id=movie_id))
-    marathon = Marathon(user_id=session["user_id"], title=title)
-    
-    db.session.add(marathon)
-    db.session.commit()
-    
-    flash("Marathon created successfully.")
-    return redirect(url_for("marathons", movie_id=movie_id))
+        flash("Marathon title is too large.")
+        return redirect(safe_redirect_target(fallback))
+
+    try:
+        marathon = Marathon(
+            user_id=session["user_id"],
+            title=title
+        )
+
+        db.session.add(marathon)
+
+        if add_movie:
+            db.session.flush()
+
+            movie = MarathonMovie(
+                marathon_id=marathon.marathon_id,
+                movie_id=movie_id,
+                is_completed=False
+            )
+
+            db.session.add(movie)
+
+        db.session.commit()
+
+    except SQLAlchemyError:
+        db.session.rollback()
+        flash("Unable to create the marathon. Please try again.")
+        return redirect(safe_redirect_target(fallback))
+
+    if add_movie:
+        flash(f'Created "{title}" and added the movie.')
+    else:
+        flash("Marathon created successfully.")
+
+    return redirect(safe_redirect_target(fallback))
 
 @app.route("/marathons/<int:marathon_id>")
 @login_required
@@ -378,8 +440,7 @@ def marathon_add_movie(marathon_id):
     # Validate the movie ID received from the browser, even though TMDb normally provides valid IDs
     if not movie_id.isascii() or not movie_id.isdigit() or int(movie_id)<=0:
         flash("Invalid movie ID.")
-        return redirect(url_for("marathon_details", marathon_id=marathon_id))
-    #check if the movie is already in the marathon
+        return redirect(safe_redirect_target(url_for("marathon_details", marathon_id=marathon_id)))    #check if the movie is already in the marathon
     exists = MarathonMovie.query.filter_by(
         marathon_id=marathon_id,
         movie_id=movie_id
@@ -395,8 +456,8 @@ def marathon_add_movie(marathon_id):
         )
         db.session.add(movie)
         db.session.commit()
-        flash("Movie added successfully.")
-    return redirect(url_for("marathon_details", marathon_id=marathon_id))
+        flash(f'Added to "{marathon.title}".')
+    return redirect(safe_redirect_target(url_for("marathon_details", marathon_id=marathon_id)))    #check if the movie is already in the marathon
 
 @app.route("/marathons/<int:marathon_id>/remove", methods=["POST"])
 @login_required
