@@ -19,13 +19,6 @@
         </div>
 
         <div class="detail-info">
-            {% if not request.referrer or '/favorites' not in request.referrer %}
-
-            <button type="button" class="detail-back-button" onclick="window.history.back()">
-                <span aria-hidden="true">←</span> Back
-            </button>
-
-            {% endif %}
             <h1>{{ item.title }}</h1>
 
             {% if item.vote_average or item.release_date or item.runtime or item.certification %}
