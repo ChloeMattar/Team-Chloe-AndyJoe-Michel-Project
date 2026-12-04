@@ -1,0 +1,470 @@
+/* ==============================
+   MOVIE DETAILS — CAST
+============================== */
+
+.detail .detail-cast {
+    margin: 2rem 0;
+}
+
+.detail .detail-cast>h2 {
+    margin-bottom: 1.2rem;
+}
+
+/* Horizontal cast list */
+
+.detail .detail-cast-list {
+    display: flex;
+    gap: 1.2rem;
+
+    margin: 0;
+    padding: 0.5rem 0.25rem 1rem;
+
+    list-style: none;
+
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: thin;
+
+    position: relative;
+}
+
+/* Individual actor card */
+
+.detail .detail-cast-card {
+    flex: 0 0 135px;
+    min-width: 0;
+
+    scroll-snap-align: start;
+    text-align: center;
+}
+
+.detail .detail-cast-link {
+    display: block;
+
+    color: var(--text);
+    text-decoration: none;
+
+    border-radius: 12px;
+}
+
+/* Actor portrait */
+
+.detail .detail-cast-photo,
+.detail .detail-cast-placeholder {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+    border-radius: 12px;
+
+    background: var(--surface);
+
+    transition: transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Missing portrait */
+
+.detail .detail-cast-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* Actor name and character */
+
+.detail .detail-cast-info {
+    padding: 0.8rem 0.25rem;
+}
+
+.detail .detail-cast-info h3 {
+    margin: 0 0 0.35rem;
+
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    color: var(--text);
+    overflow-wrap: break-word;
+}
+
+.detail .detail-cast-info p {
+    margin: 0;
+
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    line-height: 1.4;
+
+    color: var(--text-secondary);
+    overflow-wrap: break-word;
+}
+
+/* Hover effect */
+
+.detail a.detail-cast-link:hover .detail-cast-photo {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(146, 43, 238, 0.25);
+}
+
+.detail a.detail-cast-link:hover h3 {
+    color: var(--pink);
+}
+
+/* Keyboard accessibility */
+
+.detail a.detail-cast-link:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+
+    .detail .detail-cast-card {
+        flex-basis: 110px;
+    }
+
+    .detail .detail-cast-list {
+        gap: 0.8rem;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .detail .detail-cast-photo {
+        transition: none;
+    }
+
+    .detail a.detail-cast-link:hover .detail-cast-photo {
+        transform: none;
+    }
+}
+
+
+/* ==============================
+   CAST CAROUSEL ARROWS
+============================== */
+
+@supports selector(::scroll-button(left)) {
+
+    .detail .detail-cast-list {
+        scrollbar-width: none;
+    }
+
+    .detail .detail-cast-list::scroll-button(left),
+    .detail .detail-cast-list::scroll-button(right) {
+        width: 42px;
+        height: 42px;
+
+        position: relative;
+        left: 50%;
+
+        margin-top: 0.5rem;
+
+        border: none;
+        border-radius: 50%;
+
+        background: var(--gradient);
+        color: #ffffff;
+
+        font-size: 1.6rem;
+        font-weight: 700;
+
+        box-shadow: 0 4px 15px rgba(146, 43, 238, 0.35);
+        cursor: pointer;
+
+        transition: opacity 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .detail .detail-cast-list::scroll-button(left) {
+        content: "‹" / "Previous actors";
+        margin-left: -48px;
+        margin-right: 6px;
+    }
+
+    .detail .detail-cast-list::scroll-button(right) {
+        content: "›" / "Next actors";
+        margin-left: 6px;
+    }
+
+    .detail .detail-cast-list::scroll-button(left):hover,
+    .detail .detail-cast-list::scroll-button(right):hover {
+        transform: scale(1.08);
+    }
+
+    .detail .detail-cast-list::scroll-button(left):disabled,
+    .detail .detail-cast-list::scroll-button(right):disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+}
+
+/* ==============================
+   MOVIE DETAILS — BACK BUTTON
+============================== */
+
+.detail .detail-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--line);
+    border-radius: 25px;
+
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.detail .detail-back-button:hover {
+    background: var(--purple);
+    color: white;
+}
+
+.detail .detail-back-button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   MOVIE DETAILS — SIMILAR MOVIES
+============================== */
+
+.detail .detail-similar {
+    margin: 2rem 0;
+}
+
+.detail .detail-similar>h2 {
+    margin-bottom: 1.2rem;
+}
+
+/* Horizontal movie list */
+
+.detail .detail-similar-list {
+    display: flex;
+    gap: 1.2rem;
+
+    margin: 0;
+    padding: 0.5rem 0.25rem 1rem;
+
+    list-style: none;
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+
+    position: relative;
+}
+
+/* Individual movie card */
+
+.detail .detail-similar-card {
+    flex: 0 0 165px;
+    min-width: 0;
+
+    scroll-snap-align: start;
+    text-align: center;
+}
+
+.detail .detail-similar-link {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 12px;
+}
+
+/* Movie posters */
+
+.detail .detail-similar-poster,
+.detail .detail-similar-placeholder {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+    border-radius: 12px;
+
+    background: var(--surface);
+
+    transition: transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.detail .detail-similar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Movie information */
+
+.detail .detail-similar-info {
+    padding: 0.8rem 0.25rem;
+}
+
+.detail .detail-similar-info h3 {
+    margin: 0 0 0.4rem;
+
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    color: var(--text);
+    overflow-wrap: break-word;
+}
+
+.detail .detail-similar-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+
+    margin: 0;
+
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.detail .detail-similar-rating {
+    color: #ffc94d;
+    font-weight: 600;
+}
+
+/* Hover and keyboard accessibility */
+
+.detail .detail-similar-link:hover .detail-similar-poster {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(146, 43, 238, 0.25);
+}
+
+.detail .detail-similar-link:hover h3 {
+    color: var(--pink);
+}
+
+.detail .detail-similar-link:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   SIMILAR MOVIES — CAROUSEL ARROWS
+============================== */
+
+@supports selector(::scroll-button(left)) {
+
+    .detail .detail-similar-list {
+        scrollbar-width: none;
+    }
+
+    .detail .detail-similar-list::scroll-button(left),
+    .detail .detail-similar-list::scroll-button(right) {
+        width: 42px;
+        height: 42px;
+
+        position: relative;
+        left: 50%;
+
+        margin-top: 0.5rem;
+
+        border: none;
+        border-radius: 50%;
+
+        background: var(--gradient);
+        color: #ffffff;
+
+        font-size: 1.6rem;
+        font-weight: 700;
+
+        box-shadow: 0 4px 15px rgba(146, 43, 238, 0.35);
+        cursor: pointer;
+
+        transition: opacity 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .detail .detail-similar-list::scroll-button(left) {
+        content: "‹" / "Previous movies";
+        margin-left: -48px;
+        margin-right: 6px;
+    }
+
+    .detail .detail-similar-list::scroll-button(right) {
+        content: "›" / "Next movies";
+        margin-left: 6px;
+    }
+
+    .detail .detail-similar-list::scroll-button(left):hover,
+    .detail .detail-similar-list::scroll-button(right):hover {
+        transform: scale(1.08);
+    }
+
+    .detail .detail-similar-list::scroll-button(left):disabled,
+    .detail .detail-similar-list::scroll-button(right):disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+
+    .detail .detail-similar-card {
+        flex-basis: 130px;
+    }
+
+    .detail .detail-similar-list {
+        gap: 0.8rem;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .detail .detail-similar-list {
+        scroll-behavior: auto;
+    }
+
+    .detail .detail-similar-poster {
+        transition: none;
+    }
+
+    .detail .detail-similar-link:hover .detail-similar-poster {
+        transform: none;
+    }
+}

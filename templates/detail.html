@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ item.title }}{% endblock %}
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='detail_cast.css') }}">
 <article class="detail">
 
     {# Large movie backdrop on the right (item.backdrop comes from api_client.get_item) #}
@@ -18,11 +19,13 @@
         </div>
 
         <div class="detail-info">
+            {% if not request.referrer or '/favorites' not in request.referrer %}
 
-            {% if request.args.get("from_random") == "1" %}
-            <a href="{{ url_for('discovery.pick_movie') }}" class="back-pick-button">← Back</a>
+            <button type="button" class="detail-back-button" onclick="window.history.back()">
+                <span aria-hidden="true">←</span> Back
+            </button>
+
             {% endif %}
-
             <h1>{{ item.title }}</h1>
 
             {% if item.vote_average or item.release_date or item.runtime or item.certification %}
@@ -289,28 +292,62 @@
             {% endif %}
         </section>
 
-        <h2>Cast</h2>
+        <section class="detail-cast" aria-labelledby="cast-heading">
 
-        {% if item.cast %}
-        <ul class="cast-list">
-            {% for actor in item.cast %}
-            <li>
-                {% if actor.id is defined and actor.id is integer and actor.id > 0 %}
-                <a href="{{ url_for('actor.person_profile', person_id=actor.id) }}" class="person-link">
-                    {{ actor.name }}
-                </a>
-                {% else %}
-                {{ actor.name }}
-                {% endif %}
+            <h2 id="cast-heading">Cast</h2>
 
-                as {{ actor.character }}
-            </li>
-            {% endfor %}
-        </ul>
-        {% else %}
-        <p>No cast information available.</p>
-        {% endif %}
+            {% if item.cast %}
 
+            <ul class="detail-cast-list">
+
+                {% for actor in item.cast %}
+
+                <li class="detail-cast-card">
+
+                    {% if actor.id is defined and actor.id is integer and actor.id > 0 %}
+                    <a href="{{ url_for('actor.person_profile', person_id=actor.id) }}" class="detail-cast-link">
+                        {% else %}
+                        <div class="detail-cast-link">
+                            {% endif %}
+
+                            {% if actor.profile_path %}
+                            <img class="detail-cast-photo" src="https://image.tmdb.org/t/p/w185{{ actor.profile_path }}"
+                                alt="{{ actor.name }}" loading="lazy">
+                            {% else %}
+                            <div class="detail-cast-placeholder">
+                                No photo
+                            </div>
+                            {% endif %}
+
+                            <div class="detail-cast-info">
+
+                                <h3>{{ actor.name }}</h3>
+
+                                {% if actor.character %}
+                                <p>{{ actor.character }}</p>
+                                {% endif %}
+
+                            </div>
+
+                            {% if actor.id is defined and actor.id is integer and actor.id > 0 %}
+                    </a>
+                    {% else %}
+                    </div>
+                    {% endif %}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>No cast information available.</p>
+
+            {% endif %}
+
+        </section>
         <h2>Trailers</h2>
         {% if item.trailers %}
         <ul>
@@ -326,32 +363,65 @@
         <p>No trailers available.</p>
         {% endif %}
 
-        <h2>Similar Movies</h2>
-        {% if item.similar %}
-        <div class="similar-movies">
-            {% for movie in item.similar %}
-            <div class="movie-card">
-                <a href="{{ url_for('item', item_id=movie.id) }}">
-                    {% if movie.image %}
-                    <img src="{{ movie.image }}" alt="{{ movie.title }} poster">
-                    {% else %}
-                    <p>No poster available.</p>
-                    {% endif %}
+        <section class="detail-similar" aria-labelledby="similar-heading">
 
-                    <h3>{{ movie.title }}</h3>
-                </a>
+            <h2 id="similar-heading">Similar Movies</h2>
 
-                {% if movie.vote_average is not none %}
-                <p>Rating: {{ movie.vote_average | round(1) }}/10</p>
-                {% else %}
-                <p>No rating available.</p>
-                {% endif %}
-            </div>
-            {% endfor %}
-        </div>
-        {% else %}
-        <p>No similar movies available.</p>
-        {% endif %}
+            {% if item.similar %}
+
+            <ul class="detail-similar-list">
+
+                {% for movie in item.similar %}
+
+                <li class="detail-similar-card">
+
+                    <a href="{{ url_for('item', item_id=movie.id) }}" class="detail-similar-link">
+
+                        {% if movie.image %}
+                        <img class="detail-similar-poster" src="{{ movie.image }}" alt="{{ movie.title }} poster"
+                            loading="lazy">
+                        {% else %}
+                        <div class="detail-similar-placeholder">
+                            No poster available.
+                        </div>
+                        {% endif %}
+
+                        <div class="detail-similar-info">
+
+                            <h3>{{ movie.title }}</h3>
+
+                            <p class="detail-similar-meta">
+
+                                {% if movie.release_date %}
+                                <span>{{ movie.release_date[:4] }}</span>
+                                {% endif %}
+
+                                {% if movie.vote_average is not none and movie.vote_average > 0 %}
+                                <span class="detail-similar-rating">
+                                    ★ {{ movie.vote_average | round(1) }}
+                                </span>
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>No similar movies available.</p>
+
+            {% endif %}
+
+        </section>
+
 
     </section>
 
