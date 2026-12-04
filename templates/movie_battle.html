@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Movie Battle - MatchIt{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='movie_battle.css') }}">
+
+<section class="battle-page">
+
+    <!-- Page introduction -->
+    <div class="battle-intro">
+        <h1>Movie Battle</h1>
+        <p>Two movies. One choice. Find your ultimate movie match!</p>
+    </div>
+
+    <!-- Error message -->
+    {% if battle_error %}
+        <div class="battle-error" role="alert">
+            <p>Unable to load the movies. Please try again.</p>
+        </div>
+    {% endif %}
+
+
+    <!-- START BATTLE -->
+    {% if not battle or battle_error %}
+
+        <section class="battle-start">
+
+            <div class="battle-icon" aria-hidden="true">⚔️</div>
+
+            <h2>Ready to Battle?</h2>
+
+            <p>Compare randomly selected movies and choose your favorite
+                in each round until one winner remains.</p>
+
+            <form method="POST" action="{{ url_for('battle.start_battle') }}">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ session.get('battle_csrf_token', '') }}">
+
+                <button type="submit" class="battle-start-btn">
+                    Start Battle
+                </button>
+
+            </form>
+
+            <div class="battle-perks">
+                <span>Random movie selection</span>
+                <span>One choice per round</span>
+                <span>One ultimate winner</span>
+            </div>
+
+        </section>
+
+
+    <!-- FINAL WINNER -->
+    {% elif battle.completed and winner %}
+
+        <section class="battle-winner">
+
+            <div class="winner-icon" aria-hidden="true">🏆</div>
+
+            <h2>We Have a Winner!</h2>
+
+            <p>Your ultimate movie match is...</p>
+
+            <article class="winner-card">
+
+                {% if winner.image %}
+                    <img src="{{ winner.image }}"
+                         alt="{{ winner.title }} poster"
+                         class="battle-poster">
+                {% else %}
+                    <div class="battle-no-poster">
+                        No poster available
+                    </div>
+                {% endif %}
+
+                <div class="battle-movie-info">
+
+                    <h3>{{ winner.title }}</h3>
+
+                    <div class="battle-movie-meta">
+
+                        {% if winner.release_date %}
+                            <span>{{ winner.release_date[:4] }}</span>
+                        {% endif %}
+
+                        {% if winner.vote_average is not none %}
+                            <span class="battle-rating">
+                                ★ {{ "%.1f"|format(winner.vote_average) }}/10
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('item', item_id=winner.id) }}"
+                   class="battle-details-btn">
+                    View Movie Details
+                </a>
+
+            </article>
+
+            <form method="POST" action="{{ url_for('battle.start_battle') }}">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ session.get('battle_csrf_token', '') }}">
+
+                <button type="submit" class="battle-restart-btn">
+                    Play Again
+                </button>
+
+            </form>
+
+        </section>
+
+
+    <!-- ACTIVE MOVIE BATTLE -->
+    {% elif not battle.completed and movie1 and movie2 %}
+
+        {% set total_rounds = battle.movie_ids|length - 1 %}
+        {% set current_round = battle.next_index %}
+        {% set progress = ((current_round - 1) / total_rounds * 100)|round|int %}
+
+        <section class="battle-active">
+
+            <!-- Battle progress -->
+            <div class="battle-progress">
+
+                <div class="battle-progress-heading">
+
+                    <h2>Round {{ current_round }} of {{ total_rounds }}</h2>
+
+                    <span>{{ progress }}% completed</span>
+
+                </div>
+
+                <progress class="battle-progress-bar"
+                          value="{{ current_round - 1 }}"
+                          max="{{ total_rounds }}"
+                          aria-label="Movie Battle progress">
+                    {{ progress }}%
+                </progress>
+
+            </div>
+
+            <p class="battle-instruction">
+                Which movie would you rather watch?
+            </p>
+
+
+            <!-- Movie comparison -->
+            <div class="battle-comparison">
+
+                {% for movie in [movie1, movie2] %}
+
+                    <article class="battle-movie-card">
+
+                        <a href="{{ url_for('item', item_id=movie.id) }}"
+                           class="battle-poster-link">
+
+                            {% if movie.image %}
+                                <img src="{{ movie.image }}"
+                                     alt="{{ movie.title }} poster"
+                                     class="battle-poster">
+                            {% else %}
+                                <div class="battle-no-poster">
+                                    No poster available
+                                </div>
+                            {% endif %}
+
+                        </a>
+
+                        <div class="battle-movie-info">
+
+                            <h3>{{ movie.title }}</h3>
+
+                            <div class="battle-movie-meta">
+
+                                {% if movie.release_date %}
+                                    <span class="battle-year">
+                                        {{ movie.release_date[:4] }}
+                                    </span>
+                                {% endif %}
+
+                                {% if movie.vote_average is not none %}
+                                    <span class="battle-rating">
+                                        ★ {{ "%.1f"|format(movie.vote_average) }}/10
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <!-- Select movie -->
+                        <form method="POST" action="{{ url_for('battle.select_battle_movie') }}">
+
+                            <input type="hidden" name="csrf_token"
+                                   value="{{ session.get('battle_csrf_token', '') }}">
+
+                            <input type="hidden" name="battle_id"
+                                   value="{{ battle.battle_id }}">
+
+                            <input type="hidden" name="round"
+                                   value="{{ current_round }}">
+
+                            <input type="hidden" name="movie_id"
+                                   value="{{ movie.id }}">
+
+                            <button type="submit"
+                                    class="battle-select-btn"
+                                    aria-label="Choose This Movie: {{ movie.title }}">
+                                Choose This Movie
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                    {% if not loop.last %}
+                        <div class="battle-versus" aria-label="Versus">
+                            VS
+                        </div>
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Restart battle -->
+            <div class="battle-actions">
+
+                <form method="POST" action="{{ url_for('battle.start_battle') }}">
+
+                    <input type="hidden" name="csrf_token"
+                           value="{{ session.get('battle_csrf_token', '') }}">
+
+                    <button type="submit" class="battle-restart-btn">
+                        Restart Battle
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+    <!-- Unexpected or missing battle information -->
+    {% else %}
+
+        <section class="battle-start">
+
+            <p class="battle-error" role="alert">
+                Battle information is unavailable. Please start a new battle.
+            </p>
+
+            <form method="POST" action="{{ url_for('battle.start_battle') }}">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ session.get('battle_csrf_token', '') }}">
+
+                <button type="submit" class="battle-start-btn">
+                    Start New Battle
+                </button>
+            </form>
+        </section>
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -294,3 +294,12 @@
     padding: 6px 10px;
     font-size: 0.75rem;
 }
+/* MOVIE BATTLE CARD */
+
+.pick-page .movie-battle-section {
+    margin-top: 24px;
+}
+
+.movie-battle-section .feature-icon-badge {
+    font-size: 2rem;
+}

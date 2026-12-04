@@ -29,7 +29,35 @@
             <span>Instant surprise</span>
             <span>Explore movie details</span>
         </div>
+        </section>
+
+    <!-- MOVIE BATTLE -->
+    <section class="random-section movie-battle-section"
+             aria-labelledby="battle-title">
+
+        <div class="feature-icon-badge" aria-hidden="true">
+            ⚔️
+        </div>
+
+        <h2 id="battle-title">Movie Battle</h2>
+
+        <p>Compare movies, choose your favorites and find
+            your ultimate movie match!</p>
+
+        <form action="{{ url_for('battle.movie_battle') }}" method="get">
+            <button type="submit" class="random-button">
+                Start Movie Battle
+            </button>
+        </form>
+
+        <div class="random-perks">
+            <span>Random movies</span>
+            <span>Head-to-head comparisons</span>
+            <span>One ultimate winner</span>
+        </div>
+
     </section>
+
 </section>
 
 {% endblock %}
