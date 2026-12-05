@@ -1,4 +1,3 @@
-
 /* =========================================
    MATCHIT - LIQUID GLASS MOVIE WHEEL
 ========================================= */
@@ -49,7 +48,7 @@
     filter: drop-shadow(0 5px 20px rgba(66, 217, 255, 0.13));
 }
 
-.wheel-page > p {
+.wheel-page>p {
     text-align: center;
     color: var(--mw-muted);
     font-size: 1.02rem;
@@ -74,11 +73,9 @@
     position: relative;
     box-sizing: border-box;
 
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.085),
-        rgba(255, 255, 255, 0.025)
-    );
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.085),
+            rgba(255, 255, 255, 0.025));
 
     border: 1px solid var(--mw-border);
     border-radius: 25px;
@@ -106,12 +103,10 @@
     left: 10%;
     width: 80%;
     height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.45),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.45),
+            transparent);
     pointer-events: none;
 }
 
@@ -172,7 +167,7 @@
     display: none;
 }
 
-.wheel-search > form button,
+.wheel-search>form button,
 .search-result button {
     padding: 13px 23px;
     border-radius: 12px;
@@ -246,6 +241,81 @@
     font-size: 0.78rem;
 }
 
+/* "✓ On wheel": disabled, but clearly a success state, not greyed out */
+.search-result button.is-on-wheel:disabled {
+    opacity: 1;
+    color: var(--mw-cyan);
+    background: rgba(66, 217, 255, 0.10);
+    border-color: rgba(66, 217, 255, 0.45);
+    box-shadow: none;
+    cursor: default;
+}
+
+/* After adding, the page returns to the card: keep it clear of the navbar */
+.search-result[id] {
+    scroll-margin-top: calc(var(--nav-offset) + 16px);
+}
+
+/* =========================================
+   6b. SHORTCUT TO THE WHEEL
+   Floating button shown while search results are on screen
+========================================= */
+
+.wheel-jump {
+    position: fixed;
+    right: 24px;
+    bottom: calc(var(--footer-offset) + 12px);
+    z-index: 40;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(115deg, var(--mw-blue), var(--mw-purple));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 750;
+    text-decoration: none;
+
+    transition: transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+}
+
+.wheel-jump svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wheel-jump:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.13);
+}
+
+.wheel-jump:focus-visible {
+    outline: 3px solid var(--mw-cyan);
+    outline-offset: 3px;
+}
+
+/* Hidden by movie_wheel.js once the wheel itself is on screen */
+.wheel-jump.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+}
+
+/* Smooth jump to the wheel (turned off for reduced motion below) */
+html:has(.wheel-page) {
+    scroll-behavior: smooth;
+}
+
 /* =========================================
    7. MAIN WHEEL LAYOUT
 ========================================= */
@@ -255,6 +325,9 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px;
     align-items: stretch;
+
+    /* The "Your wheel" shortcut scrolls here: keep it clear of the navbar */
+    scroll-margin-top: calc(var(--nav-offset) + 16px);
 }
 
 /* Three equal columns when winner appears */
@@ -279,7 +352,7 @@
     padding: 28px;
 }
 
-.movie-list > p {
+.movie-list>p {
     color: var(--mw-muted);
     text-align: center;
     line-height: 1.7;
@@ -293,11 +366,11 @@
    8. SELECTED MOVIE ITEMS
 ========================================= */
 
-.movie-list > form {
+.movie-list>form {
     margin-bottom: 18px;
 }
 
-.movie-list > form button {
+.movie-list>form button {
     padding: 10px 16px;
     border-radius: 10px;
     color: #ff9eaa;
@@ -323,7 +396,7 @@
     border-color: rgba(66, 217, 255, 0.25);
 }
 
-.movie-item > span:first-child {
+.movie-item>span:first-child {
     width: 28px;
     height: 28px;
     flex-shrink: 0;
@@ -337,7 +410,7 @@
     background: linear-gradient(135deg, var(--mw-blue), var(--mw-purple));
 }
 
-.movie-item > span:nth-child(2) {
+.movie-item>span:nth-child(2) {
     flex: 1;
     min-width: 0;
     color: #ffffff;
@@ -374,16 +447,12 @@
     overflow: hidden;
 
     background:
-        radial-gradient(
-            circle at 50% 48%,
+        radial-gradient(circle at 50% 48%,
             rgba(46, 116, 181, 0.17),
-            transparent 65%
-        ),
-        linear-gradient(
-            145deg,
+            transparent 65%),
+        linear-gradient(145deg,
             rgba(255, 255, 255, 0.075),
-            rgba(255, 255, 255, 0.025)
-        );
+            rgba(255, 255, 255, 0.025));
 }
 
 /* =========================================
@@ -436,8 +505,8 @@
 
 .wheel span {
     position: absolute;
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -445,6 +514,7 @@
     font-family: "Montserrat", sans-serif;
     font-size: 27px;
     font-weight: 900;
+    text-align: center;
     background: rgba(255, 255, 255, 0.18);
     border: 1.5px solid rgba(255, 255, 255, 0.45);
     border-radius: 50%;
@@ -454,6 +524,7 @@
     z-index: 2;
     pointer-events: none;
     box-sizing: border-box;
+    transform: translate(-50%, -50%);
     transition: left 1s ease, top 1s ease;
 }
 
@@ -489,9 +560,7 @@
     height: 70px;
     border-radius: 50%;
     background:
-        var(--mw-navy)
-        url("/static/images/MatchIt-Cinema-Emblem.png")
-        center / 90% no-repeat;
+        var(--mw-navy) url("/static/images/MatchIt-Cinema-Emblem.png") center / 90% no-repeat;
     border: 4px solid rgba(255, 255, 255, 0.95);
     box-shadow:
         0 5px 20px rgba(0, 0, 0, 0.35),
@@ -527,6 +596,8 @@
         0 8px 25px rgba(89, 60, 145, 0.25);
 }
 
+/* The ID rules above set display: block, which would override the hidden attribute */
+#spin-button[hidden],
 #spin-again-button[hidden] {
     display: none;
 }
@@ -548,11 +619,9 @@
     overflow: hidden;
 
     background:
-        radial-gradient(
-            circle at top,
+        radial-gradient(circle at top,
             rgba(46, 116, 181, 0.16),
-            transparent 65%
-        ),
+            transparent 65%),
         rgba(255, 255, 255, 0.045);
 
     animation: winnerReveal 0.65s ease both;
@@ -685,6 +754,7 @@
 ========================================= */
 
 @media (max-width: 1100px) {
+
     .wheel-layout,
     .wheel-layout:has(.wheel-result:not([hidden])) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -707,6 +777,7 @@
 }
 
 @media (max-width: 850px) {
+
     .wheel-layout,
     .wheel-layout:has(.wheel-result:not([hidden])) {
         grid-template-columns: minmax(0, 1fr);
@@ -732,6 +803,14 @@
     }
 }
 
+/* Phones and tablets: the footer is no longer fixed */
+@media (max-width: 768px) {
+    .wheel-jump {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
 /* =========================================
    22. SMALL PHONES
 ========================================= */
@@ -753,7 +832,7 @@
         flex-direction: column;
     }
 
-    .wheel-search > form button {
+    .wheel-search>form button {
         width: 100%;
     }
 
@@ -787,6 +866,15 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+    html:has(.wheel-page) {
+        scroll-behavior: auto;
+    }
+
+    .wheel-jump {
+        transition: none;
+    }
+
     .wheel,
     .wheel-page button,
     .movie-item,
@@ -797,21 +885,4 @@
     .wheel-result {
         animation: none;
     }
-}
-
-#movie-wheel span {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-
-    transform: translate(-50%, -50%);
-    transition: left 1s ease, top 1s ease;
-
-    text-align: center;
-    box-sizing: border-box;
 }

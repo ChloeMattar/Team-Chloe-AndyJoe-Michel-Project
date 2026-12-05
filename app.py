@@ -633,6 +633,10 @@ def generate_genre_marathon():
     flash("Marathon generated successfully.")
 
     return redirect(url_for("marathon_details", marathon_id=marathon.marathon_id))
+@app.errorhandler(404)
+def page_not_found(error):
+    """Show the MatchIt 404 page, still with the 404 status code."""
+    return render_template("404.html"), 404
     
 if __name__ == "__main__":
     app.run(debug=True)

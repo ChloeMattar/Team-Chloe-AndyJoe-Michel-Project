@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block title %}MatchIt - Find Your Next Movie Match{% endblock %}
 {% block content %}
 <section class="home-hero">
   <div class="home-hero-content">
@@ -8,6 +9,15 @@
       Discover new favorites, get personalized movie recommendations
       and create your own movie marathons.
     </p>
+    {# Main actions for a first-time visitor #}
+    <div class="home-hero-actions">
+      <a href="{{ url_for('discovery.recommendations_page') }}" class="btn home-hero-primary">
+        Get recommendations
+      </a>
+      <a href="{{ url_for('discovery.pick_movie') }}" class="btn home-hero-secondary">
+        Pick for me
+      </a>
+    </div>
   </div>
 </section>
 

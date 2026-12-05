@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Search Results - MatchIt{% endblock %}
+{# The tab title reuses the page heading below, so they always match #}
+{% block title %}{{ self.page_heading() | trim }} - MatchIt{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='discovery.css') }}">
@@ -20,27 +21,20 @@
     </a>
     {% endif %}
 
-    {% if search_type == "actor" %}
-    <h1>Movies Featuring {{ query }}</h1>
-    {% elif search_type == "director" %}
-    <h1>Movies Directed by {{ query }}</h1>
-    {% elif search_type == "recommendations" %}
-    <h1>Recommended Movies</h1>
-    {% elif search_type == "multiple_recommendations" %}
-    <h1>Your Combined Movie Recommendations</h1>
-    {% elif search_type == "advanced" %}
-    <h1>Advanced Filter Results</h1>
-    {% elif search_type == "favorites_recommendations" %}
-    <h1>Your Favorite Recommendations</h1>
-    {% elif search_type == "group_recommendations" %}
-    <h1>Your Group Recommendations</h1>
-    {% elif genre_name is defined %}
-    <h1>{{ genre_name }} Movies</h1>
-    {% elif mood is defined %}
-    <h1>{{ mood | replace('_', '-') | title }} Movies</h1>
-    {% else %}
-    <h1>Search Results</h1>
-    {% endif %}
+    {# Page heading, also used for the browser tab title (see block title above) #}
+    <h1>{% block page_heading %}
+        {% if search_type == "actor" %}Movies Featuring {{ query }}
+        {% elif search_type == "director" %}Movies Directed by {{ query }}
+        {% elif search_type == "recommendations" %}Recommended Movies
+        {% elif search_type == "multiple_recommendations" %}Your Combined Movie Recommendations
+        {% elif search_type == "advanced" %}Advanced Filter Results
+        {% elif search_type == "favorites_recommendations" %}Your Favorite Recommendations
+        {% elif search_type == "group_recommendations" %}Your Group Recommendations
+        {% elif genre_name is defined %}{{ genre_name }} Movies
+        {% elif mood is defined %}{{ mood | replace('_', '-') | title }} Movies
+        {% else %}Search Results
+        {% endif %}
+        {% endblock %}</h1>
 
     {# Display API error messages #}
     {% if error %}
@@ -51,7 +45,8 @@
     {% if movies %}
     <div class="cards">
         {% for movie in movies %}
-        <article class="card">
+        {% set card_id = "result-" ~ movie.id %}
+        <article class="card" id="{{ card_id }}">
             <a href="{{ url_for('item', item_id=movie.id) }}">
 
                 {% if movie.image %}
@@ -92,6 +87,11 @@
                 </div>
 
             </a>
+            {# Hearts only on pages that can be reloaded (GET). The combined and group
+            results come from a form, so reloading them after a click would lose them. #}
+            {% if request.method == "GET" %}
+            {% include "_favorite_heart.html" %}
+            {% endif %}
         </article>
         {% endfor %}
     </div>
@@ -109,7 +109,8 @@
         {% if page > 1 %}
 
         {% if search_type == "advanced" %}
-        <a href="{{ url_for('discovery.discover_advanced',year=year, min_rating=min_rating, language=language, genre_id=genre_id,keyword=keyword, provider_id=provider_id, certification=certification, page=page-1)}}">
+        <a
+            href="{{ url_for('discovery.discover_advanced',year=year, min_rating=min_rating, language=language, genre_id=genre_id,keyword=keyword, provider_id=provider_id, certification=certification, page=page-1)}}">
             Previous
         </a>
 
@@ -140,7 +141,8 @@
 
         {# Next page navigation if more pages are available #}
         {% if total_pages is defined and total_pages is not none and page < total_pages %} {% if search_type=="advanced"
-            %} <a href="{{ url_for('discovery.discover_advanced',year=year, min_rating=min_rating, language=language, genre_id=genre_id,keyword=keyword, provider_id=provider_id, certification=certification, page=page+1)}}">
+            %} <a
+            href="{{ url_for('discovery.discover_advanced',year=year, min_rating=min_rating, language=language, genre_id=genre_id,keyword=keyword, provider_id=provider_id, certification=certification, page=page+1)}}">
             Next
             </a>
 

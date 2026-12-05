@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ item.title }}{% endblock %}
+{% block title %}{{ item.title }} - MatchIt{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='detail_cast.css') }}">
 <article class="detail">
@@ -21,7 +21,6 @@
         <div class="detail-info">
             <h1>{{ item.title }}</h1>
 
-            {% if item.vote_average or item.release_date or item.runtime or item.certification %}
             <p class="detail-meta">
                 {% if item.vote_average %}
                 <span>⭐ {{ item.vote_average | round(1) }}/10</span>
@@ -34,15 +33,19 @@
                     item.runtime % 60 }}m{% endif %}</span>
                 {% endif %}
 
+                {# Age rating for Lebanon; say so clearly when TMDb has none #}
                 {% if item.certification %}
                 <span class="detail-certification" title="Age certification in Lebanon">
                     Age: {{ item.certification }}
                 </span>
+                {% else %}
+                <span class="detail-certification is-unrated"
+                    title="TMDb has no age certification for this movie in Lebanon">
+                    Not rated in Lebanon
+                </span>
                 {% endif %}
 
             </p>
-            {% endif %}
-
             {% if item.genres %}
             <div class="genre-badges">
                 {% for genre in item.genres %}
@@ -75,6 +78,16 @@
                 {{ item.directors | join(", ") }}
                 {% endif %}
 
+            </p>
+            {% endif %}
+            {# Production companies: first four, then "and N more" #}
+            {% if item.production_companies %}
+            <p class="detail-directors detail-companies">
+                <strong>Produced by:</strong>
+                {{ item.production_companies[:4] | join(", ") }}
+                {%- if item.production_companies | length > 4 %}
+                and {{ item.production_companies | length - 4 }} more
+                {%- endif %}
             </p>
             {% endif %}
 
@@ -341,21 +354,49 @@
             {% endif %}
 
         </section>
-        <h2>Trailers</h2>
-        {% if item.trailers %}
-        <ul>
-            {% for trailer in item.trailers %}
-            <li>
-                <a href="https://www.youtube.com/watch?v={{ trailer.key }}" target="_blank" rel="noopener noreferrer">
-                    {{ trailer.name }}
-                </a>
-            </li>
-            {% endfor %}
-        </ul>
-        {% else %}
-        <p>No trailers available.</p>
-        {% endif %}
+        <section class="detail-trailers" aria-labelledby="trailers-heading">
 
+            <h2 id="trailers-heading">Trailers</h2>
+
+            {% if item.trailers %}
+
+            {% set trailers = item.trailers[:6] %}
+            {% set main_trailer = trailers[0] %}
+
+            {# Official YouTube embedded player (privacy-enhanced mode), loaded only when scrolled to #}
+            <div class="trailer-player">
+                <iframe id="trailer-frame" src="https://www.youtube-nocookie.com/embed/{{ main_trailer.key }}"
+                    title="{{ main_trailer.name }} (YouTube video player)" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            {# Other trailers: switch the player (detail_trailers.js), or open YouTube without JavaScript #}
+            {% if trailers | length > 1 %}
+            <ul class="trailer-list" aria-label="Choose a trailer">
+                {% for trailer in trailers %}
+                <li>
+                    <a class="trailer-option{% if loop.first %} is-active{% endif %}"
+                        href="https://www.youtube.com/watch?v={{ trailer.key }}" target="_blank"
+                        rel="noopener noreferrer" data-trailer-key="{{ trailer.key }}"
+                        data-trailer-title="{{ trailer.name }}" {% if loop.first %}aria-current="true" {% endif %}>
+                        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                        <span>{{ trailer.name }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% else %}
+
+            <p class="trailer-empty">No trailers available.</p>
+
+            {% endif %}
+
+        </section>
         <section class="detail-similar" aria-labelledby="similar-heading">
 
             <h2 id="similar-heading">Similar Movies</h2>
@@ -419,4 +460,5 @@
     </section>
 
 </article>
+<script src="{{ url_for('static', filename='detail_trailers.js') }}" defer></script>
 {% endblock %}

@@ -21,6 +21,50 @@
     box-shadow: var(--shadow);
 }
 
+/* Active and Completed groups */
+
+.marathon-group {
+    margin-top: 2.5rem;
+}
+
+.marathon-group>h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+}
+
+/* Number of marathons in the group */
+.marathon-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.9rem;
+    height: 1.9rem;
+    padding: 0 0.55rem;
+
+    background: var(--surface-hover);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    /* plain text colour, not the gradient used by some headings */
+    -webkit-text-fill-color: var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.marathon-group-empty {
+    margin: 0;
+    padding: 1.2rem 1.4rem;
+
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+
+    color: var(--text-secondary);
+}
+
 
 /* ==============================
    2. MARATHON HEADER
@@ -399,5 +443,3 @@ button[type="submit"].marathon-delete:hover {
         gap: 1rem;
     }
 }
-
-

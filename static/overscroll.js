@@ -11,7 +11,9 @@ if (page) {
     let holdTimer = null;
 
     function render() {
-        page.style.transform = `translate3d(0, ${offset}px, 0)`;
+        // Remove the transform completely at rest: any transform on .container
+        // (even translate3d(0, 0px, 0)) stops position: fixed working inside it
+        page.style.transform = offset === 0 ? "" : `translate3d(0, ${offset}px, 0)`;
     }
 
     function release() {

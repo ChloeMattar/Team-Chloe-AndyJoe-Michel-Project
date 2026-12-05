@@ -9,21 +9,36 @@
 </head>
 
 <body>
-
+  {# Page loading indicator, shown by page_loading.js when the next page is slow #}
+  <div class="page-loading" id="page-loading" hidden>
+    <div class="page-loading-bar"></div>
+    <p class="page-loading-label" role="status" aria-live="polite"></p>
+  </div>
+  {# Which navbar section the current page belongs to (used by both menus) #}
+  {% set path = request.path %}
+  {% if path == "/" %}
+  {% set nav_section = "home" %}
+  {% elif path.startswith("/discover") %}
+  {% set nav_section = "discover" %}
+  {% elif path.startswith("/recommendations") %}
+  {% set nav_section = "recommendations" %}
+  {% elif path.startswith("/pick-movie") or path.startswith("/movie-battle")
+  or path.startswith("/movie-wheel") or path == "/random"
+  or request.args.get("from_random") == "1" %}
+  {% set nav_section = "pick" %}
+  {% else %}
+  {% set nav_section = "" %}
+  {% endif %}
   <header class="nav">
     <a class="brand1" href="{{ url_for('home') }}"><img
         src="{{ url_for('static', filename='images/MatchIt-Cinema-Emblem.png') }}" alt="MatchIt" width="100"></a>
 
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="{{ url_for('home') }}" {% if request.path=="/" %} class="active" {% endif %}>Home</a>
-      <a href="{{ url_for('discovery.discover_page')}}" {% if request.path.startswith("/discover") %} class="active" {%
-        endif %}>Discover</a>
-      <a href="{{ url_for('discovery.recommendations_page') }}" {% if request.path=="/recommendations" %} class="active"
-        {% endif %}>Recommendations</a>
-      <a href="{{ url_for('discovery.pick_movie') }}" {% if request.path=="/pick-movie" or
-        request.args.get("from_random")=="1" %} class="active" {% endif %}>Pick for Me</a>
+           <a href="{{ url_for('home') }}" {% if nav_section == "home" %}class="active" aria-current="page"{% endif %}>Home</a>
+      <a href="{{ url_for('discovery.discover_page') }}" {% if nav_section == "discover" %}class="active" aria-current="page"{% endif %}>Discover</a>
+      <a href="{{ url_for('discovery.recommendations_page') }}" {% if nav_section == "recommendations" %}class="active" aria-current="page"{% endif %}>Recommendations</a>
+      <a href="{{ url_for('discovery.pick_movie') }}" {% if nav_section == "pick" %}class="active" aria-current="page"{% endif %}>Pick for Me</a>
     </nav>
-
     <div class="nav-actions">
       <details class="nav-search" id="navbar-search">
         <summary class="nav-search-toggle" aria-label="Search" title="Search">
@@ -97,16 +112,10 @@
   </header>
 
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-    <a href="{{ url_for('home') }}" {% if request.path=="/" %} class="active" {% endif %}>Home</a>
-    <a href="{{ url_for('discovery.discover_page')}}" {% if request.path.startswith("/discover") %} class="active" {%
-      endif %}>Discover</a>
-    <a href="{{ url_for('discovery.recommendations_page') }}" {% if request.path=="/recommendations" %} class="active"
-      {% endif %}>Recommendations</a>
-    <a href="{{ url_for('discovery.pick_movie') }}" {% if request.path == "/pick-movie" or
-    request.path.startswith("/movie-battle") or
-    request.args.get("from_random") == "1" %}
-    
-    class="active" {% endif %}>Pick for Me</a>
+    <a href="{{ url_for('home') }}" {% if nav_section == "home" %}class="active" aria-current="page"{% endif %}>Home</a>
+    <a href="{{ url_for('discovery.discover_page') }}" {% if nav_section == "discover" %}class="active" aria-current="page"{% endif %}>Discover</a>
+    <a href="{{ url_for('discovery.recommendations_page') }}" {% if nav_section == "recommendations" %}class="active" aria-current="page"{% endif %}>Recommendations</a>
+    <a href="{{ url_for('discovery.pick_movie') }}" {% if nav_section == "pick" %}class="active" aria-current="page"{% endif %}>Pick for Me</a>
     <hr>
     {% if current_user %}
     <span class="account-username">{{ current_user.username }}</span>
@@ -134,7 +143,8 @@
     <p>&copy; 2026 MatchIt · GIN446 Web Programming · USEK</p>
 
     <section class="tmdb-credit" aria-label="TMDB attribution">
-      <a href="https://www.themoviedb.org/">
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"
+        aria-label="The Movie Database (opens in a new tab)">
         <img src="{{ url_for('static', filename='images/TMDB-Logo-Long.png') }}" alt="The Movie Database" width="100">
       </a>
 
@@ -144,6 +154,7 @@
 
   <script src="{{ url_for('static', filename='overscroll.js') }}" defer></script>
   <script src="{{ url_for('static', filename='nav-indicator.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='page_loading.js') }}" defer></script>
 </body>
 
 </html>

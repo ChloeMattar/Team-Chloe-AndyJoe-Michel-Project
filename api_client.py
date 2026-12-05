@@ -1,6 +1,8 @@
 import os
-import requests  # you'll use this for the real API calls
+import requests  
 from dotenv import load_dotenv 
+import copy
+import time
 load_dotenv() #loads variable of env into python environment
 TMDB_TOKEN = os.environ.get("TMDB_TOKEN") #Reads the environment variables, not directly .env
 BASE_URL = "https://api.themoviedb.org/3" 
@@ -13,8 +15,60 @@ HEADERS = {
     "accept": "application/json"
 }
 
+# ==============================
+# RESPONSE CACHE
+# Keeps successful TMDb answers in memory for a few minutes, so repeated
+# searches, genre pages and movie pages don't call the API again.
+# ==============================
+
+CACHE_SECONDS = 10 * 60      # how long an answer stays valid
+CACHE_MAX_ENTRIES = 500      # upper limit, so memory use stays small
+
+_cache = {}  # {(endpoint, params): (expires_at, data)}
+
+
+def _cache_key(endpoint, params):
+    """Build a dictionary key from the endpoint and its parameters."""
+    try:
+        return (endpoint, tuple(sorted((params or {}).items())))
+    except TypeError:
+        return None  # parameters that can't be used as a key: don't cache
+
+
+def _cache_get(key):
+    """Return a copy of a cached answer that hasn't expired, or None."""
+    if key is None or key not in _cache:
+        return None
+
+    expires_at, data = _cache[key]
+
+    if time.monotonic() > expires_at:
+        del _cache[key]
+        return None
+
+    # A copy, so code that changes the result can't change the cached answer
+    return copy.deepcopy(data)
+
+
+def _cache_set(key, data):
+    """Store a successful answer, removing the oldest one when the cache is full."""
+    if key is None:
+        return
+
+    if len(_cache) >= CACHE_MAX_ENTRIES:
+        oldest_key = next(iter(_cache))  # dictionaries keep insertion order
+        del _cache[oldest_key]
+
+    _cache[key] = (time.monotonic() + CACHE_SECONDS, copy.deepcopy(data))
+
 def tmdb_get(endpoint, params=None):
-    """Send a GET request to TMDb and return its JSON data."""
+    """Send a GET request to TMDb and return its JSON data (cached for a few minutes)."""
+    key = _cache_key(endpoint, params)
+
+    cached = _cache_get(key)
+    if cached is not None:
+        return cached
+
     try:
         r = requests.get(BASE_URL + endpoint, 
     headers=HEADERS,
@@ -35,7 +89,11 @@ def tmdb_get(endpoint, params=None):
     except requests.exceptions.RequestException as error:
         print("TMDb request failed:", error)
         return None
+
+    # Only successful answers are cached; errors are retried next time
+    _cache_set(key, data)
     return data
+  
 
 def get_genre_map():
     genres_data = tmdb_get("/genre/movie/list")
@@ -153,6 +211,12 @@ def get_item(item_id):
         "vote_average" : data.get("vote_average", None),
         "cast": data.get("credits", {}).get("cast", []),
         "directors": get_movie_directors(data.get("credits")),
+        # Company names from the same /movie/{id} answer (no extra API call)
+        "production_companies": [
+            company["name"]
+            for company in data.get("production_companies", [])
+            if isinstance(company, dict) and company.get("name")
+        ],
         "director_profiles": get_director_profiles(data.get("credits")),
         "release_date": data.get("release_date", ""), 
         "certification": get_movie_certification(data.get("release_dates")),
@@ -161,6 +225,7 @@ def get_item(item_id):
         video for video in data.get("videos", {}).get("results", [])
         if video.get("type") == "Trailer"
         and video.get("site") == "YouTube"],
+        
         "similar": [
             {"id": movie["id"], 
             "title": movie["title"], 

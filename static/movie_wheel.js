@@ -8,6 +8,9 @@ const movieCount = Number(wheel.dataset.count);
 const movies = JSON.parse(wheel.dataset.movies);
 const sectionAngle = 360 / movieCount;
 
+// Remembers, across the reload, that "Spin Again" removed the previous winner
+const ELIMINATION_KEY = "matchit-wheel-elimination";
+
 const colors = [
     "#1f3864",
     "#2e74b5",
@@ -36,6 +39,42 @@ function positionNumbers(radiusMultiplier) {
     });
 }
 
+// Show a movie in the "winner" panel.
+// textContent (not innerHTML) so a movie title is always treated as text.
+function showWinner(movie) {
+    const details = document.getElementById("winner-details");
+    details.replaceChildren();
+
+    const poster = document.createElement("img");
+    poster.src = movie.image;
+    poster.alt = `${movie.title} poster`;
+
+    const title = document.createElement("h3");
+    title.textContent = movie.title;
+
+    details.append(poster, title);
+    document.getElementById("wheel-result").hidden = false;
+}
+
+// sessionStorage can be blocked by some browsers: never let that break the wheel
+function readEliminationFlag() {
+    try {
+        const value = sessionStorage.getItem(ELIMINATION_KEY);
+        sessionStorage.removeItem(ELIMINATION_KEY);
+        return value === "1";
+    } catch (error) {
+        return false;
+    }
+}
+
+function setEliminationFlag() {
+    try {
+        sessionStorage.setItem(ELIMINATION_KEY, "1");
+    } catch (error) {
+        // Without the flag, the last movie is simply listed normally
+    }
+}
+
 // Generate wheel numbers and colors
 const gradient = [];
 
@@ -56,25 +95,27 @@ for (let i = 1; i <= movieCount; i++) {
 wheel.style.background = `conic-gradient(${gradient.join(", ")})`;
 positionNumbers(0.6);
 
-// Display the final movie when only one remains
-if (movieCount === 1) {
+// Read the flag once on every load, so it never carries over to a later visit
+const cameFromElimination = readEliminationFlag();
+
+// Display the final movie ONLY when "Spin Again" has removed the others.
+// A single movie the user has just added stays on the list, untouched.
+if (movieCount === 1 && cameFromElimination) {
     const finalMovie = movies[0];
 
     currentWinner = finalMovie;
+    showWinner(finalMovie);
 
-    document.getElementById("winner-details").innerHTML = `
-        <img src="${finalMovie.image}" alt="${finalMovie.title} poster">
-        <h3>${finalMovie.title}</h3>
-    `;
-
-    document.getElementById("wheel-result").hidden = false;
     document.getElementById("final-movie-message").hidden = false;
+
+    const hint = document.querySelector(".wheel-hint");
+    if (hint) {
+        hint.hidden = true;
+    }
 
     spinButton.hidden = true;
     spinAgainButton.hidden = true;
     showDetailsButton.hidden = false;
-
-    setTimeout(() => removeMovie(finalMovie.id), 5000);
 }
 
 // Disable spinning if fewer than two movies
@@ -109,13 +150,7 @@ spinButton.addEventListener("click", function () {
         }
 
         currentWinner = winner;
-
-        document.getElementById("winner-details").innerHTML = `
-            <img src="${winner.image}" alt="${winner.title} poster">
-            <h3>${winner.title}</h3>
-        `;
-
-        document.getElementById("wheel-result").hidden = false;
+        showWinner(winner);
 
         spinButton.hidden = true;
         spinAgainButton.hidden = false;
@@ -123,13 +158,14 @@ spinButton.addEventListener("click", function () {
     }, 5000);
 });
 
-// Spin Again: remove the previous winner
+// Spin Again: remove the previous winner, then reload with the remaining movies
 spinAgainButton.addEventListener("click", function () {
     if (!currentWinner) {
         return;
     }
 
     spinAgainButton.disabled = true;
+    setEliminationFlag();
     removeMovie(currentWinner.id);
 });
 
@@ -149,15 +185,33 @@ function removeMovie(movieId) {
         },
         body: JSON.stringify({ movie_id: movieId })
     })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Could not remove movie");
-        }
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not remove movie");
+            }
 
-        window.location.reload();
-    })
-    .catch(error => {
-        console.error(error);
-        spinAgainButton.disabled = false;
-    });
+            window.location.reload();
+        })
+        .catch(error => {
+            console.error(error);
+            readEliminationFlag();
+            spinAgainButton.disabled = false;
+        });
+}
+
+// Shortcut button: hide it while the wheel itself is on screen
+const wheelJump = document.querySelector(".wheel-jump");
+const wheelLayout = document.getElementById("your-wheel");
+
+if (wheelJump && wheelLayout && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+        const wheelIsVisible = entries[0].isIntersecting;
+        wheelJump.classList.toggle("is-hidden", wheelIsVisible);
+
+        // While hidden, keep it out of keyboard focus and screen readers too
+        wheelJump.tabIndex = wheelIsVisible ? -1 : 0;
+        wheelJump.setAttribute("aria-hidden", String(wheelIsVisible));
+    }, { threshold: 0.25 });
+
+    observer.observe(wheelLayout);
 }

@@ -247,7 +247,130 @@
     outline: 2px solid var(--cyan);
     outline-offset: 3px;
 }
+/* ==============================
+   MOVIE DETAILS — TRAILERS
+============================== */
 
+.detail .detail-trailers {
+    margin: 2rem 0;
+}
+
+.detail .detail-trailers>h2 {
+    margin-bottom: 1.2rem;
+}
+
+/* Embedded YouTube player, always 16:9 */
+
+.detail .trailer-player {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.detail .trailer-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Other trailers */
+
+.detail .trailer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+
+    max-width: 960px;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail .trailer-list li {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.detail .trailer-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.detail .trailer-option svg {
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+.detail .trailer-option span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.detail .trailer-option:hover,
+.detail .trailer-option.is-active {
+    color: var(--text);
+    background: var(--surface-hover);
+    border-color: var(--purple);
+}
+
+.detail .trailer-option:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* No trailers */
+
+.detail .trailer-empty {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+
+    .detail .trailer-player {
+        border-radius: 12px;
+    }
+
+    .detail .trailer-option {
+        font-size: 0.8rem;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .detail .trailer-option {
+        transition: none;
+    }
+}
 
 /* ==============================
    MOVIE DETAILS — SIMILAR MOVIES

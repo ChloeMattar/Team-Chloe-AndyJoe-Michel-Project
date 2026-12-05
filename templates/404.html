@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found - MatchIt{% endblock %}
+
+{% block content %}
+{# Shown by the 404 error handler in app.py for any address that does not exist #}
+<section class="error-page" aria-labelledby="error-title">
+    <p class="error-code" aria-hidden="true">404</p>
+
+    <h1 id="error-title">Page not found</h1>
+
+    <p class="error-message">
+        This scene didn't make the final cut. The page you're looking for
+        doesn't exist or may have moved.
+    </p>
+
+    <div class="error-actions">
+        <a class="btn" href="{{ url_for('home') }}">Back to home</a>
+        <a class="btn error-secondary" href="{{ url_for('discovery.discover_page') }}">Discover movies</a>
+    </div>
+</section>
+{% endblock %}
