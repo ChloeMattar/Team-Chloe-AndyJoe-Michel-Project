@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+{% block title %}Movie Wheel - MatchIt{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='movie_wheel.css') }}">
+
+<section class="wheel-page">
+
+    <h1>Movie Wheel</h1>
+    <p>Let's see what the wheel will choose between your movies!</p>
+
+    <!-- SEARCH MOVIES -->
+    <section class="wheel-search">
+        <h2>Add Movies to Your Wheel</h2>
+
+        <form action="{{ url_for('wheel.search_movie_for_wheel') }}" method="get">
+            <input type="text" name="q" placeholder="Search for a movie..." value="{{ query or '' }}">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        
+        {% if movies %}
+            <div class="search-results">
+                {% for movie in movies %}
+                    <div class="search-result">
+                        <img
+                            src="{{ movie.image }}"
+                            alt="{{ movie.title }} poster"
+                            class="search-result-poster"
+                        >
+
+                        <h3>{{ movie.title }}</h3>
+
+                        <form action="{{ url_for('wheel.add_wheel_movie') }}" method="post">
+                            <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                            <input type="hidden" name="query" value="{{ query }}">
+                            <button type="submit">Add to Wheel</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+    </section>
+
+    <!-- WHEEL LAYOUT -->
+    <div class="wheel-layout">
+
+        <!-- SELECTED MOVIES -->
+        <section class="movie-list">
+            <h2>Your Movies</h2>
+
+            {% if selected_movie_details %}
+                <form action="{{ url_for('wheel.clear_wheel') }}"
+                    method="post"
+                    onsubmit="return confirm('Are you sure you want to remove all movies from your wheel?');">
+                    <button type="submit">Clear All</button>
+                </form>
+            {% endif %}
+
+            {% if not selected_movie_details %}
+                <p>Choose at least 2 movies to access the wheel!</p>
+            {% else %}
+                {% for movie in selected_movie_details %}
+                    <div class="movie-item">
+                        <span>{{ loop.index }}.</span>
+                        <span>{{ movie.title }}</span>
+
+                        <form action="{{ url_for('wheel.remove_wheel_movie', movie_id=movie.id) }}" method="post">
+                            <button type="submit">Remove</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </section>
+
+        <!-- WHEEL -->
+        <section class="wheel-section">
+            <div class="wheel-container">
+                <div class="wheel-pointer"></div>
+                <div id="movie-wheel"
+                    class="wheel"
+                    data-count="{{ selected_movie_details|length }}"
+                    data-movies='{{ selected_movie_details|tojson }}'>
+                </div>
+            </div>
+
+            <button id="spin-button" type="button"
+                {% if selected_movie_details|length < 2 %}disabled{% endif %}>
+                SPIN THE WHEEL
+            </button>
+
+            <button id="spin-again-button" type="button" hidden>
+                SPIN AGAIN
+            </button>
+        </section>
+
+        <!-- WINNER RESULT -->
+        <section id="wheel-result" class="wheel-result" hidden>
+            <h2>The Winner Is...</h2>
+
+            <div id="winner-details"></div>
+
+            <p id="final-movie-message" hidden>
+                This is your final movie!
+            </p>
+
+            <button id="show-details-button" type="button">
+                SHOW DETAILS
+            </button>
+        </section>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='movie_wheel.js') }}"></script>
+{% endblock %}

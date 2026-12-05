@@ -10,6 +10,9 @@
         <p>Can't decide what to watch? Let Match It choose for you!</p>
     </div>
 
+    <div class="pick-options">
+
+    <!-- RANDOM MOVIE GENERATOR SECTION -->
     <section class="random-section" aria-labelledby="random-title">
         <img src="{{ url_for('static', filename='images/dice_icon_badge.png') }}"
              alt="" class="dice-icon-badge">
@@ -32,8 +35,7 @@
         </section>
 
     <!-- MOVIE BATTLE -->
-    <section class="random-section movie-battle-section"
-             aria-labelledby="battle-title">
+    <section class="random-section movie-wheel-section" aria-labelledby="wheel-title">
 
         <div class="feature-icon-badge" aria-hidden="true">
             ⚔️
@@ -55,9 +57,30 @@
             <span>Head-to-head comparisons</span>
             <span>One ultimate winner</span>
         </div>
-
     </section>
+    
+    <!-- Movie Wheel -->
+    <section class="movie-wheel" aria-labelledby="wheel-title">
+        <img src="{{ url_for('static', filename='images/dice_icon_badge.png') }}"
+             alt="" class="dice-icon-badge">
 
+        <h2 id="wheel-title">Movie Wheel</h2>
+        <p>Let's see what the wheel will choose between your movies :p !</p>
+
+        <form action="/movie-wheel" method="get">
+            <button type="submit" class="wheel-button">Spin the Wheeeeeel!</button>
+        </form>
+        {# Display an error if random movie selection fails #}
+        {% if error %}
+            <p class="discovery-error" role="alert">{{ error }}</p>
+        {% endif %}
+        <div class="wheel-perks">
+            <span>No setup needed</span>
+            <span>Instant surprise</span>
+            <span>Explore movie details</span>
+        </div>
+    </section>
+    </div>
 </section>
 
 {% endblock %}

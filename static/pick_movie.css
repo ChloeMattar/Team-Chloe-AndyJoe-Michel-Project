@@ -1,311 +1,492 @@
 
-    /* PICK FOR ME PAGE */
+/* =========================================
+   MATCHIT - PICK FOR ME
+   CLEAN LIQUID GLASS DESIGN
+========================================= */
 
-    .pick-page {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 55px 20px;
+:root {
+    --pick-purple: #922bee;
+    --pick-pink: #e34bff;
+    --pick-blue: #126fe5;
+    --pick-cyan: #42d9ff;
+
+    --pick-gradient: linear-gradient(
+        115deg,
+        var(--pick-purple),
+        var(--pick-pink),
+        var(--pick-blue)
+    );
+
+    --pick-border: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================
+   1. PAGE
+========================================= */
+
+.pick-page {
+    width: min(1450px, 96%);
+    margin: 0 auto;
+    padding: 55px 16px 85px;
+    box-sizing: border-box;
+
+    animation: pageEnter 0.5s ease-out both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
     }
 
-    .pick-intro {
-        text-align: center;
-        margin-bottom: 35px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
+}
 
-    .pick-intro h1 {
-        font-family: var(--font-heading);
-        font-size: 2.6rem;
-        background: var(--gradient);
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-        margin-bottom: 15px;
-    }
+.pick-intro {
+    text-align: center;
+    margin-bottom: 42px;
+}
 
-    .pick-intro p {
-        color: var(--text-secondary);
-        font-size: 1.1rem;
-        line-height: 1.6;
-    }
+.pick-intro h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.3rem, 5vw, 3.3rem);
+    font-weight: 850;
+    letter-spacing: -1.5px;
 
-    /* RANDOM MOVIE CARD */
+    background: linear-gradient(110deg, #ffffff, #75caff, #c5a5ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
-    .pick-page .random-section {
+    margin: 0 0 12px;
+    filter: drop-shadow(0 5px 18px rgba(66, 217, 255, 0.13));
+}
+
+.pick-intro p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =========================================
+   2. CARD LAYOUT
+========================================= */
+
+.pick-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* =========================================
+   3. GLASS CARDS
+========================================= */
+
+.pick-page .random-section,
+.pick-page .movie-wheel {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+    width: 100%;
+    min-height: 460px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    padding: 32px 22px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.085),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    border: 1px solid var(--pick-border);
+    border-radius: 25px;
+
+    /* Lighter glass effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    transition:
+        flex-grow 0.45s ease,
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Top glass reflection */
+
+.pick-page .random-section::before,
+.pick-page .movie-wheel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* Card glow */
+
+.pick-page .random-section::after,
+.pick-page .movie-wheel::after {
+    content: "";
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -115px;
+    left: 50%;
+
+    transform: translateX(-50%);
+    border-radius: 50%;
+
+    opacity: 0.13;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.pick-page .random-section:first-child::after {
+    background: var(--pick-purple);
+}
+
+.pick-page .movie-battle-section::after {
+    background: var(--pick-pink);
+}
+
+.pick-page .movie-wheel::after {
+    background: var(--pick-cyan);
+}
+
+/* =========================================
+   4. ICONS
+========================================= */
+
+.dice-icon-badge {
+    display: block;
+
+    width: 125px;
+    max-width: 100%;
+    height: 125px;
+
+    object-fit: contain;
+    margin: 0 auto 10px;
+
+    filter: drop-shadow(0 8px 18px rgba(146, 43, 238, 0.2));
+
+    transition: transform 0.3s ease;
+}
+
+.feature-icon-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+
+    margin: 20px 0 10px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(146, 43, 238, 0.28),
+        rgba(227, 75, 255, 0.12)
+    );
+
+    border: 1px solid rgba(227, 75, 255, 0.25);
+    border-radius: 24px;
+
+    color: white;
+    font-size: 2.5rem;
+
+    box-shadow:
+        0 10px 28px rgba(146, 43, 238, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   5. TITLES AND DESCRIPTIONS
+========================================= */
+
+.pick-page .random-section h2,
+.pick-page .movie-wheel h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.3;
+
+    color: var(--text);
+    margin: 15px 0 12px;
+
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pick-page .random-section > p,
+.pick-page .movie-wheel > p {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.6;
+
+    margin: 0;
+    max-width: 320px;
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.pick-page .random-section form,
+.pick-page .movie-wheel form {
+    width: 100%;
+    margin-top: 18px;
+    padding: 0;
+
+    flex-shrink: 0;
+}
+
+.pick-page .random-button,
+.pick-page .wheel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    background: var(--pick-gradient);
+
+    box-shadow:
+        0 5px 0 #171020,
+        0 8px 12px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.pick-page .random-button:hover,
+.pick-page .wheel-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.pick-page .random-button:active,
+.pick-page .wheel-button:active {
+    transform: translateY(1px);
+}
+
+.pick-page button:focus-visible {
+    outline: 3px solid var(--pick-cyan);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   7. PERKS
+========================================= */
+
+.random-perks,
+.wheel-perks {
+    width: 100%;
+    min-height: 92px;
+
+    margin-top: auto;
+    padding-top: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    box-sizing: border-box;
+}
+
+.random-perks span,
+.wheel-perks span {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 6px 12px;
+
+    background: rgba(38, 58, 96, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+/* =========================================
+   8. ERROR MESSAGE
+========================================= */
+
+.discovery-error {
+    color: #ff9eaa;
+    font-size: 0.85rem;
+    margin: 12px 0 0;
+}
+
+/* =========================================
+   9. DESKTOP CARD STRETCHING
+========================================= */
+
+@media (min-width: 1051px) {
+
+    .pick-options {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 45px 30px;
-
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+        align-items: stretch;
+        gap: 24px;
     }
 
-    .random-section h2 {
-        font-family: var(--font-heading);
-        font-size: 1.7rem;
-        color: var(--text);
-        margin: 20px 0 12px;
+    .pick-page .pick-options > section {
+        flex: 1 1 0;
+        min-width: 0;
     }
 
-    .random-section > p {
-        color: var(--text-secondary);
-        font-size: 1.05rem;
-        line-height: 1.6;
-    }
+    /* Expand hovered card */
+    .pick-page .pick-options > section:hover {
+        flex-grow: 1.6;
+        transform: scale(1.015);
 
-    /* ICON */
+        border-color: rgba(66, 217, 255, 0.45);
 
-    .feature-icon-badge {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 65px;
-        height: 65px;
+        box-shadow:
+            0 18px 35px rgba(0, 0, 0, 0.3),
+            0 0 20px rgba(66, 217, 255, 0.1);
 
-        background: var(--gradient);
-        border-radius: 18px;
-        color: white;
-        box-shadow: 0 8px 22px rgba(117, 52, 222, 0.3);
-    }
-
-    .feature-icon-badge svg {
-        width: 35px;
-        height: 35px;
-    }
-
-    /* DECORATIVE MOVIE CARDS */
-
-    .random-art {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        width: 260px;
-        max-width: 100%;
-        height: 220px;
-        margin: 25px auto;
-
-        background: radial-gradient(
-            circle,
-            rgba(134, 65, 226, 0.18),
-            transparent 70%
-        );
-    }
-
-    .random-art-card {
-        position: absolute;
-        width: 105px;
-        height: 150px;
-
-        border: 2px solid rgba(199, 212, 238, 0.3);
-        border-radius: 13px;
-        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
-    }
-
-    .art-left {
-        background: linear-gradient(150deg, #19509a, #111a36);
-        transform: translateX(-65px) rotate(-20deg);
-    }
-
-    .art-center {
         z-index: 2;
-        background: linear-gradient(150deg, #7437da, #162e74);
-        transform: translateY(-5px);
     }
 
-    .art-right {
-        background: linear-gradient(150deg, #b133c6, #182650);
-        transform: translateX(65px) rotate(20deg);
+    /* Other cards gently shrink and fade */
+    .pick-options:has(> section:hover) > section:not(:hover) {
+        flex-grow: 0.7;
+        opacity: 0.65;
+    }
+}
+
+/* =========================================
+   10. TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .pick-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .random-art-card::after {
-        content: "";
-        position: absolute;
-        inset: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        border-radius: 8px;
+    .pick-page .random-section,
+    .pick-page .movie-wheel {
+        min-height: 440px;
     }
+}
 
-    /* BUTTON */
+/* =========================================
+   11. MOBILE
+========================================= */
 
-    .random-section form {
-        margin-top: 20px;
-    }
-
-    .pick-page .random-button {
-        background: var(--gradient);
-        border: none;
-        border-radius: 30px;
-        padding: 15px 35px;
-
-        color: white;
-        font-family: var(--font-heading);
-        font-size: 1rem;
-        font-weight: 600;
-
-        cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .pick-page .random-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(136, 48, 221, 0.35);
-    }
-
-    .pick-page .random-button:focus-visible {
-        outline: 3px solid var(--cyan);
-        outline-offset: 4px;
-    }
-
-    /* ADDITIONAL INFORMATION */
-
-    .random-perks {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 30px;
-    }
-
-    .random-perks span {
-        padding: 8px 12px;
-        background: rgba(38, 58, 96, 0.45);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-
-        color: var(--text-secondary);
-        font-size: 0.85rem;
-    }
-
-    /* RESPONSIVE DESIGN */
-
-    @media (max-width: 768px) {
-        .pick-page {
-            padding: 35px 16px;
-        }
-
-        .pick-intro h1 {
-            font-size: 2rem;
-        }
-
-        .pick-page .random-section {
-            padding: 30px 20px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .random-section h2 {
-            font-size: 1.35rem;
-        }
-
-        .random-art {
-            height: 180px;
-        }
-
-        .random-art-card {
-            width: 85px;
-            height: 125px;
-        }
-
-        .random-perks span {
-            font-size: 0.75rem;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .pick-page .random-button {
-            transition: none;
-        }
-    }
-
-    /* DICE ICON */
-
-    .dice-icon-badge {
-        display: block;
-        width: 175px;
-        max-width: 100%;
-        height: auto;
-        margin: 0 auto 15px;
-    }
-
-    /* COMPACT PICK FOR ME PAGE */
+@media (max-width: 650px) {
 
     .pick-page {
-        max-width: 750px;
-        padding: 30px 16px;
+        width: 94%;
+        padding: 35px 0 60px;
     }
 
     .pick-intro {
-        margin-bottom: 20px;
+        margin-bottom: 28px;
     }
 
     .pick-intro h1 {
-        font-size: 2.1rem;
-        margin-bottom: 8px;
+        font-size: 2.2rem;
     }
 
-    .pick-intro p {
-        font-size: 0.95rem;
+    .pick-options {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
     }
 
-    .pick-page .random-section {
-        padding: 28px 24px;
+    .pick-page .random-section,
+    .pick-page .movie-wheel {
+        min-height: 440px;
+        padding: 28px 22px;
     }
 
     .dice-icon-badge {
-        width: 115px;
-        margin-bottom: 8px;
+        width: 110px;
+        height: 110px;
     }
 
-    .random-section h2 {
-        font-size: 1.4rem;
-        margin: 12px 0 8px;
+    .random-perks span,
+    .wheel-perks span {
+        white-space: normal;
     }
+}
 
-    .random-section > p {
-        font-size: 0.95rem;
-        line-height: 1.5;
-    }
+/* =========================================
+   12. ACCESSIBILITY
+========================================= */
 
-    .random-section .random-caption {
-        margin: 14px 0;
-        font-size: 0.9rem;
-    }
+@media (prefers-reduced-motion: reduce) {
 
-    .random-section form {
-        margin-top: 10px;
+    .pick-page,
+    .pick-page *,
+    .pick-page::before,
+    .pick-page::after {
+        animation: none !important;
+        transition: none !important;
     }
-
-    .pick-page .random-button {
-        padding: 11px 26px;
-        font-size: 0.9rem;
-    }
-
-    .random-perks {
-        margin-top: 18px;
-        gap: 8px;
-    }
-
-    .random-perks span {
-        padding: 6px 10px;
-        font-size: 0.75rem;
-    }
-    /* MOVIE BATTLE CARD */
-
-    .pick-page .movie-battle-section {
-        margin-top: 24px;
-    }
-
-    .movie-battle-section .feature-icon-badge {
-        width: 70px;
-        height: 70px;
-        margin: 0 auto 1rem;
-        font-size: 2rem;
-        background: var(--gradient_title);
-        border: 1px solid var(--purple);
-        border-radius: 20px;
-    }
+}

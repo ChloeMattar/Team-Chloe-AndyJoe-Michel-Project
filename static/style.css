@@ -163,24 +163,6 @@ a {
     color: var(--text);
 }
 
-/* Active page gradient underline */
-
-.nav-links a.active::after {
-    content: "";
-    position: absolute;
-
-    bottom: 3px;
-    left: 50%;
-
-    width: 65%;
-    height: 3px;
-
-    transform: translateX(-50%);
-
-    background: var(--gradient);
-    border-radius: 5px;
-}
-
 /* Right-side navigation controls */
 
 .nav-actions {
@@ -2413,4 +2395,56 @@ button[type=submit]:hover {
     .favorites-scroll::scroll-button(*):disabled {
         visibility: hidden;
     }
+}
+
+/* GLOBAL OVERSCROLL BOUNCE */
+
+html,
+body {
+    overscroll-behavior-y: none;
+}
+
+
+/* The underline now belongs to the active link */
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 10px;
+    background: var(--gradient);
+    box-shadow: 0 0 10px rgba(146, 43, 238, 0.45);
+    pointer-events: none;
+    view-transition-name: nav-indicator;
+}
+
+/* Hide the old JavaScript underline, so there are not two */
+.nav-indicator {
+    display: none;
+}
+
+::view-transition-group(nav-indicator) {
+    animation-duration: 500ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Only the underline moves, the rest of the page changes instantly */
+::view-transition-old(root) {
+    display: none;
+}
+
+::view-transition-new(root) {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}
+
+.nav-links:not(.line-ready) a.active::after {
+    opacity: 0;
 }
